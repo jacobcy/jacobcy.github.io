@@ -182,6 +182,9 @@ cache:
 # SEO 和 Analytics 配置
 # -------------------------------------------------------------
 
+# Cloudflare Web Analytics
+cloudflare_analytics: 41c31570daf34d41b2e9ec3d49c3c477
+
 # Google Analytics
 google_analytics:
   tracking_id: 
