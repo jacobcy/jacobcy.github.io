@@ -7,7 +7,7 @@
 ## Structure
 
 ```
-/home/iwangpo/app/hexo/
+/home/iwangpo/hexo/
 ├── _config.yml          # Hexo main config
 ├── _config.next.yml     # NexT theme config
 ├── source/

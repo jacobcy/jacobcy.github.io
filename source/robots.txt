@@ -2,12 +2,9 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://iwangpo.com/sitemap.xml
+Sitemap: https://jacobcy.github.io/sitemap.xml
 
 # 禁止爬虫访问的路径
-Disallow: /js/
-Disallow: /css/
-Disallow: /images/
 
 # 允许访问的主要内容
 Allow: /archives/

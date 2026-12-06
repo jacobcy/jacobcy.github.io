@@ -99,10 +99,10 @@ data:
 - 🌍 **效率工具**：Notion、Obsidian、自动化脚本
 
 **Find me on:**
-- 📝 **Blog**: [iwangpo.com](https://iwangpo.com) - 深度技术文章与生活思考
+- 📝 **Blog**: [jacobcy.github.io](https://jacobcy.github.io/) - 深度技术文章与生活思考
 - 💻 **GitHub**: [@jacobcy](https://github.com/jacobcy) - 开源项目与代码
 - 🚀 **Products**: [bghunt.cn](https://bghunt.cn) - 项目展示与服务
-- 🐦 **X/Twitter**: [@Lullaby_shark](https://x.com/Lullaby_shark) - 日常思考与技术观察
+- 🐦 **X/Twitter**: [@1135shark](https://x.com/1135shark) - 日常思考与技术观察
 - ✈️ **Telegram**: [@shark_fisher_channel](https://t.me/shark_fisher_channel) - 独家内容与深度交流
 
 ---
