@@ -36,7 +36,7 @@ sidebar:
 
 # 头像
 avatar:
-  url: /images/avatar.gif
+  url: /images/avatar.png
   rounded: true
   rotated: false
 
@@ -48,7 +48,7 @@ site_state: true
 # -------------------------------------------------------------
 social:
   GitHub: https://github.com/jacobcy || fab fa-github
-  Twitter: https://x.com/Lullaby_shark || fab fa-x-twitter
+  Twitter: https://x.com/1135shark || fab fa-x-twitter
   Telegram: https://t.me/shark_fisher_channel || fab fa-telegram
   # 在 about 页面添加其他链接
 

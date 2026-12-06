@@ -5,7 +5,7 @@ comments: false
 date: 2026-02-06
 ---
 
-## 👋 Hi, 我是 iWangPo
+## 👋 Hi, 我是 Yi Chen（@jacobcy）
 
 > **程序员 × 咖啡信徒 × 效率控 × 半吊子摄影师**
 
