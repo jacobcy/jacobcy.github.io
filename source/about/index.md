@@ -99,7 +99,7 @@ data:
 - 🌍 **效率工具**：Notion、Obsidian、自动化脚本
 
 **Find me on:**
-- 📝 **Blog**: [jacobcy.github.io](https://blog.makucut.com/) - 深度技术文章与生活思考
+- 📝 **Blog**: [blog.makucut.com](https://blog.makucut.com/) - 深度技术文章与生活思考
 - 💻 **GitHub**: [@jacobcy](https://github.com/jacobcy) - 开源项目与代码
 - 🚀 **Products**: [bghunt.cn](https://bghunt.cn) - 项目展示与服务
 - 🐦 **X/Twitter**: [@1135shark](https://x.com/1135shark) - 日常思考与技术观察
