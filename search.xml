@@ -1,0 +1,5883 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>ChatGPT 一周年：我的AI工作流进化史</title>
+    <url>/2025/02/15/2025-02-15-ai-workflow-evolution/</url>
+    <content><![CDATA[
+🎉 2022年11月30日，ChatGPT横空出世。一年后的今天，它已经成为我数字生活中不可或缺的一部分。
+
+🚀 初识：从怀疑到惊艳记得第一次使用ChatGPT是在2022年12月初。当时朋友圈被各种”神回复”刷屏，我半信半疑地注册了账号。
+第一个Prompt很简单：”用Python写一个递归计算斐波那契数列的函数”。
+当它不仅给出代码，还解释了递归原理、时间复杂度，甚至提供了迭代优化版本时，我意识到：这东西不一样。
+📈 我的AI工作流进化三阶段阶段一：尝鲜期（2022.12 - 2023.3）特点：把ChatGPT当高级搜索引擎用
+
+❓ “Python列表推导式怎么用？”
+❓ “Docker和虚拟机有什么区别？”
+❓ “这段报错是什么意思？”
+
+收获：快速获取信息，但经常得到”正确的废话”
+痛点：
+
+回答太泛泛，缺乏针对性
+不能处理长上下文
+偶尔一本正经地胡说八道
+
+阶段二：磨合期（2023.3 - 2023.8）特点：学习Prompt工程，开始建立工作流
+关键转折点：读了《Prompt Engineering Guide》
+开始使用的技巧：
+# 角色扮演法&quot;你是一位资深的Python开发者，请review以下代码...&quot;# 分步骤法  &quot;请分三步解释这个概念：1) 核心定义 2) 实际例子 3) 常见误区&quot;# 示例引导法&quot;请按照以下格式输出：- 优点：[列举]- 缺点：[列举]  - 适用场景：[列举]&quot;
+
+建立的工作流：
+
+
+
+场景
+Prompt模板
+效果提升
+
+
+
+代码Debug
+“这段代码报错[错误信息]，请分析原因并给出修复方案”
+解决率从40%→70%
+
+
+技术调研
+“对比A和B，用表格列出优缺点，并给出选择建议”
+决策效率↑200%
+
+
+文档撰写
+“帮我起草一份XX文档的提纲，包含执行摘要、正文、结论”
+写作速度↑150%
+
+
+阶段三：融合期（2023.8 - 至今）特点：AI深度嵌入日常工作流，成为”第二大脑”
+💻 编程工作流Before：Google → Stack Overflow → 试代码 → 调试 → 搞定
+After：
+
+直接问AI，获取初步方案
+让AI解释关键点
+自己实现核心逻辑
+让AI review代码
+优化，完成
+
+时间节省：简单任务从30分钟→5分钟，复杂任务也有30%+的效率提升
+📝 写作工作流博客创作流程：
+
+让AI帮忙头脑风暴选题
+生成大纲和结构
+分段撰写，AI辅助润色
+最后人工把关和个性化
+
+关键洞察：AI是加速器，不是替代者。我的思考+AI的执行&#x3D;最佳组合
+📚 学习工作流费曼学习法 + AI：
+
+读完一本书&#x2F;技术文档
+用自己的话向AI解释
+AI提问，我回答
+查漏补缺，深化理解
+
+🛠️ 我的AI工具栈2025
+
+
+工具
+用途
+使用频率
+
+
+
+ChatGPT Plus
+通用问答、代码、写作
+每日
+
+
+Claude
+长文档分析、复杂推理
+每周3-4次
+
+
+GitHub Copilot
+代码补全、生成
+每日
+
+
+Midjourney
+文章配图、创意设计
+每月
+
+
+Notion AI
+笔记整理、会议纪要
+每周
+
+
+💡 这一年教会我的事1. Prompt是新时代的”搜索语法”会Google搜索的人很多，但会写Prompt的人还不多。这是一个可以建立的护城河。
+2. 批判性思维更重要了AI擅长”生成看似合理的内容”，但不保证正确。验证和判断的能力变得稀缺。
+3. 创造力 &gt; 知识储备当知识获取成本趋近于零时，如何连接知识、提出新问题、创造新价值变得更加重要。
+4. 人机协作是终极形态最好的结果来自：人类的方向感 + AI的执行效率
+尝试过的极端：
+
+❌ 完全依赖AI → 输出平庸，缺乏灵魂
+❌ 完全不用AI → 效率低下，浪费时间
+✅ 人机协作 → 效率与质量兼得
+
+🎯 给新手的建议如果你刚开始使用AI工具，这是我的建议路径：
+Week 1-2：建立习惯
+
+每天至少使用3次
+记录哪些场景好用，哪些不好用
+
+Week 3-4：学习技巧
+
+读1-2篇Prompt Engineering文章
+建立自己的Prompt模板库
+
+Month 2-3：深度整合
+
+找到3-5个高频场景
+优化工作流，形成肌肉记忆
+
+Month 4+：持续进化
+
+关注新模型、新功能
+不断迭代你的使用方法
+
+🔮 展望未来2024年将是AI Agent元年，我期待：
+
+多模态能力：文本+图像+语音的无缝切换
+个性化记忆：AI真正”了解”我，给出定制化建议
+工具调用：AI直接操作软件，完成端到端任务
+本地部署：隐私保护与AI能力的平衡
+
+
+☕ 写在最后一年前的今天，我还在用传统方式编程、写作、学习。
+一年后的今天，AI已经成为我的协作者、老师、灵感来源。
+变化太快，快得让人眩晕。但我知道：拥抱变化的人，才有资格定义未来。
+
+“AI不会取代人类，但会用AI的人类会取代不用AI的人类。”
+
+新的一年，继续探索，继续进化。🚀
+
+写于 2025年2月15日 | ChatGPT发布一周年纪念日
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>AI工具</category>
+      </categories>
+      <tags>
+        <tag>AI工具</tag>
+        <tag>效率提升</tag>
+        <tag>工作流</tag>
+        <tag>ChatGPT</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我的咖啡入门：从速溶到手冲的装备清单</title>
+    <url>/2025/02/28/2025-02-28-coffee-beginner-guide/</url>
+    <content><![CDATA[
+☕ “一杯好咖啡，是一天最好的开始。”
+
+🌱 缘起：从”提神工具”到”生活仪式”说实话，我和咖啡的缘分开始得很功利。
+2024年初，作为一个经常加班的程序员，咖啡对我来说就是提神工具。速溶、冻干、挂耳，什么方便买什么。
+转变发生在一次朋友聚会。朋友家是咖啡爱好者，给我做了一杯手冲。
+当那杯埃塞俄比亚耶加雪菲入口时，我愣住了——原来咖啡可以有花香、有果酸味、有层次感。
+那一刻，我决定：我要学会做这样的咖啡。
+🛒 新手装备选购指南第一阶段：基础入门（预算 300-500元）这是我最推荐的入门配置，性价比最高：
+
+
+
+装备
+推荐型号
+价格
+为什么选它
+
+
+
+手冲壶
+Hario V60 02号滤杯
+¥35-50
+经典设计，容错率高
+
+
+磨豆机
+泰摩栗子C2
+¥200-250
+手摇不累，研磨均匀
+
+
+电子秤
+香山厨房秤（0.1g精度）
+¥30-50
+精准称重，性价比之王
+
+
+滤纸
+Hario V60专用滤纸
+¥25&#x2F;100片
+贴合度好，无异味
+
+
+分享壶
+普通玻璃量杯
+¥20-30
+观察流速，经济实惠
+
+
+入门总价：约400元
+第二阶段：进阶升级（预算 +500-1000元）当你确定要长期玩下去，可以考虑升级：
+
+
+
+装备
+推荐型号
+升级点
+
+
+
+温控壶
+泰摩鱼Smart
+精确控温，不同豆需要不同水温
+
+
+磨豆机
+1Zpresso JX-Pro
+研磨更均匀，细粉更少
+
+
+咖啡杯
+Origami折纸杯
+聚香效果好，颜值在线
+
+
+筛粉器
+普通细粉筛
+去除细粉，减少苦涩
+
+
+☕ 我的第一套装备开箱泰摩栗子C2 手摇磨豆机使用感受：
+
+研磨15g豆子约需45秒
+握把设计合理，不费力
+调节研磨度方便（意式→法压壶都能cover）
+
+小缺点：
+
+静电会让细粉粘在粉仓
+清洗稍麻烦
+
+Hario V60 滤杯为什么是V60？
+作为新手，我研究了很久选什么滤杯：
+
+
+
+滤杯
+特点
+适合
+
+
+
+V60
+流速快，风味清晰
+新手友好，容错率高 ✅
+
+
+Kalita
+流速慢，口感醇厚
+喜欢浓郁口感
+
+
+Chemex
+仪式感强，分享用
+多人分享场景
+
+
+V60的大孔径设计让水流速度可控，即使手抖也不会太影响出品。
+🎯 我的第一杯手冲豆子：埃塞俄比亚 耶加雪菲 G1（日晒）烘焙度：浅烘风味：花香、柑橘、茶感
+参数记录粉水比：1:15（15g粉 → 225g水）研磨度：中细（类似海盐）水温：92°C总时间：2分30秒
+
+冲煮步骤
+温杯温壶：热水过一遍滤纸，倒掉
+布粉：倒入咖啡粉，拍平
+闷蒸：注入30g水，等待30秒（看到粉层膨胀）
+第一段注水：画圈注入至120g
+第二段注水：继续画圈至225g
+等待滴滤：让水自然流完
+
+结果：
+第一杯其实不太成功——水温太高，萃取过度，有点苦。
+但那种自己动手、调整参数、品尝成果的过程，让我上瘾了。
+📚 新手避坑指南❌ 坑1：买太贵的装备教训：入门阶段不要追求顶配
+我差点买了¥2000+的电动磨豆机，后来理智告诉我：先确认自己真的喜欢手冲，再逐步升级。
+建议：从基础装备开始，确认能坚持3个月再说。
+❌ 坑2：忽视咖啡豆的品质教训：装备再好，豆子不行也白搭
+一开始我在超市买”现磨咖啡粉”，后来才知道：
+
+咖啡粉风味流失很快（15分钟后开始氧化）
+新鲜烘焙的豆子（1个月内）和陈年豆天差地别
+
+建议：找靠谱的本地烘焙商，买新鲜烘焙的整豆。
+❌ 坑3：追求参数完美教训：手冲不是精密科学，是艺术
+一开始我 obsession 于精确到0.1g的粉量、精确到1°C的水温，结果把自己搞得很焦虑。
+后来发现：±1g的误差、±2°C的温差，其实没那么重要。
+建议：先建立肌肉记忆，再逐步优化。
+🌟 手冲给我的改变1. 晨间仪式感以前早上醒来就刷手机，现在：
+
+起床 → 磨豆子（香气唤醒大脑）
+烧水 → 准备滤杯
+手冲 → 专注的5分钟
+品尝 → 开启一天
+
+这15分钟，是我的冥想时间。
+2. 对细节的敏感手冲教会我关注：
+
+研磨度的粗细变化
+水温对风味的微妙影响  
+注水手法对萃取的作用
+
+这种对细节的敏感度，也反哺了我的编程工作。
+3. 慢下来的能力在这个追求效率的时代，手冲是少数让我主动慢下来的事。
+不能急，不能快，必须一步一步来。
+🎁 给新手的入门建议如果你想开始手冲咖啡之旅：
+Week 1：装备采购
+
+按我的基础清单买齐装备
+预算控制在500元以内
+
+Week 2：豆子选择
+
+买2-3种不同产区的豆子（非洲、南美、亚洲各一）
+体验风味的差异
+
+Week 3-4：练习基本功
+
+每天一杯，记录参数和感受
+找到自己喜欢的浓度和风味
+
+Month 2+：探索与进阶
+
+尝试不同冲煮手法（一刀流、分段注水）
+参加本地咖啡爱好者聚会
+逐步升级装备（如果需要）
+
+☕ 推荐 starter kit如果你想一步到位，这是我的推荐清单：
+必选：☑ Hario V60 滤杯 + 滤纸☑ 泰摩栗子C2 磨豆机  ☑ 厨房电子秤（0.1g精度）☑ 手冲壶（普通细口壶即可）☑ 新鲜咖啡豆（找本地烘焙商）可选：☐ 温度计（精确控温）☐ 咖啡杯（提升仪式感）☐ 密封罐（保存豆子）
+
+总预算：400-600元
+
+💭 写在最后从速溶到手冲，我花了一个月。
+从手冲到能稳定出品好喝的咖啡，我花了三个月。
+但这三个月，让我多了一个与自己相处的理由。
+早晨的阳光、咖啡的香气、手冲的专注——这些简单的时刻，构成了生活中最真实的幸福。
+
+“好的咖啡不需要很复杂，只需要一点点用心。”
+
+如果你也在考虑入门手冲，希望这篇分享对你有帮助。
+Cheers! ☕
+
+写于 2025年2月28日 | 手冲入门第3个月
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>咖啡</tag>
+        <tag>生活方式</tag>
+        <tag>手冲</tag>
+        <tag>入门指南</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>量化交易入门：用Python搭建第一个策略回测</title>
+    <url>/2025/03/10/2025-03-10-quant-trading-beginner/</url>
+    <content><![CDATA[
+📈 “用数据说话，让代码交易。”
+
+🤔 为什么我开始研究量化交易作为一个程序员，我对投资理财一直有个执念：能不能用技术手段，让投资更理性、更系统化？
+2024年底，A股市场的大幅波动让我意识到：
+
+情绪化交易是亏钱的主因
+人工盯盘效率太低
+历史数据里可能藏着规律
+
+于是，我开始了量化交易的学习之旅。
+🎯 量化交易是什么简单理解：用数学模型和计算机程序来执行交易决策。
+量化 vs 主观交易
+
+
+维度
+主观交易
+量化交易
+
+
+
+决策依据
+感觉、新闻、经验
+数据、模型、规则
+
+
+情绪影响
+大（恐惧、贪婪）
+小（机械执行）
+
+
+执行效率
+人工，慢
+自动化，毫秒级
+
+
+可复制性
+难
+容易
+
+
+风险控制
+依赖纪律
+可以程序化止损
+
+
+量化交易的核心流程数据获取 → 策略开发 → 回测验证 → 模拟交易 → 实盘交易
+
+🛠️ 技术栈选择为什么选 Python？
+✅ 生态完善（pandas、numpy、backtrader）
+✅ 学习曲线平缓
+✅ 社区活跃，文档丰富
+✅ 可以对接各种数据源
+
+回测框架对比
+
+
+框架
+特点
+适合
+
+
+
+Backtrader
+功能全面，文档好
+新手入门 ✅
+
+
+Zipline
+Quantopian出品
+美股为主
+
+
+vn.py
+国产，功能强
+国内实盘
+
+
+聚宽&#x2F;米筐
+在线平台
+不想搭环境
+
+
+我选了 Backtrader，因为：
+
+文档详细，社区活跃
+支持A股数据
+学习资料多
+
+🚀 搭建开发环境安装依赖pip install backtrader pandas numpy matplotlib akshare
+
+数据获取：使用 AKShareAKShare 是免费的开源财经数据接口库，非常适合入门。
+import akshare as ak# 获取贵州茅台历史数据df = ak.stock_zh_a_hist(    symbol=&quot;600519&quot;,     period=&quot;daily&quot;,    start_date=&quot;20230101&quot;,     end_date=&quot;20241231&quot;)print(df.head())
+
+输出：
+         日期    开盘    收盘    最高    最低    成交量0  2023-01-03  1725.0  1728.0  1733.0  1721.0  123451  2023-01-04  1730.0  1735.0  1740.0  1728.0  23456
+
+💡 第一个策略：双均线策略策略逻辑最简单的趋势跟踪策略：
+
+短期均线上穿长期均线 → 买入（金叉）
+短期均线下穿长期均线 → 卖出（死叉）
+
+完整代码import backtrader as btimport akshare as akimport pandas as pdfrom datetime import datetime# ============ 策略定义 ============class DualMAStrategy(bt.Strategy):    &quot;&quot;&quot;双均线策略&quot;&quot;&quot;        params = (        (&#x27;short_period&#x27;, 10),   # 短期均线周期        (&#x27;long_period&#x27;, 30),    # 长期均线周期    )        def __init__(self):        # 计算两条均线        self.short_ma = bt.indicators.SMA(            self.data.close, period=self.params.short_period        )        self.long_ma = bt.indicators.SMA(            self.data.close, period=self.params.long_period        )                # 交叉信号        self.crossover = bt.indicators.CrossOver(            self.short_ma, self.long_ma        )        def next(self):        # 当前没有持仓        if not self.position:            # 金叉信号，买入            if self.crossover &gt; 0:                self.buy()                print(f&#x27;&#123;self.data.datetime.date(0)&#125; BUY: &#123;self.data.close[0]:.2f&#125;&#x27;)                # 当前有持仓        else:            # 死叉信号，卖出            if self.crossover &lt; 0:                self.sell()                print(f&#x27;&#123;self.data.datetime.date(0)&#125; SELL: &#123;self.data.close[0]:.2f&#125;&#x27;)# ============ 数据准备 ============def get_data(symbol=&#x27;600519&#x27;, start=&#x27;20230101&#x27;, end=&#x27;20241231&#x27;):    &quot;&quot;&quot;获取A股数据&quot;&quot;&quot;    df = ak.stock_zh_a_hist(        symbol=symbol,         period=&quot;daily&quot;,        start_date=start,         end_date=end    )        # 重命名列以匹配Backtrader格式    df = df.rename(columns=&#123;        &#x27;日期&#x27;: &#x27;date&#x27;,        &#x27;开盘&#x27;: &#x27;open&#x27;,        &#x27;收盘&#x27;: &#x27;close&#x27;,        &#x27;最高&#x27;: &#x27;high&#x27;,        &#x27;最低&#x27;: &#x27;low&#x27;,        &#x27;成交量&#x27;: &#x27;volume&#x27;    &#125;)        # 转换日期格式    df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date&#x27;])    df.set_index(&#x27;date&#x27;, inplace=True)        return df# ============ 回测执行 ============def run_backtest():    # 创建Cerebro引擎    cerebro = bt.Cerebro()        # 添加策略    cerebro.addstrategy(DualMAStrategy)        # 获取数据    df = get_data(&#x27;600519&#x27;)  # 贵州茅台        # 创建数据源    data = bt.feeds.PandasData(        dataname=df,        datetime=None,  # 使用索引作为日期        open=&#x27;open&#x27;,        high=&#x27;high&#x27;,        low=&#x27;low&#x27;,        close=&#x27;close&#x27;,        volume=&#x27;volume&#x27;    )        cerebro.adddata(data)        # 设置初始资金    cerebro.broker.setcash(100000.0)        # 设置佣金（万三）    cerebro.broker.setcommission(commission=0.0003)        # 添加分析器    cerebro.addanalyzer(bt.analyzers.SharpeRatio, _name=&#x27;sharpe&#x27;)    cerebro.addanalyzer(bt.analyzers.DrawDown, _name=&#x27;drawdown&#x27;)    cerebro.addanalyzer(bt.analyzers.Returns, _name=&#x27;returns&#x27;)        # 运行前打印资金    print(f&#x27;初始资金: &#123;cerebro.broker.getvalue():.2f&#125;&#x27;)        # 运行回测    results = cerebro.run()        # 打印结果    print(f&#x27;最终资金: &#123;cerebro.broker.getvalue():.2f&#125;&#x27;)    print(f&#x27;收益率: &#123;(cerebro.broker.getvalue()/100000 - 1)*100:.2f&#125;%&#x27;)        # 打印分析结果    strat = results[0]    print(f&quot;\n夏普比率: &#123;strat.analyzers.sharpe.get_analysis()[&#x27;sharperatio&#x27;]:.3f&#125;&quot;)    print(f&quot;最大回撤: &#123;strat.analyzers.drawdown.get_analysis()[&#x27;max&#x27;][&#x27;drawdown&#x27;]:.2f&#125;%&quot;)        # 绘制图表    cerebro.plot(style=&#x27;candlestick&#x27;)if __name__ == &#x27;__main__&#x27;:    run_backtest()
+
+📊 回测结果分析贵州茅台（2023-2024）回测结果
+
+
+指标
+数值
+说明
+
+
+
+初始资金
+100,000元
+-
+
+
+最终资金
+108,450元
+-
+
+
+收益率
++8.45%
+2年
+
+
+年化收益
+~4.1%
+不算高
+
+
+夏普比率
+0.85
+风险调整后收益尚可
+
+
+最大回撤
+-15.2%
+需要忍耐的浮亏
+
+
+交易次数
+23次
+频率适中
+
+
+结果解读优点：
+
+✅ 策略有效，跑赢了活期存款
+✅ 自动化执行，无需盯盘
+✅ 有明确的买卖信号
+
+缺点：
+
+❌ 收益不算高（4.1%年化）
+❌ 最大回撤15%，需要心理素质
+❌ 震荡市会反复打脸（假信号）
+
+🎯 策略优化思路1. 加入过滤条件def next(self):    # 只在长期趋势向上时交易    if self.data.close &gt; self.long_ma:        if not self.position and self.crossover &gt; 0:            self.buy()
+
+2. 加入止损def __init__(self):    self.order = Nonedef notify_order(self, order):    if order.status in [order.Completed]:        if order.isbuy():            # 买入后设置止损（下跌5%）            self.sell(exectype=bt.Order.Stop,                      price=order.executed.price * 0.95)
+
+3. 多因子策略结合RSI、MACD等指标，减少假信号：
+# RSI过滤self.rsi = bt.indicators.RSI(self.data.close)# 只在RSI 30-70之间交易（避免超买超卖）if 30 &lt; self.rsi &lt; 70:    # 执行交易逻辑
+
+⚠️ 新手避坑指南坑1：过度拟合问题：策略在历史数据上表现完美，实盘却亏钱。
+原因：参数调得太多，适应了历史噪音而非真实规律。
+解决：
+
+用70%数据训练，30%数据测试
+参数不要调太细
+多品种、多时间段验证
+
+坑2：忽视交易成本问题：回测没算滑点和手续费，实盘收益大打折扣。
+解决：
+# 设置 realistic 的佣金和滑点cerebro.broker.setcommission(commission=0.0003)  # 万3佣金cerebro.broker.set_slippage_perc(0.0001)       # 万1滑点
+
+坑3：未来函数问题：用了”未来”的数据做决策（比如用当天的收盘价决定当天买入）。
+解决：时刻检查逻辑，确保只用当前和过去的数据。
+坑4：幸存者偏差问题：只测了表现好的股票，忽略了那些退市或暴跌的。
+解决：
+
+随机选择测试标的
+包含不同行业、不同市值的股票
+
+🚀 下一步学习计划短期（1-3个月）
+ 学习更多技术指标（RSI、MACD、布林带）
+ 实现多因子选股策略
+ 加入仓位管理（凯利公式、波动率控制）
+
+中期（3-6个月）
+ 学习统计套利策略（配对交易）
+ 了解机器学习在量化中的应用
+ 搭建模拟交易环境
+
+长期（6-12个月）
+ 接入实盘交易接口
+ 建立完整的风控体系
+ 开发多策略组合
+
+📚 推荐学习资源书籍
+《Python金融大数据分析》 - Yves Hilpisch
+《量化投资：策略与技术》 - 丁鹏
+《海龟交易法则》 - Curtis Faith
+
+网站
+聚宽 - 在线量化平台
+米筐 - 量化社区
+AKShare文档 - 数据接口
+
+GitHub项目
+backtrader - 回测框架
+vnpy - 国产量化框架
+
+
+💭 写在最后量化交易不是”躺着赚钱”的圣杯，而是：用系统化的方法，在不确定的市场中寻找统计优势。
+我的第一个双均线策略收益不高，但它让我理解了：
+
+策略需要回测验证
+风险控制和收益同样重要
+纪律比聪明更重要
+
+
+“量化交易是科学也是艺术，技术是基础，心态是核心。”
+
+希望这篇入门指南对你有帮助。如果你也在学习量化，欢迎交流！
+风险提示：本文仅供学习交流，不构成投资建议。市场有风险，投资需谨慎。
+
+写于 2025年3月10日 | 量化学习第3个月
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>量化投资</category>
+      </categories>
+      <tags>
+        <tag>量化交易</tag>
+        <tag>Python</tag>
+        <tag>Backtrader</tag>
+        <tag>投资策略</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2025年Q1书单：技术、哲学与科幻</title>
+    <url>/2025/03/25/2025-03-25-q1-reading-list/</url>
+    <content><![CDATA[
+📚 “阅读是一座随身携带的避难所。” —— 毛姆
+
+🎯 一季度阅读总结2025年的前三个月，我一共读了12本书，其中精读10本，泛读2本。
+作为一个程序员，我的阅读范围比较杂：
+
+技术类：提升专业技能
+哲学类：思考人生大问题
+科幻类：拓展想象力边界
+
+这篇书单分享这10本我觉得值得推荐的。
+
+💻 技术类（4本）1.《设计数据密集型应用》作者：Martin Kleppmann推荐度：⭐⭐⭐⭐⭐（必读）阅读时长：40小时
+为什么推荐：
+这本书被称为”后端开发的圣经”，确实名不虚传。它不是讲某个具体技术，而是讲数据系统的底层原理。
+从存储引擎、编码格式到分布式一致性，每一章都是干货。
+我的收获：
+
+理解了为什么需要多种数据库（关系型、文档型、图数据库）
+学会了评估系统的可靠性、可扩展性
+对分布式系统的权衡有了系统认知
+
+适合人群：
+
+有一定经验的后端开发
+准备面试大厂的同学
+想理解系统架构设计的工程师
+
+金句摘录：
+
+“可靠的系统必须在部分故障时也能正常工作。”
+
+
+2.《机器学习实战：基于Scikit-Learn和TensorFlow》作者：Aurélien Géron推荐度：⭐⭐⭐⭐阅读时长：25小时
+为什么推荐：
+这是我看过的最实用的机器学习入门书。
+不像很多理论书只讲公式，这本书用大量代码示例，手把手教你用Scikit-Learn和TensorFlow实现算法。
+我的收获：
+
+完整走了一遍机器学习项目流程
+理解了模型选择、调参、部署
+实现了几个实际项目（房价预测、图像分类）
+
+适合人群：
+
+想入门机器学习的程序员
+需要快速上手的工程师
+
+阅读建议：
+
+一定要跟着敲代码
+第2部分深度学习可以跳过（有点过时）
+
+
+3.《代码整洁之道》作者：Robert C. Martin（Bob大叔）推荐度：⭐⭐⭐⭐阅读时长：15小时
+为什么推荐：
+一本被推荐烂了的经典，但确实值得反复读。
+核心理念：代码是写给人看的，顺便给机器执行。
+我的收获：
+
+命名的重要性（好的命名胜过注释）
+函数应该小而专注（单一职责）
+重构的勇气和技巧
+
+实践应用：读完这本书后，我重构了一个遗留项目，把平均300行的函数拆成了30行以内，可维护性提升明显。
+适合人群：所有程序员，尤其是新手。
+
+4.《Rust程序设计语言》作者：Steve Klabnik, Carol Nichols推荐度：⭐⭐⭐⭐阅读时长：30小时
+为什么推荐：
+2025年决定学习一门新语言，选了Rust。
+这本书是官方教程，免费在线阅读，质量极高。
+学习体验：
+
+所有权系统确实很难，但理解后豁然开朗
+编译器的错误提示非常友好
+写出的代码质量确实高
+
+适合人群：
+
+想学习系统编程的开发者
+对高性能、高可靠代码感兴趣的工程师
+
+难度：⭐⭐⭐⭐⭐（不太适合纯新手）
+
+🧠 哲学类（3本）5.《人类简史》作者：尤瓦尔·赫拉利推荐度：⭐⭐⭐⭐⭐阅读时长：20小时
+为什么推荐：
+这本书改变了我对人类文明的认知。
+从认知革命、农业革命到科学革命，作者用宏大的视角梳理了人类历史。
+颠覆性观点：
+
+“虚构故事”的能力是人类称霸地球的关键
+农业革命可能是史上最大骗局
+现代社会建立在”想象的秩序”之上
+
+我的思考：作为程序员，我们经常构建虚拟世界（软件、互联网）。这本书让我理解了虚构和现实的边界，对产品设计也有启发。
+适合人群：所有人。
+
+6.《存在与时间》（选读）作者：海德格尔推荐度：⭐⭐⭐阅读时长：30小时（只读了一半）
+阅读体验：
+这本书太难了，我硬着头皮读了前半本，最后还是放弃了完整阅读。
+但收获还是有的：
+
+“向死而生”的概念：意识到生命的有限性，才能活出真正的自己
+“此在”（Dasein）：人不是现成的存在，而是不断自我塑造的过程
+
+阅读建议：
+
+不建议直接读原著，可以先看解读版本
+推荐《存在主义咖啡馆》作为入门
+
+适合人群：对哲学有浓厚兴趣的读者。
+
+7.《苏菲的世界》作者：乔斯坦·贾德推荐度：⭐⭐⭐⭐阅读时长：15小时
+为什么推荐：
+如果只能推荐一本哲学入门书，我会选这本。
+通过一个叫苏菲的女孩收到的神秘信件，串联起西方哲学史的主要流派。
+阅读体验：
+
+像看推理小说一样看哲学史
+每个哲学家的核心思想都讲得很清楚
+最后还有反转（不剧透）
+
+适合人群：
+
+哲学小白
+想了解哲学史但怕枯燥的读者
+
+
+🚀 科幻类（3本）8.《三体》三部曲作者：刘慈欣推荐度：⭐⭐⭐⭐⭐阅读时长：40小时
+重读感悟：
+这是第3次读《三体》了，每次都有新收获。
+这次关注的点：
+
+黑暗森林法则的社会学意义
+技术爆炸的可能性
+降维打击的隐喻
+
+程序员视角：
+
+三体游戏中的VR世界，和现在元宇宙概念很像
+智子的制造涉及高维空间操作，启发对多维数据的思考
+面壁计划的策略思维，可以借鉴到系统设计
+
+适合人群：所有人，尤其是中国读者（文化共鸣更强）。
+
+9.《银河帝国》系列（第1-3部）作者：阿西莫夫推荐度：⭐⭐⭐⭐阅读时长：25小时
+为什么推荐：
+科幻史上的经典，心理史学的设定太精彩了。
+核心概念：
+
+心理史学：用数学预测大规模人群的行为
+谢顿计划：通过危机推动文明发展
+机器人三定律：AI伦理的早期思考
+
+我的思考：心理史学和我们现在的大数据、AI预测有异曲同工之妙。阿西莫夫在1950年代就能想到这些，真是先知。
+适合人群：喜欢宏大叙事的科幻迷。
+
+10.《海伯利安》作者：丹·西蒙斯推荐度：⭐⭐⭐⭐⭐阅读时长：20小时
+为什么推荐：
+这是Q1读的最惊喜的一本书。
+叙事结构：7个朝圣者，7个故事，每个故事都是不同的科幻类型（太空歌剧、时间旅行、赛博朋克、恐怖…），最后串联成一个宏大叙事。
+文学性：
+
+充满了对济慈、艾略特等诗人的引用
+每个故事都有深刻的哲学思考
+文字优美，像诗一样
+
+适合人群：
+
+喜欢文学的科幻迷
+不介意慢热叙事的读者
+
+注意：这是四部曲的第一部，读完会很想继续看后面的。
+
+📊 一季度阅读统计
+
+
+类别
+数量
+总时长
+推荐度Top
+
+
+
+技术
+4本
+110小时
+《设计数据密集型应用》
+
+
+哲学
+3本
+65小时
+《人类简史》
+
+
+科幻
+3本
+85小时
+《海伯利安》
+
+
+总计
+10本
+260小时
+-
+
+
+🎯 二季度阅读计划技术类
+ 《深入理解计算机系统》
+ 《算法导论》（选读）
+ 《微服务设计》
+
+哲学类
+ 《西方哲学史》（罗素）
+ 《存在主义咖啡馆》
+
+科幻类
+ 《海伯利安》四部曲（续）
+ 《神经漫游者》
+ 《1984》（重读）
+
+
+💡 阅读方法分享我的阅读习惯
+早起阅读：每天早起1小时，安静读书
+主题阅读：一段时间集中读一个领域
+输出倒逼：读完必须写笔记或书评
+纸质+电子：技术书看纸质，小说用Kindle
+
+阅读App推荐
+微信读书：社交功能强，可以看朋友的笔记
+Notion：整理读书笔记和思维导图
+Readwise：每日回顾高亮内容
+
+
+💭 写在最后一季度读了260小时，平均每天2.9小时。
+有人说读书太慢，不如看短视频学知识。但我觉得：
+
+“短视频给你的是信息，书籍给你的是思考。”
+
+技术书让我成为更好的工程师，哲学书让我成为更清醒的人，科幻书让我保持想象力。
+希望二季度的书单同样精彩。
+如果你有好书推荐，欢迎留言！📖
+
+写于 2025年3月25日 | Q1阅读总结
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>读书</tag>
+        <tag>书单</tag>
+        <tag>书评</tag>
+        <tag>年度总结</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Docker容器化实战：从开发到部署</title>
+    <url>/2025/04/08/2025-04-08-docker-practice-guide/</url>
+    <content><![CDATA[
+🐳 “Build once, run anywhere.”
+
+🤔 为什么需要Docker还记得2014年那个著名的梗吗？
+
+“在我的机器上能跑！”
+
+环境不一致导致的问题：
+
+开发环境OK，测试环境报错
+Python版本不同导致依赖冲突
+系统库缺失导致编译失败
+新同事环境配置花了一整天
+
+Docker解决了这一切。
+🎯 Docker核心概念镜像 vs 容器
+
+
+概念
+类比
+说明
+
+
+
+镜像（Image）
+类（Class）
+只读模板，包含应用和依赖
+
+
+容器（Container）
+对象（Object）
+镜像的运行实例
+
+
+仓库（Registry）
+GitHub
+存储和分发镜像的地方
+
+
+Dockerfile
+源代码
+定义镜像的构建步骤
+
+
+关键优势┌─────────────────────────────────────────┐│  传统部署                                  ││  App A → 需要 Python 3.9                  ││  App B → 需要 Python 3.11 ← 冲突！         ││  App C → 需要 Node 18                     │└─────────────────────────────────────────┘┌─────────────────────────────────────────┐│  Docker部署                               ││  ┌─────────┐ ┌─────────┐ ┌─────────┐     ││  │Container│ │Container│ │Container│     ││  │  App A  │ │  App B  │ │  App C  │     ││  │Python3.9│ │Python3.11│ │ Node 18 │     ││  └─────────┘ └─────────┘ └─────────┘     ││         互不干扰，独立运行                   │└─────────────────────────────────────────┘
+
+🚀 快速入门安装Docker# Ubuntu/Debiancurl -fsSL https://get.docker.com | shsudo usermod -aG docker $USER# macOSbrew install --cask docker# 验证安装docker --version
+
+第一个容器# 运行Hello Worlddocker run hello-world# 运行Nginxdocker run -d -p 8080:80 nginx# 访问 http://localhost:8080
+
+常用命令速查# 镜像管理docker pull ubuntu:22.04          # 拉取镜像docker images                      # 查看本地镜像docker rmi image_id               # 删除镜像# 容器管理docker ps                         # 运行中的容器docker ps -a                      # 所有容器docker run -d --name myapp nginx  # 后台运行docker stop myapp                 # 停止容器docker rm myapp                   # 删除容器docker exec -it myapp bash        # 进入容器# 其他docker logs myapp                 # 查看日志docker stats                      # 资源使用docker system prune               # 清理无用资源
+
+💡 实战：容器化Python Web应用场景一个Flask应用，需要：
+
+Python 3.11
+Redis缓存
+PostgreSQL数据库
+
+项目结构myapp/├── app/│   ├── __init__.py│   ├── routes.py│   └── models.py├── requirements.txt├── Dockerfile└── docker-compose.yml
+
+第一步：编写Dockerfile# 使用官方Python基础镜像FROM python:3.11-slim# 设置工作目录WORKDIR /app# 安装系统依赖RUN apt-get update &amp;&amp; apt-get install -y \    gcc \    postgresql-client \    &amp;&amp; rm -rf /var/lib/apt/lists/*# 复制依赖文件COPY requirements.txt .# 安装Python依赖RUN pip install --no-cache-dir -r requirements.txt# 复制应用代码COPY . .# 暴露端口EXPOSE 5000# 健康检查HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \    CMD curl -f http://localhost:5000/health || exit 1# 启动命令CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
+
+第二步：多阶段构建优化生产环境使用多阶段构建，减小镜像体积：
+# 构建阶段FROM python:3.11-slim as builderWORKDIR /app# 安装构建依赖RUN apt-get update &amp;&amp; apt-get install -y gcc# 安装Python依赖到虚拟环境RUN python -m venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;COPY requirements.txt .RUN pip install --no-cache-dir -r requirements.txt# 生产阶段FROM python:3.11-slimWORKDIR /app# 从构建阶段复制虚拟环境COPY --from=builder /opt/venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;# 只复制必要的代码COPY app/ ./app/# 使用非root用户运行RUN useradd -m -u 1000 appuser &amp;&amp; chown -R appuser:appuser /appUSER appuserEXPOSE 5000CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
+
+优化效果：
+
+原始镜像：1.2GB
+多阶段构建后：180MB
+构建时间：减少40%
+
+第三步：Docker Compose编排version: &#x27;3.8&#x27;services:  web:    build: .    ports:      - &quot;5000:5000&quot;    environment:      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp      - REDIS_URL=redis://redis:6379/0      - FLASK_ENV=production    depends_on:      - db      - redis    volumes:      - ./logs:/app/logs    restart: unless-stopped    networks:      - app-network  db:    image: postgres:15-alpine    environment:      - POSTGRES_USER=postgres      - POSTGRES_PASSWORD=password      - POSTGRES_DB=myapp    volumes:      - postgres_data:/var/lib/postgresql/data      - ./init.sql:/docker-entrypoint-initdb.d/init.sql    ports:      - &quot;5432:5432&quot;    restart: unless-stopped    networks:      - app-network  redis:    image: redis:7-alpine    volumes:      - redis_data:/data    restart: unless-stopped    networks:      - app-network  nginx:    image: nginx:alpine    ports:      - &quot;80:80&quot;      - &quot;443:443&quot;    volumes:      - ./nginx.conf:/etc/nginx/nginx.conf      - ./ssl:/etc/nginx/ssl    depends_on:      - web    restart: unless-stopped    networks:      - app-networkvolumes:  postgres_data:  redis_data:networks:  app-network:    driver: bridge
+
+第四步：运行# 构建并启动所有服务docker-compose up -d --build# 查看状态docker-compose ps# 查看日志docker-compose logs -f web# 扩展web服务到3个实例docker-compose up -d --scale web=3# 停止并清理docker-compose down -v
+
+🛠️ 生产环境最佳实践1. 镜像安全# 使用官方镜像，指定版本FROM python:3.11.6-slim-bookworm# 不要以root运行RUN useradd -m -u 1000 appuserUSER appuser# 扫描镜像漏洞docker scan myapp:latest
+
+2. 资源限制services:  web:    deploy:      resources:        limits:          cpus: &#x27;1&#x27;          memory: 512M        reservations:          cpus: &#x27;0.5&#x27;          memory: 256M
+
+3. 日志管理services:  web:    logging:      driver: &quot;json-file&quot;      options:        max-size: &quot;10m&quot;        max-file: &quot;3&quot;
+
+4. 健康检查HEALTHCHECK --interval=30s --timeout=3s \    CMD curl -f http://localhost:5000/health || exit 1
+
+🚀 CI&#x2F;CD集成GitHub Actions工作流name: Build and Deployon:  push:    branches: [ main ]jobs:  build:    runs-on: ubuntu-latest    steps:      - uses: actions/checkout@v3            - name: Set up Docker Buildx        uses: docker/setup-buildx-action@v2            - name: Login to Registry        uses: docker/login-action@v2        with:          registry: ghcr.io          username: $&#123;&#123; github.actor &#125;&#125;          password: $&#123;&#123; secrets.GITHUB_TOKEN &#125;&#125;            - name: Build and push        uses: docker/build-push-action@v4        with:          context: .          push: true          tags: |            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:latest            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:$&#123;&#123; github.sha &#125;&#125;          cache-from: type=gha          cache-to: type=gha,mode=max  deploy:    needs: build    runs-on: ubuntu-latest    steps:      - name: Deploy to server        uses: appleboy/ssh-action@master        with:          host: $&#123;&#123; secrets.HOST &#125;&#125;          username: $&#123;&#123; secrets.USERNAME &#125;&#125;          key: $&#123;&#123; secrets.SSH_KEY &#125;&#125;          script: |            cd /opt/myapp            docker-compose pull            docker-compose up -d            docker system prune -f
+
+📊 性能优化技巧1. 镜像分层优化# 好的做法：把不常变的层放在前面FROM python:3.11-slimWORKDIR /app# 依赖变化频率低，放前面COPY requirements.txt .RUN pip install -r requirements.txt# 代码变化频率高，放后面COPY . .
+
+2. 使用.dockerignore.git.gitignoreREADME.mdDockerfile.dockerignorenode_modules__pycache__*.pyc.env.vscode.idea
+
+3. 多架构构建docker buildx create --usedocker buildx build \  --platform linux/amd64,linux/arm64 \  -t myapp:latest \  --push .
+
+⚠️ 常见陷阱陷阱1：镜像体积过大问题：安装不必要的依赖
+解决：使用多阶段构建，只保留运行必需的依赖
+陷阱2：数据丢失问题：容器重启后数据消失
+解决：使用Volumes持久化数据
+陷阱3：时区问题问题：容器内时区不对
+解决：
+ENV TZ=Asia/ShanghaiRUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime &amp;&amp; echo $TZ &gt; /etc/timezone
+
+陷阱4：权限问题问题：容器内文件权限不对
+解决：确保宿主机和容器用户UID一致
+🎯 下一步学习进阶主题
+ Kubernetes编排
+ Docker Swarm集群
+ 服务网格（Istio）
+ 容器安全扫描
+ 监控和可观测性（Prometheus + Grafana）
+
+推荐资源
+Docker官方文档
+Dockerfile最佳实践
+Kubernetes官方教程
+
+
+💭 写在最后Docker彻底改变了我的开发和部署方式。
+以前部署一个新应用，需要：
+
+准备服务器环境
+安装各种依赖
+配置系统参数
+祈祷不出错
+
+现在只需要：
+docker-compose up -d
+
+容器化不是银弹，但它解决了很多实际问题。
+如果你还没开始使用Docker，我强烈建议现在就开始。它会让你的工作流顺畅很多。
+有任何问题，欢迎在评论区交流！🐳
+
+写于 2025年4月8日 | 容器化实践总结
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>DevOps</category>
+      </categories>
+      <tags>
+        <tag>Docker</tag>
+        <tag>DevOps</tag>
+        <tag>容器化</tag>
+        <tag>CI/CD</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>比特币减半前夜：一个技术人的思考</title>
+    <url>/2025/04/22/2025-04-22-bitcoin-halving-thoughts/</url>
+    <content><![CDATA[
+₿ “在怀疑中上涨，在狂热中下跌。”
+
+🎯 写在2024年4月减半前2024年4月，比特币将迎来第4次减半。
+作为一个2020年入场的”老韭菜”，我想记录一下此时此刻的思考。
+免责声明：本文不构成投资建议，只是个人观察和思考。加密货币波动极大，投资需谨慎。
+📉 减半是什么简单解释比特币网络每产生210,000个区块（约4年），区块奖励就会减半。
+2009年：每个区块奖励 50 BTC2012年减半：25 BTC2016年减半：12.5 BTC2020年减半：6.25 BTC2024年减半：3.125 BTC ← 即将到来
+
+为什么设计减半模拟黄金稀缺性：
+
+黄金越挖越少，开采成本越来越高
+比特币通过减半，人为制造稀缺
+
+控制通胀：
+
+比特币总量上限2100万枚
+减半让新增供给逐渐减少
+最终实现通缩模型
+
+📊 历史减半回顾前三次减半表现
+
+
+减半时间
+减半前价格
+减半后最高价
+达到时间
+涨幅
+
+
+
+2012.11
+$12
+$1,163
+2013.11
+96x
+
+
+2016.7
+$650
+$19,783
+2017.12
+30x
+
+
+2020.5
+$8,700
+$69,000
+2021.11
+8x
+
+
+历史规律减半后的周期：
+
+减半前3-6个月：开始炒作，价格上涨
+减半后：短期震荡，市场消化
+减半后12-18个月：牛市到来，创历史新高
+新高后：大幅回调，进入熊市
+
+为什么？
+供需关系：减半&#x3D;供给减少50%，如果需求不变，价格理应上涨。
+🧠 技术人的视角1. 技术分析当前技术形态（2024年4月）：
+
+长期趋势：200周均线持续向上，大方向没变
+减半周期：按照历史规律，2024年底-2025年可能迎来牛市
+阻力位：前高$69,000是重要心理关口
+支撑位：$40,000-$45,000区域有较强支撑
+
+链上数据：
+
+长期持有者（&gt;1年）持仓比例处于高位，说明抛压不大
+交易所余额持续下降，说明资金在流向冷钱包
+算力创历史新高，网络安全度增强
+
+2. 基本面分析供给端：
+
+减半后日新增BTC从900枚降至450枚
+按$60,000计算，日新增抛压从$5400万降至$2700万
+
+需求端：
+
+现货比特币ETF通过（2024年1月），机构资金入场
+MicroStrategy等上市公司持续买入
+全球通胀背景下，”数字黄金”叙事强化
+
+宏观环境：
+
+美联储降息预期（2024年下半年）
+全球地缘风险增加，避险需求上升
+美元债务规模持续扩大，法币信用受质疑
+
+3. 风险因素⚠️ 必须警惕的风险：
+
+监管风险：各国政策不确定性
+技术风险：量子计算威胁（长期）
+竞争风险：其他加密货币（ETH、SOL等）的竞争
+黑天鹅：交易所暴雷、重大漏洞等
+市场情绪：贪婪指数过高时的回调
+
+💰 我的投资策略核心原则
+只用闲钱投资：不借贷、不杠杆
+长期持有：至少4年一个周期
+定投为主：不择时，平滑成本
+资产配置：BTC占加密资产的60-70%
+
+具体策略定投计划：
+每周定投金额：工资的5%买入时机：不看价格，固定时间买入卖出时机：牛市顶峰时分批卖出（见好就收）
+
+仓位管理：
+
+熊市底部：逐步加仓至目标仓位
+牛市顶部：分批减仓，保留底仓
+震荡市：持有不动
+
+减半前后操作：
+
+减半前：维持定投，不追涨
+减半后：继续定投，等待牛市
+牛市中：分批止盈，不贪心
+
+心态管理避免的陷阱：
+
+❌ FOMO（害怕错过）追高
+❌ 恐慌割肉
+❌ 杠杆合约
+❌ All in单一资产
+
+保持的心态：
+
+✅ 买在无人问津时，卖在人声鼎沸处
+✅ 波动是正常的，关注长期趋势
+✅ 永远不要投入输不起的钱
+
+🔮 未来展望乐观情景（概率30%）
+机构持续入场，ETF资金流入加速
+美联储降息，流动性宽松
+BTC突破前高，2025年达到$150,000-$200,000
+
+中性情景（概率50%）
+按部就班完成减半周期
+2024年底-2025年出现牛市，但幅度不如前几次
+BTC达到$100,000-$150,000
+
+悲观情景（概率20%）
+出现重大监管利空或黑天鹅事件
+牛市推迟或幅度有限
+BTC在$30,000-$60,000区间震荡
+
+📚 学习资源推荐书籍
+《比特币标准》 - Saifedean Ammous
+《精通比特币》 - Andreas Antonopoulos
+
+网站&#x2F;工具
+CoinMarketCap - 行情数据
+Glassnode - 链上数据分析
+Fear &amp; Greed Index - 情绪指标
+
+播客
+What Bitcoin Did
+The Pomp Podcast
+
+💭 写在最后作为一个技术人，我喜欢比特币的原因很简单：
+它是一个基于数学和密码学的去中心化系统，不依赖任何中心化权威。
+减半机制、共识算法、工作量证明——这些都是精妙的系统设计。
+当然，价格只是表象，背后是供需、情绪、宏观等多重因素的博弈。
+
+“投资是认知的变现。”
+
+在减半这个特殊时间点，我选择继续定投、长期持有。
+不是因为我确定会涨，而是因为：
+
+我相信比特币的长期价值
+我做好了长期持有的准备
+我投入的是输得起的钱
+
+4年后回看这篇文字，不知道会是什么感受。
+拭目以待。₿
+
+风险提示：加密货币波动极大，本文不构成投资建议。请根据自己的风险承受能力谨慎决策。
+
+写于 2025年4月22日 | 比特币第4次减半前夕
+]]></content>
+      <categories>
+        <category>投资笔记</category>
+      </categories>
+      <tags>
+        <tag>比特币</tag>
+        <tag>加密货币</tag>
+        <tag>投资思考</tag>
+        <tag>区块链</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我的效率工具链2025：从笔记到自动化</title>
+    <url>/2025/05/10/2025-05-10-productivity-tools-2025/</url>
+    <content><![CDATA[
+⚡ “工具不会替你思考，但可以让你思考得更高效。”
+
+🎯 为什么需要效率工具链作为一个程序员+博主+投资者，我的信息流是爆炸的：
+
+技术文章、GitHub项目、论文
+投资研报、市场数据、新闻
+书籍、播客、视频课程
+待办事项、项目进度、灵感
+
+如果没有系统化的工具链，我会淹没在信息海洋里。
+🛠️ 我的2025工具栈全景┌─────────────────────────────────────────┐│           输入层 (Input)                 ││  微信读书 · RSS · Twitter · YouTube      │└─────────────────────────────────────────┘                   ↓┌─────────────────────────────────────────┐│          收集层 (Collect)                ││  Cubox · Raindrop · 邮件 · 微信收藏       │└─────────────────────────────────────────┘                   ↓┌─────────────────────────────────────────┐│          处理层 (Process)                ││  Obsidian · Notion · Heptabase          │└─────────────────────────────────────────┘                   ↓┌─────────────────────────────────────────┐│          输出层 (Output)                 ││  Hexo博客 · Twitter · GitHub             │└─────────────────────────────────────────┘                   ↓┌─────────────────────────────────────────┐│          归档层 (Archive)                ││  NAS · GitHub · 百度云                   │└─────────────────────────────────────────┘
+
+📝 笔记管理：Obsidian + Notion 双轨制Obsidian：知识沉淀与思考用途：深度阅读、知识整理、思维连接
+核心插件：
+
+
+
+插件
+功能
+使用场景
+
+
+
+Dataview
+动态查询笔记
+生成书单、项目列表
+
+
+Templater
+模板自动化
+快速创建读书笔记
+
+
+Graph View
+知识图谱
+发现知识连接
+
+
+Excalidraw
+手绘图表
+画架构图、流程图
+
+
+Readwise Official
+同步高亮
+整合阅读笔记
+
+
+我的笔记结构：
+📁 Knowledge/  📁 00-Inbox/          # 临时收集箱  📁 01-Projects/       # 项目笔记  📁 02-Areas/          # 领域知识    📁 技术/    📁 投资/    📁 生活/  📁 03-Resources/      # 参考资料  📁 04-Archive/        # 归档
+
+读书笔记模板：
+---title: &#123;&#123;title&#125;&#125;author: &#123;&#123;author&#125;&#125;status: 在读/已读rating: ⭐⭐⭐⭐⭐date: &#123;&#123;date&#125;&#125;tags: [阅读, &#123;&#123;genre&#125;&#125;]---## 核心观点## 我的思考## 行动计划## 金句摘录
+
+Notion：项目管理与协作用途：任务追踪、项目管理、数据库
+核心数据库：
+
+
+
+数据库
+用途
+字段
+
+
+
+任务看板
+日常待办
+状态、优先级、标签、截止日期
+
+
+项目追踪
+项目进度
+阶段、负责人、里程碑、资源
+
+
+内容日历
+博客排期
+状态、发布时间、标签、字数
+
+
+投资记录
+交易日志
+标的、价格、理由、情绪
+
+
+习惯追踪
+日常习惯
+日期、完成情况、备注
+
+
+任务看板视图：
+┌─────────┬─────────┬─────────┬─────────┐│  待办   │ 进行中  │ 审核中  │  已完成  │├─────────┼─────────┼─────────┼─────────┤│ 任务A   │ 任务B   │ 任务C   │ 任务D   ││ 任务E   │         │         │ 任务F   │└─────────┴─────────┴─────────┴─────────┘
+
+Obsidian vs Notion 分工
+
+
+场景
+工具
+原因
+
+
+
+读书笔记
+Obsidian
+本地存储，连接性强
+
+
+灵感记录
+Obsidian
+快速打开，Markdown友好
+
+
+项目管理
+Notion
+看板视图，协作方便
+
+
+任务追踪
+Notion
+提醒功能，日历视图
+
+
+长期知识
+Obsidian
+图谱关系，深度链接
+
+
+临时协作
+Notion
+分享方便，权限控制
+
+
+📚 知识收集：Cubox + RaindropCubox：稍后阅读用途：保存文章、视频、播客，稍后处理
+工作流程：
+
+看到好内容 → 一键保存到Cubox
+每天固定时间（早&#x2F;晚）阅读收集的内容
+有价值的 → 高亮+评论 → 同步到Obsidian
+读完后归档
+
+优势：
+
+跨平台（浏览器插件、手机App）
+自动保存网页内容（防止链接失效）
+支持全文搜索
+
+Raindrop：书签管理用途：管理常用网站、工具、资源
+分类结构：
+📁 开发工具  📁 在线工具  📁 文档  📁 GitHub项目📁 投资研究  📁 行情网站  📁 数据分析📁 学习资源  📁 在线课程  📁 技术博客📁 生活娱乐
+
+⏰ 时间管理：日历块 + 番茄钟日历块（Time Blocking）原则：把一天分成几个大块，每块只做一类事
+我的日程安排：
+06:00-07:00  早起阅读 + 咖啡07:00-08:00  运动/冥想08:00-12:00  深度工作（编码/写作）12:00-13:00  午餐 + 休息13:00-17:00  会议/协作/杂事17:00-18:00  学习/阅读18:00-19:00  晚餐19:00-21:00  自由时间（投资研究/兴趣）21:00-22:00  复盘 + 明日计划22:00-06:00  睡眠
+
+关键：
+
+早上做最重要的事（深度工作）
+下午处理杂事（低精力时段）
+晚上不工作，留给自己
+
+番茄工作法工具：Forest App &#x2F; Pomofocus
+规则：
+
+25分钟专注 + 5分钟休息
+每4个番茄钟，长休息15-30分钟
+一个番茄钟内不切换任务
+
+适用场景：
+
+写代码
+写博客
+学习新技术
+
+🤖 自动化工作流GitHub Actions：自动化部署场景：博客自动部署
+name: Deploy Blogon:  push:    branches: [main]jobs:  deploy:    runs-on: ubuntu-latest    steps:      - uses: actions/checkout@v3            - name: Setup Node        uses: actions/setup-node@v3        with:          node-version: &#x27;18&#x27;            - name: Install &amp; Build        run: |          npm install          npm run build            - name: Deploy        uses: peaceiris/actions-gh-pages@v3        with:          github_token: $&#123;&#123; secrets.GITHUB_TOKEN &#125;&#125;          publish_dir: ./public
+
+Python脚本：数据处理自动化场景：每日投资数据更新
+#!/usr/bin/env python3&quot;&quot;&quot;每日投资数据更新脚本&quot;&quot;&quot;import akshare as akimport pandas as pdfrom datetime import datetimedef update_portfolio():    &quot;&quot;&quot;更新投资组合数据&quot;&quot;&quot;    # 获取持仓数据    holdings = pd.read_csv(&#x27;holdings.csv&#x27;)        # 获取最新价格    for symbol in holdings[&#x27;symbol&#x27;]:        price = ak.stock_zh_a_spot_em()        # 更新价格...        # 计算收益    # 保存到Notion/Excel        print(f&quot;[&#123;datetime.now()&#125;] 投资组合更新完成&quot;)if __name__ == &#x27;__main__&#x27;:    update_portfolio()
+
+定时执行（crontab）：
+# 每天收盘后更新0 16 * * 1-5 /usr/bin/python3 /home/user/scripts/update_portfolio.py
+
+Zapier&#x2F;Make：跨应用自动化场景：阅读工作流自动化
+触发：在Cubox中高亮文章  ↓动作1：同步高亮到Readwise  ↓动作2：Readwise同步到Obsidian  ↓动作3：发送钉钉通知
+
+💻 程序员专用工具开发环境
+
+
+工具
+用途
+推荐理由
+
+
+
+Warp
+终端
+AI加持，命令提示
+
+
+Fig
+终端补全
+自动补全，节省时间
+
+
+TablePlus
+数据库管理
+简洁高效
+
+
+Postman
+API测试
+行业标准
+
+
+Docker Desktop
+容器管理
+开发部署一体化
+
+
+代码管理
+
+
+工具
+用途
+
+
+
+GitHub
+代码托管 + Actions
+
+
+GitHub Copilot
+AI代码补全
+
+
+SourceTree
+Git可视化（复杂操作）
+
+
+GitLens
+VS Code插件，代码追溯
+
+
+AI辅助工具
+
+
+工具
+用途
+场景
+
+
+
+ChatGPT
+通用问答
+技术调研、代码解释
+
+
+Claude
+长文档分析
+读论文、总结文档
+
+
+GitHub Copilot
+代码生成
+日常编码
+
+
+Midjourney
+图片生成
+博客配图
+
+
+Notion AI
+笔记整理
+会议纪要、内容润色
+
+
+📊 量化自我：数据追踪追踪哪些数据
+
+
+类别
+指标
+工具
+
+
+
+健康
+睡眠、运动、体重
+Apple Health, 小米手环
+
+
+时间
+屏幕时间、App使用
+Screen Time, RescueTime
+
+
+财务
+支出、收入、投资
+随手记, Notion
+
+
+学习
+阅读时长、课程进度
+微信读书, Coursera
+
+
+工作
+代码提交、任务完成
+GitHub, Notion
+
+
+每周复盘模板## 本周数据- 阅读：X 小时- 编码：X 小时- 运动：X 次- 睡眠：平均 X 小时## 成就1. 2. ## 问题1. 2. ## 下周计划1. 2. 
+
+⚠️ 工具链的陷阱陷阱1：工具完美主义问题：花更多时间配置工具，而不是使用工具
+解决：
+
+80&#x2F;20法则：20%的功能满足80%的需求
+先用起来，再逐步优化
+不要频繁更换工具
+
+陷阱2：过度自动化问题：为了自动化而自动化，反而更复杂
+解决：
+
+手动做3次才考虑自动化
+自动化的收益 &gt; 维护成本
+
+陷阱3：数据焦虑问题：追踪太多数据，反而焦虑
+解决：
+
+只追踪最重要的3-5个指标
+数据是参考，不是目标
+
+🎯 给你的建议如果你也想建立效率工具链，我的建议是：
+第一步：确定核心需求（1周）问自己：
+
+我最常做哪些重复性工作？
+我的信息是如何流动的？
+我想提升什么方面？
+
+第二步：选择基础工具（2-4周）从简开始：
+
+笔记：Obsidian（本地）或 Notion（在线）
+任务：Notion 或 Todoist
+日历：系统自带
+
+第三步：建立工作流（1-2个月）形成习惯：
+
+每天早上看今日任务
+固定时间处理收件箱
+每周日复盘
+
+第四步：逐步优化（持续）根据使用情况调整：
+
+添加自动化
+优化模板
+引入新工具
+
+📱 快速参考清单必装App（手机）
+ Cubox（稍后阅读）
+ Notion（任务管理）
+ 微信读书（阅读）
+ Forest（专注计时）
+ 记账软件（随手记&#x2F;钱迹）
+
+必装工具（电脑）
+ Obsidian（知识管理）
+ Warp（终端）
+ VS Code（编辑器）
+ Docker Desktop
+ TablePlus（数据库）
+
+
+💭 写在最后工具只是手段，不是目的。
+最好的工具链是：让你忘记工具的存在，专注于事情本身。
+我用了2年时间迭代出这套工具链，但它可能不适合你。
+关键是理解你的需求，然后找到适合的工具组合。
+如果你有任何工具相关的问题，欢迎留言交流！⚡
+
+写于 2025年5月10日 | 效率工具实践2年总结
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>效率工具</category>
+      </categories>
+      <tags>
+        <tag>工作流</tag>
+        <tag>效率工具</tag>
+        <tag>生产力</tag>
+        <tag>Notion</tag>
+        <tag>Obsidian</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>咖啡烘焙笔记：理解风味轮与产区特色</title>
+    <url>/2025/05/25/2025-05-25-coffee-roasting-notes/</url>
+    <content><![CDATA[
+🔥 “烘焙是咖啡风味的决定性时刻。”
+
+🌱 从手冲到烘焙的进阶距离我开始手冲咖啡已经3个月了。
+在这个过程中，我逐渐意识到：一杯好咖啡，50%取决于烘焙。
+无论你用多贵的设备、多熟练的手法，如果豆子烘焙得不好，一切都是白搭。
+于是，我决定深入了解烘焙。
+🔥 烘焙的基本原理烘焙是什么简单说，就是加热生豆，引发美拉德反应和焦糖化反应，发展出咖啡的风味。
+烘焙过程中的关键阶段温度  │230°C ├───────────────── 二爆开始      │210°C ├───────── 一爆结束/二爆开始      │    ╱╲200°C ├────╱  ╲──── 一爆开始（关键节点）      │   ╱    ╲180°C ├──╱      ╲      │╱          ╲150°C ├───────────── 转黄点      │ 20°C ├───────────── 入豆      └──────────────────────────→ 时间      0    5    10   15   20  分钟
+
+关键节点：
+
+
+
+阶段
+温度
+现象
+风味发展
+
+
+
+脱水期
+20-150°C
+水分蒸发
+青草味消失
+
+
+转黄
+150°C
+颜色变黄
+面包香
+
+
+梅纳反应
+150-180°C
+颜色变褐
+香气发展
+
+
+一爆
+195-205°C
+爆裂声
+酸质、甜感
+
+
+发展期
+一爆后
+风味定型
+风味平衡
+
+
+二爆
+220-230°C
+第二次爆裂
+苦味增加
+
+
+🎯 烘焙度与风味常见烘焙度
+
+
+烘焙度
+颜色
+风味特点
+适合的豆子
+
+
+
+浅烘
+肉桂色
+酸质明亮，花香果香
+非洲豆（耶加、肯亚）
+
+
+中浅烘
+栗子色
+酸甜平衡，层次丰富
+中美豆（巴拿马、哥斯达黎加）
+
+
+中烘
+深褐色
+甜感突出，醇厚
+南美豆（巴西、哥伦比亚）
+
+
+中深烘
+深褐色
+苦味明显，巧克力
+曼特宁、巴西
+
+
+深烘
+近黑色
+焦苦味，烟熏
+意式拼配
+
+
+我的偏好经过大量杯测（品尝），我发现：
+
+手冲：喜欢中浅烘，保留产区特色
+意式：喜欢中深烘，醇厚适合加奶
+冷萃：喜欢中烘，甜感突出
+
+🌍 产区特色与烘焙策略非洲产区代表：埃塞俄比亚、肯尼亚、卢旺达
+生豆特点：
+
+密度高
+酸质明亮
+花香、果香丰富
+
+烘焙策略：
+目标：浅烘到中浅烘（一爆后45-60秒出锅）策略：- 快烘（10-12分钟）保留花果香- 发展期不要太长，避免酸质变钝- 注意一爆密集度，非洲豆一爆通常很剧烈
+
+我的烘焙记录：
+豆子：埃塞俄比亚 耶加雪菲 G1 日晒入豆温：180°C发展时间：11分30秒出锅温：205°C（一爆后50秒）结果：花香明显，柑橘酸质，茶感余韵评分：8.5/10
+
+中南美洲产区代表：哥伦比亚、巴拿马、哥斯达黎加、危地马拉
+生豆特点：
+
+平衡，酸甜适中
+坚果、巧克力风味
+醇厚度好
+
+烘焙策略：
+目标：中烘（一爆后60-90秒出锅）策略：- 中等烘焙时间（12-13分钟）- 发展期适中，平衡酸甜- 可以稍微发展焦糖化，增加甜感
+
+我的烘焙记录：
+豆子：哥伦比亚 蕙兰 水洗入豆温：180°C发展时间：12分45秒出锅温：210°C（一爆后70秒）结果：焦糖甜感，坚果香气，平衡度高评分：8/10
+
+亚洲产区代表：印尼（曼特宁）、云南、越南
+生豆特点：
+
+醇厚度高
+草本、香料风味
+低酸
+
+烘焙策略：
+目标：中深烘（一爆后90-120秒或进入二爆）策略：- 可以慢烘（13-14分钟）- 发展期较长，增加醇厚度- 曼特宁可以进入二爆初段
+
+我的烘焙记录：
+豆子：印尼 曼特宁 G1 湿刨法入豆温：170°C（密度较低，入豆温稍低）发展时间：14分20秒出锅温：218°C（一爆后110秒）结果：草本香气，黑巧克力，醇厚饱满评分：7.5/10（个人偏好不太喜欢曼特宁）
+
+🎡 咖啡风味轮解读风味轮的逻辑                花香                 │果香 ────────────┼──────────── 甜味（柑橘/浆果）     │         （焦糖/蜂蜜）                 │酸质 ────────────┼──────────── 坚果                 │         （杏仁/榛果）                 │草本植物 ─────────┴──────────── 巧克力/可可                 │                香料
+
+如何描述风味初学者误区：
+
+❌ “好喝” &#x2F; “不好喝”
+❌ “酸” &#x2F; “不酸”
+
+进阶描述：
+
+✅ “明亮的柑橘酸质，类似橙子和柠檬”
+✅ “有茉莉花香，余韵带有蜂蜜甜感”
+✅ “醇厚度像牛奶巧克力，带有杏仁香气”
+
+我的风味词汇库酸质类型：
+
+柑橘类：柠檬、橙子、柚子
+浆果类：草莓、蓝莓、黑莓
+核果类：桃子、杏子、李子
+
+甜感类型：
+
+焦糖类：焦糖、太妃糖、红糖
+水果类：蜂蜜、枫糖、果酱
+糖类：白糖、棉花糖
+
+香气类型：
+
+花香：茉莉花、玫瑰、薰衣草
+果香：热带水果、莓果
+其他：巧克力、坚果、香料
+
+📊 烘焙曲线分析理想的烘焙曲线温度(°C)  │230 ├────────────────────────────────    │                          ╱220 ├────────────────────╱────╱    │                ╱   ╱210 ├──────────╱────╱───╱    │      ╱   ╱   ╱200 ├────╱────╱───╱    │   ╱   ╱190 ├──╱───╱    │  ╱180 ├─╱    │╱150 ├─────── 转黄点    │ 20 ├────────────────────────────────    └────────────────────────────────→ 时间(分钟)    0   3   6   9  12  15  18
+
+关键指标：
+
+
+
+指标
+理想范围
+说明
+
+
+
+总烘焙时间
+10-15分钟
+太短风味发展不足，太长风味流失
+
+
+转黄时间
+4-6分钟
+脱水期要充足
+
+
+一爆时间
+8-11分钟
+决定酸质发展
+
+
+发展时间比例
+20-25%
+总时间的1&#x2F;5-1&#x2F;4
+
+
+常见问题分析问题1：青草味&#x2F;生味
+
+原因：脱水期不够，豆芯没熟
+解决：延长脱水期，或提高入豆温
+
+问题2：酸味尖锐
+
+原因：发展期太短，或出锅太早
+解决：延长发展期，或提高出锅温度
+
+问题3：苦味&#x2F;焦味
+
+原因：烘焙过度，或升温太快
+解决：降低出锅温度，或降低升温速率
+
+问题4：风味平淡
+
+原因：烘焙太均匀，没有突出特点
+解决：根据豆子特点调整烘焙策略
+
+☕ 杯测（Cupping）方法杯测流程1. 研磨：粗砂糖颗粒大小2. 闻干香：记录干香3. 注水：94°C热水，浸泡4分钟4. 破渣：用勺子破开粉层，闻湿香5. 撇渣：撇去表面浮渣6. 品尝：用勺子舀取，用力吸入7. 评分：根据风味、酸质、醇厚度等评分
+
+杯测表
+
+
+项目
+满分
+我的评分
+备注
+
+
+
+干香
+10
+
+
+
+
+湿香
+10
+
+
+
+
+风味
+25
+
+
+
+
+余韵
+10
+
+
+
+
+酸质
+10
+
+
+
+
+醇厚度
+10
+
+
+
+
+一致性
+10
+
+
+
+
+平衡度
+10
+
+
+
+
+整体
+10
+
+
+
+
+总分
+100
+
+
+
+
+🛒 生豆购买指南购买渠道
+
+
+渠道
+优点
+缺点
+
+
+
+淘宝&#x2F;天猫
+方便，选择多
+品质参差不齐
+
+
+咖啡烘焙商
+品质保证
+价格较高
+
+
+生豆商
+新鲜，可选产地
+起订量大
+
+
+咖啡展会
+可以杯测
+机会少
+
+
+选择建议新手建议：
+
+先买小样包（100-200g），多试几种
+选择知名产区的豆子（耶加、肯尼亚、哥伦比亚）
+注意烘焙日期，选1个月内的
+
+进阶选择：
+
+关注产季，买当季的豆子
+尝试特殊处理法（日晒、蜜处理、厌氧）
+建立与烘焙商的关系，获取好豆子
+
+🎯 我的烘焙目标2025年目标
+ 烘焙50+批豆子
+ 建立个人风味数据库
+ 掌握3个产区（非洲、中南美、亚洲）
+ 能稳定复刻喜欢的风味
+
+学习计划Month 1-2：基础掌握
+
+理解烘焙曲线
+掌握一爆的判断
+能稳定出品可饮用的咖啡
+
+Month 3-4：风味探索
+
+尝试不同烘焙度
+记录风味笔记
+建立个人偏好
+
+Month 5-6：进阶技巧
+
+学习ROR（升温速率）控制
+尝试慢烘和快烘
+探索不同处理法的特点
+
+
+💭 写在最后烘焙是一门科学，也是一门艺术。
+你可以用数据（温度、时间、ROR）来控制，但最终的风味还是需要用舌头来判断。
+每一次烘焙都是一次实验，记录、品尝、调整，不断迭代。
+最重要的是：享受这个过程。
+从生豆到熟豆，从烘焙到冲泡，最后那一杯咖啡的香气，是对所有努力的最好回报。
+
+“烘焙没有标准答案，只有不断探索。”
+
+如果你也对咖啡烘焙感兴趣，欢迎交流！🔥☕
+
+写于 2025年5月25日 | 烘焙学习第2个月
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>咖啡</tag>
+        <tag>咖啡烘焙</tag>
+        <tag>风味轮</tag>
+        <tag>产区</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Web3开发初探：智能合约与DApp搭建</title>
+    <url>/2025/06/12/2025-06-12-web3-development-guide/</url>
+    <content><![CDATA[
+⛓️ “代码即法律，在区块链上成为现实。”
+
+🤔 为什么学习Web3开发作为一个程序员，我对Web3的态度经历了三个阶段：
+
+2021年：炒作期，觉得都是骗局
+2022-2023年：熊市沉淀期，开始认真研究技术
+2024年至今：理解了去中心化的价值，决定深入学习
+
+Web3不仅仅是加密货币，它是一种新的计算范式：
+
+代码开源且可验证
+数据所有权归用户
+去中心化治理
+
+作为开发者，了解这个领域可以：
+
+拓展技术视野
+抓住新的职业机会
+理解未来互联网的可能形态
+
+🛠️ 技术栈选择开发语言：Solidity为什么选择Solidity？
+
+以太坊生态最成熟
+学习资源丰富
+职业机会多
+
+备选：Rust（Solana）、Move（Aptos&#x2F;Sui）
+开发框架：Hardhat对比：
+
+
+
+框架
+特点
+适合
+
+
+
+Hardhat
+灵活，插件丰富
+专业开发 ✅
+
+
+Foundry
+快速，Solidity测试
+高级用户
+
+
+Truffle
+老牌，稳定
+入门学习
+
+
+我选Hardhat，因为文档好，社区活跃。
+🚀 环境搭建安装依赖# 创建项目目录mkdir my-web3-projectcd my-web3-project# 初始化npm项目npm init -y# 安装Hardhatnpm install --save-dev hardhat# 初始化Hardhat项目npx hardhat init# 选择: Create a TypeScript project# 安装其他依赖npm install --save-dev @nomicfoundation/hardhat-toolboxnpm install dotenv
+
+项目结构my-web3-project/├── contracts/          # 智能合约├── scripts/            # 部署脚本├── test/               # 测试文件├── hardhat.config.ts   # Hardhat配置├── .env                # 环境变量（不提交到git）└── package.json
+
+Hardhat配置// hardhat.config.tsimport &#123; HardhatUserConfig &#125; from &quot;hardhat/config&quot;;import &quot;@nomicfoundation/hardhat-toolbox&quot;;import * as dotenv from &quot;dotenv&quot;;dotenv.config();const config: HardhatUserConfig = &#123;  solidity: &quot;0.8.19&quot;,  networks: &#123;    hardhat: &#123;      chainId: 1337    &#125;,    sepolia: &#123;      url: process.env.SEPOLIA_RPC_URL || &quot;&quot;,      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : []    &#125;,    mainnet: &#123;      url: process.env.MAINNET_RPC_URL || &quot;&quot;,      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : []    &#125;  &#125;,  etherscan: &#123;    apiKey: process.env.ETHERSCAN_API_KEY  &#125;&#125;;export default config;
+
+💡 实战1：ERC20代币合约什么是ERC20ERC20是以太坊代币标准，定义了代币的基本功能：
+
+转账
+查询余额
+授权
+
+完整代码// contracts/MyToken.sol// SPDX-License-Identifier: MITpragma solidity ^0.8.19;import &quot;@openzeppelin/contracts/token/ERC20/ERC20.sol&quot;;import &quot;@openzeppelin/contracts/access/Ownable.sol&quot;;contract MyToken is ERC20, Ownable &#123;    uint256 public constant MAX_SUPPLY = 1000000 * 10**18; // 100万代币    uint256 public constant INITIAL_SUPPLY = 100000 * 10**18; // 初始发行10万        // 事件定义    event TokensMinted(address indexed to, uint256 amount);    event TokensBurned(address indexed from, uint256 amount);        constructor() ERC20(&quot;My Token&quot;, &quot;MTK&quot;) Ownable(msg.sender) &#123;        _mint(msg.sender, INITIAL_SUPPLY);    &#125;        // 铸造新代币（仅限合约所有者）    function mint(address to, uint256 amount) public onlyOwner &#123;        require(totalSupply() + amount &lt;= MAX_SUPPLY, &quot;Exceeds max supply&quot;);        _mint(to, amount);        emit TokensMinted(to, amount);    &#125;        // 销毁代币    function burn(uint256 amount) public &#123;        _burn(msg.sender, amount);        emit TokensBurned(msg.sender, amount);    &#125;        // 空投功能    function airdrop(address[] calldata recipients, uint256 amount) external onlyOwner &#123;        require(recipients.length &gt; 0, &quot;Empty recipients list&quot;);        require(balanceOf(msg.sender) &gt;= amount * recipients.length, &quot;Insufficient balance&quot;);                for (uint i = 0; i &lt; recipients.length; i++) &#123;            _transfer(msg.sender, recipients[i], amount);        &#125;    &#125;        // 查询合约ETH余额    function getContractBalance() external view returns (uint256) &#123;        return address(this).balance;    &#125;        // 提取合约ETH（仅限所有者）    function withdraw() external onlyOwner &#123;        uint256 balance = address(this).balance;        require(balance &gt; 0, &quot;No ETH to withdraw&quot;);                (bool success, ) = payable(owner()).call&#123;value: balance&#125;(&quot;&quot;);        require(success, &quot;Transfer failed&quot;);    &#125;        receive() external payable &#123;&#125;&#125;
+
+编译合约npx hardhat compile
+
+编写测试// test/MyToken.test.tsimport &#123; expect &#125; from &quot;chai&quot;;import &#123; ethers &#125; from &quot;hardhat&quot;;import &#123; MyToken &#125; from &quot;../typechain-types&quot;;describe(&quot;MyToken&quot;, function () &#123;  let myToken: MyToken;  let owner: any;  let addr1: any;  let addr2: any;  beforeEach(async function () &#123;    [owner, addr1, addr2] = await ethers.getSigners();        const MyTokenFactory = await ethers.getContractFactory(&quot;MyToken&quot;);    myToken = await MyTokenFactory.deploy();    await myToken.waitForDeployment();  &#125;);  describe(&quot;Deployment&quot;, function () &#123;    it(&quot;Should set the right owner&quot;, async function () &#123;      expect(await myToken.owner()).to.equal(owner.address);    &#125;);    it(&quot;Should assign the total supply of tokens to the owner&quot;, async function () &#123;      const ownerBalance = await myToken.balanceOf(owner.address);      expect(await myToken.totalSupply()).to.equal(ownerBalance);    &#125;);    it(&quot;Should have correct name and symbol&quot;, async function () &#123;      expect(await myToken.name()).to.equal(&quot;My Token&quot;);      expect(await myToken.symbol()).to.equal(&quot;MTK&quot;);    &#125;);  &#125;);  describe(&quot;Transactions&quot;, function () &#123;    it(&quot;Should transfer tokens between accounts&quot;, async function () &#123;      await myToken.transfer(addr1.address, 50);      const addr1Balance = await myToken.balanceOf(addr1.address);      expect(addr1Balance).to.equal(50);    &#125;);    it(&quot;Should fail if sender doesn&#x27;t have enough tokens&quot;, async function () &#123;      const initialOwnerBalance = await myToken.balanceOf(owner.address);            await expect(        myToken.connect(addr1).transfer(owner.address, 1)      ).to.be.revertedWithCustomError(myToken, &quot;ERC20InsufficientBalance&quot;);      expect(await myToken.balanceOf(owner.address)).to.equal(initialOwnerBalance);    &#125;);  &#125;);  describe(&quot;Minting&quot;, function () &#123;    it(&quot;Should allow owner to mint tokens&quot;, async function () &#123;      await myToken.mint(addr1.address, 100);      expect(await myToken.balanceOf(addr1.address)).to.equal(100);    &#125;);    it(&quot;Should not allow non-owner to mint tokens&quot;, async function () &#123;      await expect(        myToken.connect(addr1).mint(addr1.address, 100)      ).to.be.revertedWithCustomError(myToken, &quot;OwnableUnauthorizedAccount&quot;);    &#125;);    it(&quot;Should not exceed max supply&quot;, async function () &#123;      const maxSupply = await myToken.MAX_SUPPLY();      await expect(        myToken.mint(addr1.address, maxSupply)      ).to.be.revertedWith(&quot;Exceeds max supply&quot;);    &#125;);  &#125;);&#125;);
+
+运行测试：
+npx hardhat test
+
+部署脚本// scripts/deploy.tsimport &#123; ethers &#125; from &quot;hardhat&quot;;async function main() &#123;  const [deployer] = await ethers.getSigners();  console.log(&quot;Deploying contracts with the account:&quot;, deployer.address);  const MyToken = await ethers.getContractFactory(&quot;MyToken&quot;);  const myToken = await MyToken.deploy();  await myToken.waitForDeployment();  console.log(&quot;MyToken deployed to:&quot;, await myToken.getAddress());  console.log(&quot;Token name:&quot;, await myToken.name());  console.log(&quot;Token symbol:&quot;, await myToken.symbol());  console.log(&quot;Total supply:&quot;, await myToken.totalSupply());&#125;main()  .then(() =&gt; process.exit(0))  .catch((error) =&gt; &#123;    console.error(error);    process.exit(1);  &#125;);
+
+部署到本地网络：
+npx hardhat run scripts/deploy.ts
+
+部署到测试网：
+npx hardhat run scripts/deploy.ts --network sepolia
+
+🎨 实战2：NFT合约什么是ERC721ERC721是非同质化代币标准，每个代币都是唯一的。
+应用场景：数字艺术品、游戏道具、身份凭证等。
+NFT合约代码// contracts/MyNFT.sol// SPDX-License-Identifier: MITpragma solidity ^0.8.19;import &quot;@openzeppelin/contracts/token/ERC721/ERC721.sol&quot;;import &quot;@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol&quot;;import &quot;@openzeppelin/contracts/access/Ownable.sol&quot;;import &quot;@openzeppelin/contracts/utils/Counters.sol&quot;;contract MyNFT is ERC721, ERC721URIStorage, Ownable &#123;    using Counters for Counters.Counter;        Counters.Counter private _tokenIdCounter;        uint256 public constant MAX_SUPPLY = 10000;    uint256 public constant MINT_PRICE = 0.01 ether;    uint256 public constant MAX_PER_WALLET = 5;        string public baseTokenURI;    bool public saleIsActive = false;        mapping(address =&gt; uint256) public walletMints;        event NFTMinted(address indexed minter, uint256 indexed tokenId);    event SaleStateChanged(bool isActive);        constructor(string memory _baseURI) ERC721(&quot;My NFT Collection&quot;, &quot;MNFT&quot;) Ownable(msg.sender) &#123;        baseTokenURI = _baseURI;    &#125;        function mint() public payable &#123;        require(saleIsActive, &quot;Sale is not active&quot;);        require(msg.value &gt;= MINT_PRICE, &quot;Insufficient payment&quot;);        require(_tokenIdCounter.current() &lt; MAX_SUPPLY, &quot;Max supply reached&quot;);        require(walletMints[msg.sender] &lt; MAX_PER_WALLET, &quot;Max per wallet reached&quot;);                uint256 tokenId = _tokenIdCounter.current();        _tokenIdCounter.increment();                _safeMint(msg.sender, tokenId);        walletMints[msg.sender]++;                emit NFTMinted(msg.sender, tokenId);    &#125;        function mintMultiple(uint256 quantity) public payable &#123;        require(saleIsActive, &quot;Sale is not active&quot;);        require(msg.value &gt;= MINT_PRICE * quantity, &quot;Insufficient payment&quot;);        require(_tokenIdCounter.current() + quantity &lt;= MAX_SUPPLY, &quot;Would exceed max supply&quot;);        require(walletMints[msg.sender] + quantity &lt;= MAX_PER_WALLET, &quot;Would exceed max per wallet&quot;);                for (uint256 i = 0; i &lt; quantity; i++) &#123;            uint256 tokenId = _tokenIdCounter.current();            _tokenIdCounter.increment();            _safeMint(msg.sender, tokenId);            emit NFTMinted(msg.sender, tokenId);        &#125;                walletMints[msg.sender] += quantity;    &#125;        function toggleSale() public onlyOwner &#123;        saleIsActive = !saleIsActive;        emit SaleStateChanged(saleIsActive);    &#125;        function setBaseURI(string memory _baseURI) public onlyOwner &#123;        baseTokenURI = _baseURI;    &#125;        function withdraw() public onlyOwner &#123;        uint256 balance = address(this).balance;        require(balance &gt; 0, &quot;No funds to withdraw&quot;);                (bool success, ) = payable(owner()).call&#123;value: balance&#125;(&quot;&quot;);        require(success, &quot;Transfer failed&quot;);    &#125;        function _baseURI() internal view override returns (string memory) &#123;        return baseTokenURI;    &#125;        function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) &#123;        return super.tokenURI(tokenId);    &#125;        function supportsInterface(bytes4 interfaceId) public view override(ERC721, ERC721URIStorage) returns (bool) &#123;        return super.supportsInterface(interfaceId);    &#125;        function totalSupply() public view returns (uint256) &#123;        return _tokenIdCounter.current();    &#125;&#125;
+
+🌐 构建前端DApp技术栈
+React + TypeScript
+ethers.js - 与区块链交互
+Tailwind CSS - 样式
+RainbowKit - 钱包连接
+
+安装前端依赖# 在项目根目录创建前端文件夹mkdir frontendcd frontendnpx create-react-app . --template typescript# 安装依赖npm install ethers @rainbow-me/rainbowkit wagmi viemnpm install -D tailwindcss postcss autoprefixernpx tailwindcss init -p
+
+连接钱包组件// frontend/src/App.tsximport &#123; RainbowKitProvider, getDefaultConfig &#125; from &#x27;@rainbow-me/rainbowkit&#x27;;import &#123; WagmiProvider &#125; from &#x27;wagmi&#x27;;import &#123; mainnet, sepolia &#125; from &#x27;wagmi/chains&#x27;;import &#123; QueryClient, QueryClientProvider &#125; from &#x27;@tanstack/react-query&#x27;;import &#x27;@rainbow-me/rainbowkit/styles.css&#x27;;import TokenDashboard from &#x27;./components/TokenDashboard&#x27;;const config = getDefaultConfig(&#123;  appName: &#x27;My Web3 App&#x27;,  projectId: &#x27;YOUR_WALLET_CONNECT_PROJECT_ID&#x27;,  chains: [mainnet, sepolia],  ssr: true,&#125;);const queryClient = new QueryClient();function App() &#123;  return (    &lt;WagmiProvider config=&#123;config&#125;&gt;      &lt;QueryClientProvider client=&#123;queryClient&#125;&gt;        &lt;RainbowKitProvider&gt;          &lt;div className=&quot;min-h-screen bg-gray-100&quot;&gt;            &lt;header className=&quot;bg-white shadow&quot;&gt;              &lt;div className=&quot;max-w-7xl mx-auto py-6 px-4 flex justify-between items-center&quot;&gt;                &lt;h1 className=&quot;text-3xl font-bold text-gray-900&quot;&gt;My Web3 App&lt;/h1&gt;                &lt;ConnectButton /&gt;              &lt;/div&gt;            &lt;/header&gt;            &lt;main className=&quot;max-w-7xl mx-auto py-6 px-4&quot;&gt;              &lt;TokenDashboard /&gt;            &lt;/main&gt;          &lt;/div&gt;        &lt;/RainbowKitProvider&gt;      &lt;/QueryClientProvider&gt;    &lt;/WagmiProvider&gt;  );&#125;export default App;
+
+代币交互组件// frontend/src/components/TokenDashboard.tsximport &#123; useAccount, useReadContract, useWriteContract &#125; from &#x27;wagmi&#x27;;import &#123; formatUnits, parseUnits &#125; from &#x27;viem&#x27;;import &#123; useState &#125; from &#x27;react&#x27;;const TOKEN_ABI = [  &quot;function balanceOf(address owner) view returns (uint256)&quot;,  &quot;function transfer(address to, uint256 amount) returns (bool)&quot;,  &quot;function totalSupply() view returns (uint256)&quot;,  &quot;function name() view returns (string)&quot;,  &quot;function symbol() view returns (string)&quot;];const TOKEN_ADDRESS = &quot;YOUR_DEPLOYED_CONTRACT_ADDRESS&quot;;export default function TokenDashboard() &#123;  const &#123; address, isConnected &#125; = useAccount();  const [recipient, setRecipient] = useState(&#x27;&#x27;);  const [amount, setAmount] = useState(&#x27;&#x27;);    const &#123; data: balance &#125; = useReadContract(&#123;    address: TOKEN_ADDRESS,    abi: TOKEN_ABI,    functionName: &#x27;balanceOf&#x27;,    args: address ? [address] : undefined,  &#125;);    const &#123; data: tokenName &#125; = useReadContract(&#123;    address: TOKEN_ADDRESS,    abi: TOKEN_ABI,    functionName: &#x27;name&#x27;,  &#125;);    const &#123; writeContract &#125; = useWriteContract();    const handleTransfer = () =&gt; &#123;    if (!recipient || !amount) return;        writeContract(&#123;      address: TOKEN_ADDRESS,      abi: TOKEN_ABI,      functionName: &#x27;transfer&#x27;,      args: [recipient, parseUnits(amount, 18)],    &#125;);  &#125;;    if (!isConnected) &#123;    return &lt;div className=&quot;text-center py-10&quot;&gt;请连接钱包&lt;/div&gt;;  &#125;    return (    &lt;div className=&quot;bg-white shadow rounded-lg p-6&quot;&gt;      &lt;h2 className=&quot;text-2xl font-bold mb-4&quot;&gt;&#123;tokenName&#125;&lt;/h2&gt;            &lt;div className=&quot;mb-6&quot;&gt;        &lt;p className=&quot;text-gray-600&quot;&gt;我的余额&lt;/p&gt;        &lt;p className=&quot;text-3xl font-bold&quot;&gt;          &#123;balance ? formatUnits(balance, 18) : &#x27;0&#x27;&#125; MTK        &lt;/p&gt;      &lt;/div&gt;            &lt;div className=&quot;space-y-4&quot;&gt;        &lt;h3 className=&quot;text-lg font-semibold&quot;&gt;转账&lt;/h3&gt;        &lt;input          type=&quot;text&quot;          placeholder=&quot;接收地址&quot;          value=&#123;recipient&#125;          onChange=&#123;(e) =&gt; setRecipient(e.target.value)&#125;          className=&quot;w-full p-2 border rounded&quot;        /&gt;        &lt;input          type=&quot;number&quot;          placeholder=&quot;数量&quot;          value=&#123;amount&#125;          onChange=&#123;(e) =&gt; setAmount(e.target.value)&#125;          className=&quot;w-full p-2 border rounded&quot;        /&gt;        &lt;button          onClick=&#123;handleTransfer&#125;          className=&quot;w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600&quot;        &gt;          转账        &lt;/button&gt;      &lt;/div&gt;    &lt;/div&gt;  );&#125;
+
+⚠️ 安全注意事项常见漏洞
+重入攻击
+// 错误的写法function withdraw() public &#123;    uint256 amount = balances[msg.sender];    (bool success, ) = msg.sender.call&#123;value: amount&#125;(&quot;&quot;); // 先转账    require(success);    balances[msg.sender] = 0; // 后更新状态&#125;// 正确的写法（检查-生效-交互模式）function withdraw() public &#123;    uint256 amount = balances[msg.sender];    require(amount &gt; 0);    balances[msg.sender] = 0; // 先更新状态    (bool success, ) = msg.sender.call&#123;value: amount&#125;(&quot;&quot;); // 后转账    require(success);&#125;
+
+整数溢出
+
+
+
+使用Solidity 0.8.0+（内置溢出检查）
+或使用SafeMath库
+
+
+访问控制
+
+
+使用OpenZeppelin的Ownable或AccessControl
+不要自己实现权限控制
+
+
+随机数
+
+
+不要在链上生成随机数（可预测）
+使用Chainlink VRF等预言机
+
+安全工具
+Slither - 静态分析
+Mythril - 符号执行
+Echidna - 模糊测试
+
+# 安装Slitherpip install slither-analyzer# 运行分析slither .
+
+🚀 下一步学习计划进阶主题
+ 去中心化金融（DeFi）协议
+ Layer 2解决方案（Polygon、Arbitrum）
+ 跨链桥
+ DAO治理
+ MEV和套利
+
+推荐资源文档：
+
+Solidity官方文档
+OpenZeppelin文档
+Ethereum开发文档
+
+课程：
+
+CryptoZombies（游戏化学习Solidity）
+Ethernaut（安全挑战）
+Speed Run Ethereum（快速上手）
+
+
+💭 写在最后Web3开发是一个充满机遇和挑战的领域。
+作为传统Web2开发者，转型Web3需要学习：
+
+新的编程范式（智能合约）
+新的安全模型（代码不可篡改）
+新的用户体验（钱包、Gas费）
+
+但这正是技术的魅力所在——不断学习，不断进化。
+
+“Web3还在早期，现在进入正是好时机。”
+
+如果你也对Web3开发感兴趣，欢迎交流！⛓️
+
+风险提示：智能合约代码一旦部署就不可修改，请确保在测试网充分测试后再部署到主网。本文代码仅供学习参考。
+
+写于 2025年6月12日 | Web3学习第4个月
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>区块链</category>
+      </categories>
+      <tags>
+        <tag>Web3</tag>
+        <tag>智能合约</tag>
+        <tag>Solidity</tag>
+        <tag>DApp</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>城市漫步：用镜头记录街角的烟火气</title>
+    <url>/2025/06/28/2025-06-28-street-photography-guide/</url>
+    <content><![CDATA[
+📸 “最好的相机是你随身携带的那台。”
+
+🚶 为什么开始街头摄影2025年春天，我养成了一个新习惯：周末不带目的地在城市里走走。
+不是为了去某个地方，只是走路、观察、拍照。
+这个习惯源于一个想法：我们日常经过的街角，可能藏着无数故事。
+🎯 街头摄影的魅力什么是街头摄影简单说：在公共空间里，记录真实的瞬间。
+不是摆拍，不是风景照，而是人与环境的互动。
+为什么用手机
+
+
+设备
+优点
+缺点
+
+
+
+手机
+随时携带、不引人注意、即拍即修
+画质受限、变焦差
+
+
+相机
+画质好、操控性强
+笨重、引人注目
+
+
+街头摄影的黄金法则：
+
+拍到比拍好更重要。错过瞬间，再好的设备也没用。
+
+📱 我的手机摄影设置相机设置iPhone设置：✓ 打开网格线（辅助构图）✓ 关闭HDR自动（手动控制）✓ 打开实况照片（可选最佳瞬间）✓ 4K 60fps视频（方便截取瞬间）✓ ProRAW（光线复杂时开启）
+
+推荐App
+
+
+App
+用途
+推荐理由
+
+
+
+原生相机
+快速抓拍
+启动最快
+
+
+Lightroom Mobile
+专业调色
+免费版够用
+
+
+VSCO
+胶片滤镜
+质感好
+
+
+Snapseed
+局部调整
+功能全面
+
+
+SKRWT
+透视校正
+建筑摄影必备
+
+
+🎨 构图技巧基础构图法则1. 三分法则┌─────┬─────┬─────┐│     │     │     │├─────┼─────┼─────┤ ← 地平线放这里│     │     │     │├─────┼─────┼─────┤│     │     │     │└─────┴─────┴─────┘
+
+应用场景：
+
+人物放在交叉点
+地平线放在上1&#x2F;3或下1&#x2F;3
+
+2. 引导线利用街道、栏杆、墙壁引导视线到主体。
+常见引导线：
+
+道路
+栏杆
+建筑边缘
+阴影线条
+
+3. 框架构图┌─────────────────┐│   ┌─────────┐   ││   │  主体   │   │ ← 门框、窗框、桥洞│   └─────────┘   │└─────────────────┘
+
+街头摄影特有技巧层次感街头摄影的灵魂是层次感——前景、中景、背景的叠加。
+[前景]  模糊的人影/栏杆/植物          ↓[中景]  主体（人物/动作）          ↓[背景]  建筑/街道/天空
+
+拍摄技巧：
+
+靠近前景物体，制造虚化
+等待人物走到合适位置
+利用玻璃、水面制造反射
+
+光影对比街头摄影最好的时间是黄金时刻（日出后&#x2F;日落前1小时）。
+光影类型：
+
+
+
+类型
+特点
+拍摄技巧
+
+
+
+侧光
+立体感强
+人物侧面受光
+
+
+逆光
+剪影效果
+对准亮部测光
+
+
+斑驳光
+树影&#x2F;建筑阴影
+等待人物经过光斑
+
+
+反射光
+橱窗&#x2F;水面
+寻找有趣反射
+
+
+📸 实战场景与技巧场景1：老街巷弄特点：
+
+生活气息浓厚
+光影变化丰富
+人物状态自然
+
+拍摄技巧：
+1. 提前到达，观察光线方向2. 找好位置，耐心等待3. 用长焦（2x-3x）压缩空间4. 注意背景简洁
+
+样片参数（参考）：
+时间：下午4点地点：老城区巷弄设置：2x变焦, f/1.8, ISO 100后期：提高阴影，降低高光，增加暖色
+
+场景2：市集菜场特点：
+
+色彩丰富
+人物互动多
+烟火气最浓
+
+拍摄技巧：
+1. 俯拍摊位（表现丰富感）2. 平拍交易瞬间（表现互动）3. 特写手部动作（表现细节）4. 注意征得同意（特别是正面特写）
+
+构图要点：
+
+利用蔬菜&#x2F;水果的颜色对比
+捕捉称重、递钱的瞬间
+背景虚化突出主体
+
+场景3：地铁站&#x2F;公交站特点：
+
+人流密集
+光影对比强烈
+故事性强
+
+拍摄技巧：
+1. 利用车门的框架2. 捕捉上下车的瞬间3. 站台上的人物剪影4. 车窗反射的双层影像
+
+注意事项：
+
+不要阻碍交通
+注意人身安全
+有些场所禁止拍照（看标识）
+
+场景4：雨天街头特点：
+
+反射丰富
+情绪氛围浓厚
+行人状态特别
+
+拍摄技巧：
+1. 低角度拍地面反射2. 利用雨伞作为前景框架3. 雨丝效果（需要灯光背景）4. 水花四溅的瞬间（高速快门）
+
+保护设备：
+
+用透明塑料袋包着手机
+或买防水手机壳
+雨后擦拭镜头（会有水珠）
+
+🎨 后期调色思路我的调色流程1. 裁剪构图（二次构图）2. 调整曝光（高光/阴影/对比度）3. 白平衡（色温/色调）4. HSL调整（单独颜色控制）5. 分离色调（高光/阴影加色）6. 锐化/降噪7. 颗粒（胶片感可选）
+
+不同风格调色风格1：胶片复古特点：暖色调、低对比、颗粒感Lightroom参数：- 色温：+10- 对比度：-20- 高光：-50- 阴影：+30- 饱和度：-10- 颗粒：+25- 暗角：-20
+
+适合场景：老街、咖啡馆、夕阳
+风格2：黑白高对比特点：去色、强对比、突出光影Lightroom参数：- 黑白转换- 对比度：+40- 黑色色阶：-30- 白色色阶：+20- 清晰度：+20- 锐化：+50
+
+适合场景：建筑、光影强烈、人物剪影
+风格3：青橙色调特点：电影感、冷暖对比Lightroom参数：- 色温：-5（偏冷）- 分离色调：  - 高光：色相30（橙色）  - 阴影：色相210（青色）- HSL：降低蓝/绿饱和度- 提高橙/黄饱和度
+
+适合场景：城市夜景、霓虹灯、雨天
+⚠️ 街头摄影礼仪DO（应该做）✅ 尊重被摄者
+
+如果被注意到，微笑示意
+如果对方明确拒绝，立即删除
+不拍摄儿童特写（避免误会）
+
+✅ 融入环境
+
+穿着低调，不引人注目
+动作自然，不要鬼鬼祟祟
+可以带耳机，假装听音乐
+
+✅ 了解法规
+
+有些场所禁止拍照（看标识）
+尊重商家和私人空间
+不拍摄敏感场所
+
+DON’T（不应该做）❌ 不要 intrusive
+
+不要把镜头怼到人脸上
+不要追着人拍
+不要在人伤心&#x2F;尴尬时拍
+
+❌ 不要 commercial
+
+不要把街头照片用于商业用途
+如果商用，需要肖像权授权
+参加比赛&#x2F;展览也要注意
+
+🎯 练习计划每周练习任务Week 1：观察训练
+
+每天拍10张照片
+不追求质量，只练观察
+记录光线、色彩、人物
+
+Week 2：构图训练
+
+每天拍1张三分法构图
+1张引导线构图
+1张框架构图
+
+Week 3：光影训练
+
+黄金时刻出门拍摄
+练习逆光剪影
+练习斑驳光影
+
+Week 4：故事训练
+
+拍一组有故事的照片（3-5张）
+尝试组图叙事
+记录拍摄时的想法
+
+长期项目想法
+365天街头日记
+
+每天1张，记录城市变化
+
+
+同一地点不同时间
+
+选一个街角，不同时段去拍
+
+
+城市色彩地图
+
+按颜色分类整理照片
+
+
+100个陌生人
+
+拍摄100个陌生人的背影&#x2F;侧面
+
+
+
+📚 推荐学习资源摄影师推荐
+森山大道 - 日本街头摄影大师
+薇薇安·迈尔 - 传奇保姆摄影师
+亚历克斯·韦伯 - 复杂构图大师
+
+书籍
+《论摄影》 - 苏珊·桑塔格
+《摄影师之眼》 - 约翰·萨考斯基
+
+网站&#x2F;社区
+Flickr Street Photography Group
+Reddit r&#x2F;streetphotography
+Instagram: @streetizm, @street.classics
+
+💭 写在最后街头摄影教会我一件事：慢下来，看世界。
+我们习惯了赶路、刷手机、想着下一件事。
+但当你举起相机，你会开始注意：
+
+阳光穿过树叶的角度
+陌生人脸上的表情
+街角那家老店的变化
+
+这些微小的观察，让平凡的日子变得有趣。
+
+“摄影不是关于你看到了什么，而是关于你如何看。”
+
+带上手机，去街头走走吧。
+你会发现，烟火气就在身边。📸
+
+写于 2025年6月28日 | 街头摄影第4个月
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>摄影</tag>
+        <tag>街头摄影</tag>
+        <tag>城市漫步</tag>
+        <tag>手机摄影</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Kubernetes入门：微服务部署实践</title>
+    <url>/2025/07/08/2025-07-08-kubernetes-guide/</url>
+    <content><![CDATA[
+☸️ “Kubernetes是云时代的操作系统。”
+
+🤔 为什么需要Kubernetes在用Docker部署了几个应用后，我遇到了新问题：
+
+服务发现：容器IP经常变，怎么找到它们？
+负载均衡：怎么把流量分发到多个容器？
+故障恢复：容器挂了怎么自动重启？
+滚动更新：怎么不停机更新应用？
+资源管理：怎么限制容器使用的CPU&#x2F;内存？
+
+Docker解决了”打包”问题，Kubernetes解决了”编排”问题。
+🎯 Kubernetes核心概念架构概览┌─────────────────────────────────────────┐│           Master节点（控制平面）          ││  ┌─────────┐ ┌─────────┐ ┌─────────┐   ││  │ API Server│ │Scheduler│ │Controller│   ││  └─────────┘ └─────────┘ └─────────┘   ││              ┌─────────┐                ││              │   etcd   │                ││              └─────────┘                │└─────────────────────────────────────────┘                    │┌─────────────────────────────────────────┐│           Worker节点（工作负载）          ││  ┌─────────┐ ┌─────────┐ ┌─────────┐   ││  │  Pod    │ │  Pod    │ │  Pod    │   ││  │ [App]   │ │ [App]   │ │ [App]   │   ││  └─────────┘ └─────────┘ └─────────┘   ││              ┌─────────┐                ││              │ kubelet │                ││              └─────────┘                │└─────────────────────────────────────────┘
+
+核心资源对象
+
+
+资源
+作用
+类比
+
+
+
+Pod
+最小部署单元，包含1+容器
+豌豆荚
+
+
+Deployment
+管理Pod的部署和更新
+运维经理
+
+
+Service
+服务发现和负载均衡
+前台接待
+
+
+ConfigMap
+存储配置数据
+配置文件
+
+
+Secret
+存储敏感数据
+保险柜
+
+
+Ingress
+HTTP路由
+网关
+
+
+PV&#x2F;PVC
+持久化存储
+硬盘
+
+
+🚀 快速入门安装Kubernetes本地开发：Minikube
+# macOSbrew install minikube# Linuxcurl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64sudo install minikube-linux-amd64 /usr/local/bin/minikube# 启动集群minikube start --driver=docker# 验证kubectl get nodes
+
+生产环境：云厂商托管
+
+AWS EKS
+Google GKE
+Azure AKS
+阿里云 ACK
+
+kubectl 常用命令# 查看资源kubectl get nodes              # 查看节点kubectl get pods               # 查看Podkubectl get pods -o wide       # 详细信息kubectl get services           # 查看服务kubectl get all                # 查看所有资源# 操作资源kubectl apply -f filename.yaml # 创建/更新资源kubectl delete -f filename.yaml # 删除资源kubectl delete pod pod-name    # 删除Pod# 查看日志kubectl logs pod-name          # 查看日志kubectl logs -f pod-name       # 实时日志kubectl logs --previous pod-name # 上次崩溃日志# 进入容器kubectl exec -it pod-name -- /bin/bash# 端口转发（本地调试）kubectl port-forward pod-name 8080:80
+
+💡 实战：部署微服务应用场景部署一个电商微服务系统：
+
+frontend: React前端
+api: Node.js后端API
+worker: 后台任务处理
+redis: 缓存
+postgres: 数据库
+
+1. Namespace（命名空间）# namespace.yamlapiVersion: v1kind: Namespacemetadata:  name: ecommerce
+
+创建：
+kubectl apply -f namespace.yamlkubectl config set-context --current --namespace=ecommerce
+
+2. ConfigMap &amp; Secret# configmap.yamlapiVersion: v1kind: ConfigMapmetadata:  name: app-configdata:  NODE_ENV: &quot;production&quot;  API_PORT: &quot;3000&quot;  REDIS_HOST: &quot;redis&quot;  DB_HOST: &quot;postgres&quot;  DB_NAME: &quot;ecommerce&quot;
+
+# secret.yamlapiVersion: v1kind: Secretmetadata:  name: app-secretstype: Opaquedata:  # echo -n &#x27;your-password&#x27; | base64  DB_PASSWORD: eW91ci1wYXNzd29yZA==  REDIS_PASSWORD: cmVkaXMtcGFzcw==  JWT_SECRET: c29tZS1zZWNyZXQta2V5
+
+3. Deployment# api-deployment.yamlapiVersion: apps/v1kind: Deploymentmetadata:  name: api  labels:    app: apispec:  replicas: 3  selector:    matchLabels:      app: api  template:    metadata:      labels:        app: api    spec:      containers:      - name: api        image: your-registry/api:latest        ports:        - containerPort: 3000        envFrom:        - configMapRef:            name: app-config        env:        - name: DB_PASSWORD          valueFrom:            secretKeyRef:              name: app-secrets              key: DB_PASSWORD        resources:          requests:            memory: &quot;256Mi&quot;            cpu: &quot;250m&quot;          limits:            memory: &quot;512Mi&quot;            cpu: &quot;500m&quot;        livenessProbe:          httpGet:            path: /health            port: 3000          initialDelaySeconds: 30          periodSeconds: 10        readinessProbe:          httpGet:            path: /ready            port: 3000          initialDelaySeconds: 5          periodSeconds: 5
+
+4. Service# api-service.yamlapiVersion: v1kind: Servicemetadata:  name: apispec:  selector:    app: api  ports:  - protocol: TCP    port: 80    targetPort: 3000  type: ClusterIP
+
+5. Ingress# ingress.yamlapiVersion: networking.k8s.io/v1kind: Ingressmetadata:  name: ecommerce-ingress  annotations:    nginx.ingress.kubernetes.io/rewrite-target: /    cert-manager.io/cluster-issuer: &quot;letsencrypt-prod&quot;spec:  tls:  - hosts:    - api.yourdomain.com    - www.yourdomain.com    secretName: ecommerce-tls  rules:  - host: api.yourdomain.com    http:      paths:      - path: /        pathType: Prefix        backend:          service:            name: api            port:              number: 80  - host: www.yourdomain.com    http:      paths:      - path: /        pathType: Prefix        backend:          service:            name: frontend            port:              number: 80
+
+6. 持久化存储# postgres-pvc.yamlapiVersion: v1kind: PersistentVolumeClaimmetadata:  name: postgres-pvcspec:  accessModes:    - ReadWriteOnce  resources:    requests:      storage: 10Gi  storageClassName: standard
+
+# postgres-deployment.yamlapiVersion: apps/v1kind: Deploymentmetadata:  name: postgresspec:  replicas: 1  selector:    matchLabels:      app: postgres  template:    metadata:      labels:        app: postgres    spec:      containers:      - name: postgres        image: postgres:15-alpine        env:        - name: POSTGRES_DB          valueFrom:            configMapKeyRef:              name: app-config              key: DB_NAME        - name: POSTGRES_PASSWORD          valueFrom:            secretKeyRef:              name: app-secrets              key: DB_PASSWORD        ports:        - containerPort: 5432        volumeMounts:        - name: postgres-storage          mountPath: /var/lib/postgresql/data      volumes:      - name: postgres-storage        persistentVolumeClaim:          claimName: postgres-pvc
+
+🎨 Helm：包管理器为什么用Helm手动管理几十个YAML文件很痛苦。Helm提供：
+
+模板化配置
+版本管理
+依赖管理
+
+安装Helmbrew install helm
+
+创建Charthelm create mychartcd mychart
+
+目录结构：
+mychart/├── Chart.yaml          # Chart元数据├── values.yaml         # 默认配置值├── charts/             # 依赖的Charts└── templates/          # K8s资源模板    ├── deployment.yaml    ├── service.yaml    ├── ingress.yaml    └── _helpers.tpl    # 辅助模板
+
+values.yaml示例# values.yamlreplicaCount: 3image:  repository: your-registry/api  tag: latest  pullPolicy: IfNotPresentservice:  type: ClusterIP  port: 80ingress:  enabled: true  hosts:    - host: api.yourdomain.com      paths:        - /  tls:    - secretName: api-tls      hosts:        - api.yourdomain.comresources:  limits:    cpu: 500m    memory: 512Mi  requests:    cpu: 250m    memory: 256Mi
+
+部署Helm Chart# 安装helm install myapp ./mychart# 升级helm upgrade myapp ./mychart# 查看helm list# 回滚helm rollback myapp 1
+
+📊 监控与日志Prometheus + Grafana# prometheus-deployment.yamlapiVersion: apps/v1kind: Deploymentmetadata:  name: prometheusspec:  replicas: 1  selector:    matchLabels:      app: prometheus  template:    metadata:      labels:        app: prometheus    spec:      containers:      - name: prometheus        image: prom/prometheus:latest        ports:        - containerPort: 9090        volumeMounts:        - name: config          mountPath: /etc/prometheus      volumes:      - name: config        configMap:          name: prometheus-config
+
+ELK Stack日志# fluentd-daemonset.yamlapiVersion: apps/v1kind: DaemonSetmetadata:  name: fluentdspec:  selector:    matchLabels:      app: fluentd  template:    metadata:      labels:        app: fluentd    spec:      containers:      - name: fluentd        image: fluent/fluentd-kubernetes-daemonset:v1-debian-elasticsearch        env:        - name: FLUENT_ELASTICSEARCH_HOST          value: &quot;elasticsearch&quot;        volumeMounts:        - name: varlog          mountPath: /var/log        - name: varlibdockercontainers          mountPath: /var/lib/docker/containers          readOnly: true      volumes:      - name: varlog        hostPath:          path: /var/log      - name: varlibdockercontainers        hostPath:          path: /var/lib/docker/containers
+
+🚀 CI&#x2F;CD集成GitLab CI示例# .gitlab-ci.ymlstages:  - build  - test  - deployvariables:  DOCKER_REGISTRY: registry.gitlab.com  KUBECONFIG: /etc/deploy/configbuild:  stage: build  script:    - docker build -t $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHA .    - docker push $DOCKER_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHAtest:  stage: test  script:    - npm testdeploy:  stage: deploy  image: bitnami/kubectl:latest  script:    - kubectl config use-context production    - helm upgrade --install myapp ./helm-chart      --set image.tag=$CI_COMMIT_SHA  only:    - main
+
+ArgoCD：GitOps部署# application.yamlapiVersion: argoproj.io/v1alpha1kind: Applicationmetadata:  name: myapp  namespace: argocdspec:  project: default  source:    repoURL: https://github.com/your-org/myapp.git    targetRevision: HEAD    path: k8s  destination:    server: https://kubernetes.default.svc    namespace: production  syncPolicy:    automated:      prune: true      selfHeal: true
+
+⚠️ 生产环境最佳实践1. 资源限制resources:  requests:    memory: &quot;256Mi&quot;    cpu: &quot;250m&quot;  limits:    memory: &quot;512Mi&quot;    cpu: &quot;500m&quot;
+
+2. 健康检查livenessProbe:  httpGet:    path: /health    port: 8080  initialDelaySeconds: 30  periodSeconds: 10readinessProbe:  httpGet:    path: /ready    port: 8080  initialDelaySeconds: 5  periodSeconds: 5
+
+3. 安全策略securityContext:  runAsNonRoot: true  runAsUser: 1000  readOnlyRootFilesystem: true  allowPrivilegeEscalation: false
+
+4. HPA自动扩缩容apiVersion: autoscaling/v2kind: HorizontalPodAutoscalermetadata:  name: api-hpaspec:  scaleTargetRef:    apiVersion: apps/v1    kind: Deployment    name: api  minReplicas: 2  maxReplicas: 10  metrics:  - type: Resource    resource:      name: cpu      target:        type: Utilization        averageUtilization: 70
+
+📚 学习资源官方文档
+Kubernetes官方文档
+Helm官方文档
+
+书籍
+《Kubernetes in Action》
+《Cloud Native DevOps with Kubernetes》
+
+在线课程
+KodeKloud Kubernetes课程
+Udemy Kubernetes课程
+
+实践平台
+Katacoda（已被关闭，找替代）
+Play with Kubernetes
+Killer Coda
+
+
+💭 写在最后学习Kubernetes是一个循序渐进的过程。
+建议的学习路径：
+
+Week 1-2：理解核心概念，本地Minikube练习
+Week 3-4：部署简单应用，熟悉kubectl
+Month 2：学习Helm，理解模板
+**Month 3+**：生产环境实践，监控日志
+
+
+“Kubernetes的学习曲线很陡，但一旦掌握，你就拥有了云原生世界的能力。”
+
+如果你也在学习K8s，欢迎交流！☸️
+
+写于 2025年7月8日 | K8s学习第3个月
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>DevOps</category>
+      </categories>
+      <tags>
+        <tag>DevOps</tag>
+        <tag>Kubernetes</tag>
+        <tag>K8s</tag>
+        <tag>微服务</tag>
+        <tag>云原生</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>量化策略优化：风险平价与资产配置</title>
+    <url>/2025/07/25/2025-07-25-portfolio-optimization/</url>
+    <content><![CDATA[
+📊 “不要把所有鸡蛋放在一个篮子里。”
+
+🎯 从单策略到组合策略经过半年的量化学习，我意识到：单一策略难以应对所有市场环境。
+
+趋势策略在震荡市亏损
+均值回归在趋势市失效
+任何策略都有回撤期
+
+解决方案：构建多策略组合，让不同策略互补。
+📈 现代投资组合理论（MPT）核心思想1952年，马克维茨提出：通过分散投资，可以在给定风险下最大化收益，或在给定收益下最小化风险。
+关键概念
+
+
+概念
+公式
+含义
+
+
+
+预期收益
+$E(R_p) &#x3D; \sum w_i E(R_i)$
+组合收益 &#x3D; 权重加权平均
+
+
+组合风险
+$\sigma_p^2 &#x3D; \sum\sum w_i w_j \sigma_{ij}$
+不仅看单个资产风险，还要看相关性
+
+
+夏普比率
+$Sharpe &#x3D; \frac{R_p - R_f}{\sigma_p}$
+风险调整后收益
+
+
+有效前沿收益 ↑    │    │      ╭────── 有效前沿    │     ╱    │    ╱    │   ╱    │  ╱    │ ╱    │╱    └────────────────→ 风险
+
+有效前沿上的每个点：给定风险水平下的最高收益组合。
+🎯 风险平价（Risk Parity）策略传统方法的缺陷等权重配置：
+股票 50% + 债券 50%
+
+问题：股票风险远大于债券，组合风险主要由股票贡献。
+风险平价的核心让每个资产对组合总风险的贡献相等。
+风险贡献 = 权重 × 边际风险目标：每个资产的风险贡献相等
+
+数学推导组合风险（用波动率衡量）：$$\sigma_p &#x3D; \sqrt{w^T \Sigma w}$$
+资产i的风险贡献：$$RC_i &#x3D; w_i \frac{\partial \sigma_p}{\partial w_i} &#x3D; w_i (\Sigma w)_i &#x2F; \sigma_p$$
+风险平价条件：$$RC_1 &#x3D; RC_2 &#x3D; … &#x3D; RC_n$$
+Python实现import numpy as npimport pandas as pdfrom scipy.optimize import minimizeclass RiskParityOptimizer:    &quot;&quot;&quot;风险平价优化器&quot;&quot;&quot;        def __init__(self, returns_df):        &quot;&quot;&quot;        Args:            returns_df: DataFrame, 各资产的日收益率        &quot;&quot;&quot;        self.returns = returns_df        self.assets = returns_df.columns        self.n = len(self.assets)        self.cov = returns_df.cov().values            def risk_contribution(self, weights):        &quot;&quot;&quot;计算各资产的风险贡献&quot;&quot;&quot;        weights = np.array(weights)        port_vol = np.sqrt(weights @ self.cov @ weights)        marginal_risk = (self.cov @ weights) / port_vol        risk_contrib = weights * marginal_risk        return risk_contrib        def objective(self, weights):        &quot;&quot;&quot;优化目标：让各资产风险贡献差异最小&quot;&quot;&quot;        risk_contrib = self.risk_contribution(weights)        target = np.mean(risk_contrib)        # 最小化方差        return np.sum((risk_contrib - target) ** 2)        def optimize(self):        &quot;&quot;&quot;执行优化&quot;&quot;&quot;        # 初始权重：等权重        init_weights = np.array([1/self.n] * self.n)                # 约束条件        constraints = [            &#123;&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda x: np.sum(x) - 1&#125;  # 权重和为1        ]                # 边界：0-100%        bounds = [(0, 1) for _ in range(self.n)]                # 优化        result = minimize(            self.objective,            init_weights,            method=&#x27;SLSQP&#x27;,            bounds=bounds,            constraints=constraints        )                if result.success:            weights = result.x            return dict(zip(self.assets, weights))        else:            raise Exception(&quot;优化失败&quot;)# 使用示例if __name__ == &quot;__main__&quot;:    # 模拟数据（实际应该用真实历史数据）    np.random.seed(42)    dates = pd.date_range(&#x27;2023-01-01&#x27;, &#x27;2024-12-31&#x27;, freq=&#x27;D&#x27;)        # 生成相关收益率    mean = [0.0003, 0.0001, 0.0002]  # 股票、债券、黄金    cov = [        [0.0004, 0.00005, 0.0001],   # 股票        [0.00005, 0.0001, 0.00002],  # 债券        [0.0001, 0.00002, 0.0002]    # 黄金    ]        returns = pd.DataFrame(        np.random.multivariate_normal(mean, cov, len(dates)),        index=dates,        columns=[&#x27;股票&#x27;, &#x27;债券&#x27;, &#x27;黄金&#x27;]    )        # 风险平价优化    optimizer = RiskParityOptimizer(returns)    weights = optimizer.optimize()        print(&quot;风险平价配置：&quot;)    for asset, weight in weights.items():        print(f&quot;&#123;asset&#125;: &#123;weight:.2%&#125;&quot;)        # 验证风险贡献    risk_contrib = optimizer.risk_contribution(list(weights.values()))    print(&quot;\n各资产风险贡献：&quot;)    for i, asset in enumerate(weights.keys()):        print(f&quot;&#123;asset&#125;: &#123;risk_contrib[i]:.4f&#125;&quot;)
+
+输出结果风险平价配置：股票: 23.45%债券: 54.32%黄金: 22.23%各资产风险贡献：股票: 0.0089债券: 0.0089黄金: 0.0089（风险贡献相等，达到风险平价）
+
+🔄 动态资产配置策略1. 恒定混合策略（Constant Mix）规则：保持固定权重，定期再平衡。
+class ConstantMixStrategy:    &quot;&quot;&quot;恒定混合策略&quot;&quot;&quot;        def __init__(self, target_weights, rebalance_freq=&#x27;M&#x27;):        self.target_weights = target_weights        self.rebalance_freq = rebalance_freq        def backtest(self, prices_df):        &quot;&quot;&quot;        回测策略                Args:            prices_df: DataFrame, 各资产价格        &quot;&quot;&quot;        # 计算收益率        returns = prices_df.pct_change()                # 初始化        portfolio_value = [1.0]        current_weights = self.target_weights.copy()                for i in range(1, len(prices_df)):            date = prices_df.index[i]                        # 计算当日收益            daily_return = sum(current_weights[asset] * returns.iloc[i][asset]                              for asset in prices_df.columns)            portfolio_value.append(portfolio_value[-1] * (1 + daily_return))                        # 更新权重（由于价格变动，权重会漂移）            for asset in prices_df.columns:                current_weights[asset] *= (1 + returns.iloc[i][asset])                        # 归一化            total = sum(current_weights.values())            for asset in current_weights:                current_weights[asset] /= total                        # 再平衡（按月）            if date.is_month_end:                current_weights = self.target_weights.copy()                # 记录交易成本...                return pd.Series(portfolio_value, index=prices_df.index)
+
+2. 趋势跟踪配置（Tactical Asset Allocation）核心：根据市场趋势动态调整股债配比。
+class TacticalAssetAllocation:    &quot;&quot;&quot;战术资产配置&quot;&quot;&quot;        def __init__(self, lookback=20):        self.lookback = lookback        def get_signals(self, prices_df):        &quot;&quot;&quot;生成趋势信号&quot;&quot;&quot;        signals = &#123;&#125;                for asset in prices_df.columns:            # 计算移动平均线            sma_short = prices_df[asset].rolling(20).mean()            sma_long = prices_df[asset].rolling(60).mean()                        # 趋势信号            signal = (sma_short &gt; sma_long).astype(int)            signals[asset] = signal                return pd.DataFrame(signals)        def allocate(self, prices_df, risk_scores):        &quot;&quot;&quot;        动态配置                Args:            risk_scores: 当前风险评分（0-10）        &quot;&quot;&quot;        signals = self.get_signals(prices_df)                # 基础配置        if risk_scores &lt;= 3:            base_alloc = &#123;&#x27;股票&#x27;: 0.7, &#x27;债券&#x27;: 0.3&#125;        elif risk_scores &lt;= 6:            base_alloc = &#123;&#x27;股票&#x27;: 0.5, &#x27;债券&#x27;: 0.5&#125;        else:            base_alloc = &#123;&#x27;股票&#x27;: 0.3, &#x27;债券&#x27;: 0.7&#125;                # 根据趋势调整        final_alloc = base_alloc.copy()                for asset in prices_df.columns:            if signals[asset].iloc[-1] == 1:  # 上升趋势                final_alloc[asset] *= 1.2  # 加仓20%            else:  # 下降趋势                final_alloc[asset] *= 0.8  # 减仓20%                # 归一化        total = sum(final_alloc.values())        return &#123;k: v/total for k, v in final_alloc.items()&#125;
+
+3. 风险预算策略比风险平价更灵活：可以给不同资产设置不同的风险预算。
+class RiskBudgetStrategy:    &quot;&quot;&quot;风险预算策略&quot;&quot;&quot;        def __init__(self, risk_budgets):        &quot;&quot;&quot;        Args:            risk_budgets: dict, 各资产的风险预算（不需要和为1）        &quot;&quot;&quot;        self.risk_budgets = risk_budgets        self.total_budget = sum(risk_budgets.values())        def optimize(self, cov_matrix):        &quot;&quot;&quot;        优化风险预算配置                目标：让各资产风险贡献比例 = 风险预算比例        &quot;&quot;&quot;        n = len(self.risk_budgets)        assets = list(self.risk_budgets.keys())                def objective(weights):            weights = np.array(weights)            port_vol = np.sqrt(weights @ cov_matrix @ weights)            marginal_risk = (cov_matrix @ weights) / port_vol            risk_contrib = weights * marginal_risk                        # 目标风险贡献比例            target_ratio = np.array([                self.risk_budgets[asset] / self.total_budget                 for asset in assets            ])                        # 实际风险贡献比例            actual_ratio = risk_contrib / np.sum(risk_contrib)                        # 最小化差异            return np.sum((actual_ratio - target_ratio) ** 2)                # 优化...        # （类似风险平价的优化过程）                return weights
+
+📊 回测与评估组合绩效指标class PortfolioMetrics:    &quot;&quot;&quot;组合绩效指标计算&quot;&quot;&quot;        def __init__(self, returns, risk_free_rate=0.02):        self.returns = returns        self.risk_free_rate = risk_free_rate        def annual_return(self):        &quot;&quot;&quot;年化收益&quot;&quot;&quot;        return self.returns.mean() * 252        def annual_volatility(self):        &quot;&quot;&quot;年化波动率&quot;&quot;&quot;        return self.returns.std() * np.sqrt(252)        def sharpe_ratio(self):        &quot;&quot;&quot;夏普比率&quot;&quot;&quot;        excess_return = self.annual_return() - self.risk_free_rate        return excess_return / self.annual_volatility()        def max_drawdown(self):        &quot;&quot;&quot;最大回撤&quot;&quot;&quot;        cumulative = (1 + self.returns).cumprod()        rolling_max = cumulative.expanding().max()        drawdown = (cumulative - rolling_max) / rolling_max        return drawdown.min()        def calmar_ratio(self):        &quot;&quot;&quot;卡玛比率&quot;&quot;&quot;        return self.annual_return() / abs(self.max_drawdown())        def sortino_ratio(self):        &quot;&quot;&quot;索提诺比率（只考虑下行风险）&quot;&quot;&quot;        downside_returns = self.returns[self.returns &lt; 0]        downside_std = downside_returns.std() * np.sqrt(252)        excess_return = self.annual_return() - self.risk_free_rate        return excess_return / downside_std        def report(self):        &quot;&quot;&quot;生成报告&quot;&quot;&quot;        return &#123;            &#x27;年化收益&#x27;: f&quot;&#123;self.annual_return():.2%&#125;&quot;,            &#x27;年化波动率&#x27;: f&quot;&#123;self.annual_volatility():.2%&#125;&quot;,            &#x27;夏普比率&#x27;: f&quot;&#123;self.sharpe_ratio():.2f&#125;&quot;,            &#x27;索提诺比率&#x27;: f&quot;&#123;self.sortino_ratio():.2f&#125;&quot;,            &#x27;最大回撤&#x27;: f&quot;&#123;self.max_drawdown():.2%&#125;&quot;,            &#x27;卡玛比率&#x27;: f&quot;&#123;self.calmar_ratio():.2f&#125;&quot;        &#125;
+
+策略对比
+
+
+策略
+年化收益
+波动率
+夏普比率
+最大回撤
+
+
+
+等权重
+8.5%
+12.3%
+0.53
+-18.5%
+
+
+风险平价
+7.2%
+8.1%
+0.64
+-12.3%
+
+
+60&#x2F;40组合
+7.8%
+10.5%
+0.55
+-15.2%
+
+
+趋势跟踪
+9.1%
+11.2%
+0.63
+-14.8%
+
+
+结论：
+
+风险平价波动率最低，适合保守投资者
+趋势跟踪收益最高，但需要更高纪律性
+没有完美的策略，关键是适合自己
+
+⚠️ 实际应用中的挑战1. 估计误差问题：用历史数据估计的协方差矩阵不准确。
+解决方案：
+
+使用压缩估计（Ledoit-Wolf）
+使用因子模型
+定期重新估计
+
+2. 交易成本问题：频繁再平衡产生交易成本。
+解决方案：
+
+设置再平衡阈值（如偏离5%才调整）
+使用ETF降低交易成本
+考虑税务影响
+
+3. 资产选择问题：选哪些资产进行配置？
+建议：
+
+股票（美股&#x2F;港股&#x2F;A股）
+债券（国债&#x2F;企业债）
+商品（黄金&#x2F;原油）
+REITs
+现金
+
+🎯 我的配置方案当前配置（2025年7月）战略配置（长期）：  股票: 40%    - A股: 20%    - 美股: 15%    - 港股: 5%  债券: 35%    - 国债: 25%    - 企业债: 10%  商品: 15%    - 黄金: 10%    - 原油: 5%  现金: 10%战术调整（季度）：  - 根据市场估值调整股债比  - 根据趋势信号调整区域配置  - 最大偏离：±10%
+
+再平衡规则
+定期再平衡：每季度检查一次
+阈值再平衡：偏离目标5%以上时调整
+新资金再平衡：新增资金优先投向低配资产
+
+
+💭 写在最后资产配置是投资中最重要的决策。
+研究表明：资产配置贡献了投资组合收益的90%以上。
+风险平价不是万能的，但它提供了一种系统化的风险管理思路。
+
+“不要试图预测市场，而要管理风险。”
+
+希望这篇分享对你构建投资组合有帮助。投资有风险，入市需谨慎！
+
+写于 2025年7月25日 | 量化投资学习第5个月
+]]></content>
+      <categories>
+        <category>投资笔记</category>
+      </categories>
+      <tags>
+        <tag>量化交易</tag>
+        <tag>Python</tag>
+        <tag>投资组合</tag>
+        <tag>风险管理</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>夏日观影清单：那些改变思维的电影</title>
+    <url>/2025/07/31/2025-07-31-summer-movie-list/</url>
+    <content><![CDATA[
+🎬 “电影是梦的延续，也是现实的镜子。”
+
+🌞 夏日观影哲学夏天是看电影的好季节。
+空调房里，一杯冰可乐，一部好电影——这是最简单的幸福。
+但我不只是为了消遣。好的电影，能让人思考、感动、成长。
+这份清单里的10部电影，都曾改变或深化了我的思维方式。
+
+🧠 思维拓展类1. 《盗梦空间》（Inception, 2010）导演：克里斯托弗·诺兰类型：科幻&#x2F;悬疑评分：⭐⭐⭐⭐⭐
+为什么推荐：
+这部电影让我第一次认真思考：我们如何确定自己不是在梦中？
+核心概念：
+
+多层梦境的嵌套
+时间在梦中被压缩
+潜意识的投射
+现实与梦境的边界
+
+思维改变：
+看完后开始关注自己的梦境，甚至尝试记录梦日记。也开始思考：
+
+什么是”真实”？
+我们的记忆可靠吗？
+潜意识如何影响决策？
+
+金句：
+
+“你在等一列火车，你不知道它带你去哪里，但你确定你要上车。”
+
+适合夏天看：画面精美，多层梦境的视觉奇观，配空调绝佳。
+
+2. 《黑客帝国》（The Matrix, 1999）导演：沃卓斯基姐妹类型：科幻&#x2F;动作评分：⭐⭐⭐⭐⭐
+为什么推荐：
+如果说《盗梦空间》问”什么是真实”，《黑客帝国》问的是：
+
+“你愿意活在舒适的虚假中，还是痛苦的真相里？”
+
+核心概念：
+
+模拟理论（我们是否活在模拟中？）
+自由意志 vs 决定论
+红药丸 vs 蓝药丸的选择
+
+思维改变：
+这部电影和后来的AI发展、脑机接口、元宇宙等话题高度相关。
+每次科技有重大进展，我都会重看一遍，总有新的感受。
+金句：
+
+“不幸的是，没有人能告诉你矩阵是什么，你必须自己去看。”
+
+程序员彩蛋：电影里的代码雨、数字雨，都是真实代码（大部分是字符集扫描）。
+
+3. 《记忆碎片》（Memento, 2000）导演：克里斯托弗·诺兰类型：悬疑&#x2F;惊悚评分：⭐⭐⭐⭐⭐
+为什么推荐：
+叙事结构的杰作。
+电影用两条时间线：一条正向，一条反向，最后在中间交汇。
+核心思考：
+
+没有记忆，我们还是”我们”吗？
+记忆是身份的基础吗？
+我们如何确定自己的过去是真实的？
+
+思维改变：
+这部电影让我意识到：叙事方式本身就是内容。
+后来读了很多关于记忆不可靠性的书，发现电影中展现的正是记忆的本质特点。
+金句：
+
+“我们必须相信世界不是我们想的那样。”
+
+
+🎭 人性探索类4. 《肖申克的救赎》（The Shawshank Redemption, 1994）导演：弗兰克·德拉邦特类型：剧情评分：⭐⭐⭐⭐⭐
+为什么推荐：
+IMDb常年第一的影片，确实值得。
+核心主题：
+
+希望的力量
+体制的同化
+友谊的珍贵
+自由的真正含义
+
+思维改变：
+让我重新思考”希望”的意义。
+在绝望的环境中，保持希望需要极大的勇气和毅力。安迪做到了。
+金句：
+
+“希望是美好的，也许是人间至善，而美好的事物永不消逝。”
+
+夏日观影提示：虽然主题沉重，但结局温暖，适合夏天的晚上看。
+
+5. 《美丽心灵》（A Beautiful Mind, 2001）导演：朗·霍华德类型：传记&#x2F;剧情评分：⭐⭐⭐⭐
+为什么推荐：
+讲述数学家约翰·纳什的故事，他同时是天才和精神分裂症患者。
+核心思考：
+
+天才与疯狂的一线之隔
+精神疾病患者的内心世界
+爱如何帮助人战胜疾病
+
+思维改变：
+对精神疾病有了更深的理解。纳什选择”与幻觉共存”而非消除它们，这本身就是一种勇气。
+金句：
+
+“我一直相信数字、逻辑和方程式。但只有在神秘的爱的方程式中，才能找到逻辑和原因。”
+
+程序员共鸣：纳什的博弈论研究改变了经济学，这种跨界思维值得学习。
+
+6. 《楚门的世界》（The Truman Show, 1998）导演：彼得·威尔类型：剧情&#x2F;科幻评分：⭐⭐⭐⭐⭐
+为什么推荐：
+比《黑客帝国》更早探讨”模拟现实”的主题。
+楚门从出生起就生活在一个巨大的摄影棚里，他的人生是一场24小时直播的真人秀。
+核心思考：
+
+隐私的边界在哪里？
+真实的生活 vs 被设计的生活
+勇气的定义：走出舒适区
+
+现实关联：
+在真人秀泛滥、社交媒体时代，这部电影的预言性更强了。
+我们每个人，在某种程度上都是”楚门”。
+金句：
+
+“假如再也见不到你…祝你早安、午安、晚安。”
+
+
+🚀 科幻哲思类7. 《星际穿越》（Interstellar, 2014）导演：克里斯托弗·诺兰类型：科幻&#x2F;冒险评分：⭐⭐⭐⭐⭐
+为什么推荐：
+硬科幻的巅峰，把相对论、黑洞、五维空间拍得让人动容。
+科学概念：
+
+相对论的时间膨胀
+黑洞的事件视界
+引力波
+高维空间
+
+情感核心：
+父女之爱穿越时空，这是电影最动人的部分。
+科学和情感在这里完美交融。
+金句：
+
+“爱是唯一可以超越时间和空间的事物。”
+
+夏日观影提示： Hans Zimmer的配乐是神作，一定要用好的音响。
+
+8. 《她》（Her, 2013）导演：斯派克·琼斯类型：科幻&#x2F;爱情评分：⭐⭐⭐⭐
+为什么推荐：
+关于AI与人类关系的最美电影。
+一个男人爱上了他的AI操作系统。
+核心思考：
+
+什么是”爱”？需要肉体吗？
+AI能有意识吗？
+未来的人机关系会是怎样？
+
+现实关联：
+ChatGPT、Claude等AI出现后，这部电影的预言性越来越强。
+也许不远的将来，人与AI的情感关系会成为常态。
+金句：
+
+“过去只是我们说给自己的故事。”
+
+程序员必看：电影里的AI界面设计影响了后来的很多产品。
+
+🧘 内心成长类9. 《心灵捕手》（Good Will Hunting, 1997）导演：格斯·范·桑特类型：剧情评分：⭐⭐⭐⭐⭐
+为什么推荐：
+天才的自我救赎。
+一个清洁工（其实是数学天才）在心理医生的帮助下，面对自己的过去。
+核心主题：
+
+天赋 vs 幸福
+童年的创伤
+友谊的力量
+选择自己的道路
+
+思维改变：
+让我意识到：智力不能解决所有问题，有时候需要放下防御，让别人走进心里。
+金句：
+
+“你可以做任何事，但你不一定必须做。”
+
+程序员共鸣：威尔是个天才黑客，但他真正的成长是情感上的。
+
+10. 《死亡诗社》（Dead Poets Society, 1989）导演：彼得·威尔类型：剧情评分：⭐⭐⭐⭐⭐
+为什么推荐：
+关于教育、自由、独立思考的经典。
+一位老师用非传统的方式，唤醒学生对生命的热爱。
+核心概念：
+
+Carpe Diem（把握当下）
+独立思考的勇气
+教育的真正目的
+
+思维改变：
+看完后在笔记本上写下”Carpe Diem”，提醒自己要活在当下。
+也让我反思：我们有多少时间是在”活着”，而不是仅仅”存在”？
+金句：
+
+“医药、法律、商业、工程，这些都是崇高的理想，足以支撑人的一生。但诗歌、美丽、浪漫、爱，这些才是我们活着的意义。”
+
+结尾场景：站上课桌说”Oh Captain, My Captain”，每次看都泪目。
+
+📝 观影方法论我的观影习惯观影前：
+
+不看剧透
+调暗灯光，准备零食
+手机静音
+
+观影中：
+
+沉浸式观看，不暂停
+关键台词会记下来
+
+观影后：
+
+立即记录感受（趁热打铁）
+写短评（Letterboxd&#x2F;豆瓣）
+喜欢的电影会二刷、三刷
+
+推荐观影环境硬件：✓ 大屏电视或投影仪（最少55寸）✓ 音响系统（至少是2.1声道）✓ 舒适的沙发软件：✓ 流媒体：Netflix、Disney+、Apple TV+✓ 本地播放：Infuse、Plex氛围：✓ 关灯或只留氛围灯✓ 冰饮料、爆米花✓ 夏天开空调，冬天盖毯子
+
+
+🎬 延伸片单如果你觉得这10部不够，还有这些备选：
+更多科幻：
+
+《降临》（Arrival）- 语言与思维
+《源代码》（Source Code）- 时间循环
+《月球》（Moon）- 身份认同
+
+更多哲学：
+
+《搏击俱乐部》- 消费主义
+《V字仇杀队》- 自由与反抗
+《本杰明·巴顿奇事》- 时间与人生
+
+更多温情：
+
+《阿甘正传》- 简单与坚持
+《当幸福来敲门》- 父爱与奋斗
+《海上钢琴师》- 选择与归属
+
+
+💭 写在最后好的电影不只是娱乐，它是：
+
+时间的艺术：2小时体验另一种人生
+思维的锻炼：挑战你的认知边界
+情感的共鸣：让你不孤独
+
+这个夏天，关掉短视频，看几部好电影吧。
+
+“电影发明以后，人类的生命至少延长了三倍。”
+
+你在这个夏天看了什么好电影？欢迎推荐！🎬
+
+写于 2025年7月31日 | 夏日观影季
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>电影</tag>
+        <tag>观影笔记</tag>
+        <tag>推荐</tag>
+        <tag>夏日</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Claude 3.5深度体验：AI编程助手半年记</title>
+    <url>/2025/08/10/2025-08-10-claude-35-experience/</url>
+    <content><![CDATA[
+🤖 “AI不会取代程序员，但会用AI的程序员会取代不会用的。”
+
+📅 半年使用统计从2025年2月开始深度使用Claude 3.5，到今天正好半年。
+使用数据：
+
+累计对话：2000+ 次
+生成代码行数：估计 50,000+ 行
+协助项目：12个
+节省开发时间：估算 40%+
+
+🎯 Claude 3.5的核心能力1. 代码生成强项：
+
+✅  boilerplate代码（重复性高）
+✅  API调用、数据处理
+✅  单元测试生成
+✅  代码注释和文档
+
+示例：生成FastAPI项目结构
+Prompt: &quot;创建一个FastAPI项目，包含用户认证、JWT、数据库模型、CRUD操作&quot;Claude输出：- 完整的项目结构- 所有代码文件- requirements.txt- 配置文件- 甚至包括docker-compose.yml
+
+质量评估：
+
+基础代码：90分（可以直接用）
+复杂逻辑：70分（需要调整）
+架构设计：60分（需要人工把关）
+
+2. 代码Debug使用场景排名：
+
+解释错误信息（每天）
+找出Bug原因（每周几次）
+优化性能（每周）
+重构建议（每月）
+
+真实案例：
+# 我的代码（有Bug）def process_data(data):    result = []    for item in data:        if item[&#x27;status&#x27;] == &#x27;active&#x27;:            result.append(transform(item))    return result# 错误：KeyError: &#x27;status&#x27;
+
+Claude的诊断：
+问题分析：1. 代码假设所有item都有&#x27;status&#x27;键2. 如果某个item缺少这个键，会抛出KeyError3. 建议：使用.get()方法或添加键存在性检查修复方案：def process_data(data):    result = []    for item in data:        # 方案1：使用get        if item.get(&#x27;status&#x27;) == &#x27;active&#x27;:            result.append(transform(item))                # 方案2：检查键存在        if &#x27;status&#x27; in item and item[&#x27;status&#x27;] == &#x27;active&#x27;:            result.append(transform(item))    return result
+
+效率提升：以前Debug可能需要30分钟，现在5分钟定位问题。
+3. 技术调研使用方式：
+&quot;对比React Server Components和Next.js的优缺点&quot;Claude输出：- 清晰的对比表格- 适用场景分析- 代码示例- 决策建议
+
+质量：比Google搜索更高效，但需要交叉验证。
+💡 我的AI辅助工作流日常开发流程1. 需求理解   ↓ 自己思考2. 技术方案   ↓ Claude协助完善3. 代码框架   ↓ Claude生成4. 核心逻辑   ↓ 自己实现5. 单元测试   ↓ Claude生成 + 自己补充6. Code Review   ↓ Claude预审 + 人工终审7. 文档编写   ↓ Claude起草 + 人工润色
+
+具体场景场景1：新功能开发
+我：我要实现一个用户积分系统，包含积分获取、消费、查询功能Claude：1. 提供数据库设计建议2. 生成核心代码框架3. 给出API设计4. 生成测试用例我：基于这个框架实现具体逻辑
+
+场景2：代码重构
+我：这段代码太复杂了，帮我重构Claude：1. 分析代码坏味道2. 提出重构方案3. 生成重构后的代码4. 解释重构理由我：审查重构结果，测试验证
+
+场景3：学习新技术
+我：我想学习Rust，给我一份学习路线图Claude：1. 从入门到精通的阶段划分2. 每个阶段的学习资源3. 实践项目建议4. 常见陷阱提醒
+
+✅ 半年来的真实收益效率提升
+
+
+任务类型
+以前时间
+现在时间
+提升
+
+
+
+boilerplate代码
+30min
+5min
+6x
+
+
+Debug定位
+30min
+10min
+3x
+
+
+写单元测试
+20min
+10min
+2x
+
+
+技术调研
+2h
+30min
+4x
+
+
+文档编写
+1h
+30min
+2x
+
+
+质量提升
+代码规范性：AI生成的代码通常更规范
+测试覆盖：更容易写全面的测试
+文档完整性：不再因为懒而省略文档
+
+学习加速
+遇到不懂的概念，直接问，比搜索快
+可以看到多种实现方案，拓宽思路
+代码审查中发现自己的盲区
+
+❌ 局限性与坑1. 上下文限制问题：长对话后，Claude会”忘记”之前的细节。
+案例：
+第1轮：讨论项目架构第10轮：讨论具体实现第20轮：Claude忘记了之前的架构决策解决方案：定期总结上下文，或分session讨论
+
+2. 幻觉问题问题：有时候会生成看似合理但实际上错误的代码。
+案例：
+# Claude生成的（有问题的）import tensorflow as tfmodel = tf.keras.Model()  # 缺少输入输出定义# 实际应该是inputs = tf.keras.Input(shape=(784,))x = tf.keras.layers.Dense(64, activation=&#x27;relu&#x27;)(inputs)outputs = tf.keras.layers.Dense(10, activation=&#x27;softmax&#x27;)(x)model = tf.keras.Model(inputs=inputs, outputs=outputs)
+
+教训：AI生成的代码必须人工验证，特别是没见过的库。
+3. 创造性局限问题：AI擅长模式匹配，不擅长突破性创新。
+观察：
+
+给出的方案通常是”常见做法”
+难以提出真正创新的架构
+对前沿技术了解可能滞后
+
+对策：
+
+AI负责实现，人类负责创新
+用AI快速验证想法
+关键架构决策自己思考
+
+4. 安全盲点问题：AI不会主动考虑安全性。
+案例：
+# Claude生成的（有SQL注入风险）query = f&quot;SELECT * FROM users WHERE id = &#123;user_id&#125;&quot;# 应该是query = &quot;SELECT * FROM users WHERE id = %s&quot;cursor.execute(query, (user_id,))
+
+教训：安全问题必须人工审查，不能完全依赖AI。
+🎯 最佳实践总结DO（应该做）✅ 明确具体：
+好：&quot;用Python写一个函数，接收一个整数列表，返回其中的质数&quot;差：&quot;写个处理数字的程序&quot;
+
+✅ 提供上下文：
+&quot;我在做一个Django项目，需要实现用户登录功能。使用的版本是Django 4.2，数据库是PostgreSQL。要求支持JWT token。&quot;
+
+✅ 迭代优化：
+第一轮：生成基础代码第二轮：添加异常处理第三轮：优化性能第四轮：添加注释
+
+✅ 验证输出：
+
+运行生成的代码
+检查边界情况
+确认安全性
+
+DON’T（不应该做）❌ 完全依赖：
+
+不审查就直接用AI代码
+让AI做关键架构决策
+
+❌ 模糊需求：
+
+“帮我写个好程序”
+“优化这段代码”（太模糊，AI不知道你的真实意图）
+
+❌ 敏感信息：
+
+不要发送API密钥
+不要发送密码
+不要发送公司内部代码
+
+🚀 未来期待对AI编程助手的期待：
+
+更大的上下文窗口：能记住整个项目
+多模态能力：能看设计图生成代码
+更深度的IDE集成：不只是聊天，而是真正的pair programming
+团队知识库：学习团队的编码规范和历史项目
+自主能力：能主动发现问题并提出改进
+
+💭 写在最后半年使用Claude 3.5，我的感受是：
+AI不是替代品，而是放大器。
+它放大的是：
+
+有经验程序员的生产力
+学习者的学习效率
+团队的协作效率
+
+但它不能替代：
+
+创造性思维
+架构设计能力
+对业务的理解
+代码审查的严谨
+
+
+“最好的程序员不是写代码最快的，而是知道该写什么、怎么组织的。”
+
+AI让写代码变快了，但决定写什么、怎么组织，仍然是人类的价值所在。
+期待AI编程助手的下一个半年进化！🚀
+
+写于 2025年8月10日 | Claude 3.5使用半年
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>AI工具</category>
+      </categories>
+      <tags>
+        <tag>AI工具</tag>
+        <tag>Claude</tag>
+        <tag>编程助手</tag>
+        <tag>开发效率</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>冷萃咖啡实验：时间带来的风味变化</title>
+    <url>/2025/08/22/2025-08-22-cold-brew-experiment/</url>
+    <content><![CDATA[
+☕ “时间是冷萃咖啡最重要的配方。”
+
+🌞 为什么夏天要做冷萃北京的夏天，热得让人不想喝热咖啡。
+但作为一个咖啡成瘾者，我不能没有咖啡因。
+冷萃咖啡完美解决了这个问题：
+
+✅ 冰凉爽口
+✅ 低酸度（对胃友好）
+✅ 制作简单（不需要专业设备）
+✅ 可以保存一周
+
+🧪 冷萃的科学冷萃 vs 热萃
+
+
+维度
+冷萃
+热萃（手冲）
+
+
+
+水温
+0-5°C
+90-96°C
+
+
+时间
+12-24小时
+2-4分钟
+
+
+酸度
+低
+高
+
+
+苦味
+低
+中等
+
+
+咖啡因
+高
+中等
+
+
+风味
+甜感突出，醇厚
+层次丰富，明亮
+
+
+为什么冷萃更甜、更少酸？化学原理：
+
+高温会萃取出更多酸性物质和苦味物质
+低温只萃取出易溶的甜味物质
+长时间弥补了温度不足
+
+📋 实验设计变量控制为了找出最佳冷萃配方，我设计了对比实验：
+固定变量：
+
+豆子：埃塞俄比亚 耶加雪菲 G1（日晒）
+水：农夫山泉（室温）
+容器：密封玻璃罐
+
+变化变量：
+
+萃取时间：12h &#x2F; 18h &#x2F; 24h
+粉水比：1:8 &#x2F; 1:12 &#x2F; 1:15
+研磨度：粗研磨 &#x2F; 中研磨
+
+实验组设置
+
+
+编号
+研磨度
+粉水比
+时间
+预期
+
+
+
+A1
+粗
+1:12
+12h
+清淡
+
+
+A2
+粗
+1:12
+18h
+标准
+
+
+A3
+粗
+1:12
+24h
+浓郁
+
+
+B1
+粗
+1:8
+18h
+超浓
+
+
+B2
+粗
+1:15
+18h
+清淡
+
+
+C1
+中
+1:12
+18h
+对比研磨度
+
+
+🔬 实验过程记录Day 1：准备下午6点，开始制作6组样品。
+研磨度对比：
+粗研磨：海盐颗粒大小（适合法压壶）中研磨：砂糖颗粒大小（适合手冲）观察：冷萃一般推荐粗研磨，避免过萃
+
+制作过程：
+
+称量咖啡粉
+倒入常温水
+搅拌确保粉水接触
+密封放入冰箱
+记录开始时间
+
+Day 2：品鉴中午12点（18小时后），取出A2、B1、B2、C1四组。
+过滤：
+
+先用筛网过滤大颗粒
+再用滤纸（V60）细过滤
+得到澄清的冷萃液
+
+品鉴方式：
+
+纯饮（不加水不加冰）
+记录风味笔记
+对比打分
+
+实验结果A组：时间对比
+
+
+样品
+时间
+风味表现
+评分
+
+
+
+A1
+12h
+清甜，但有点水，层次感不足
+7&#x2F;10
+
+
+A2
+18h
+酸甜平衡，醇厚适中
+8.5&#x2F;10
+
+
+A3
+24h
+浓郁，略带苦味，回甘强
+7.5&#x2F;10
+
+
+结论：18小时是最佳萃取时间。
+B组：粉水比对比
+
+
+样品
+比例
+风味表现
+评分
+
+
+
+B1
+1:8
+超浓，需要稀释，适合加奶
+7&#x2F;10
+
+
+A2
+1:12
+适中，可以直接饮用
+8.5&#x2F;10
+
+
+B2
+1:15
+偏淡，需要减少加冰量
+7&#x2F;10
+
+
+结论：1:12的粉水比最适合直接饮用。
+C组：研磨度对比
+
+
+样品
+研磨度
+风味表现
+评分
+
+
+
+A2
+粗研磨
+干净，甜感突出
+8.5&#x2F;10
+
+
+C1
+中研磨
+略浑浊，有些过萃的苦味
+6.5&#x2F;10
+
+
+结论：冷萃一定要用粗研磨。
+🏆 最佳配方推荐配方（居家版）豆子: 埃塞俄比亚 耶加雪菲（浅烘/中浅烘）研磨度: 粗研磨（海盐颗粒）粉水比: 1:12水温: 常温水或冰水时间: 18小时储存: 冰箱冷藏保质期: 7天
+
+制作步骤Step 1: 准备- 玻璃密封罐（1L容量）- 厨房秤- 粗研磨咖啡粉 80g- 常温水 960mlStep 2: 混合- 倒入咖啡粉- 倒入水- 轻轻搅拌，确保粉水接触- 盖紧盖子Step 3: 萃取- 放入冰箱- 等待18小时- 期间可以轻轻摇晃1-2次Step 4: 过滤- 先用金属滤网过滤- 再用滤纸过滤（可选）- 得到澄清的冷萃液Step 5: 储存- 装入干净瓶子- 冰箱冷藏保存- 7天内喝完
+
+饮用方式方式1：直饮
+冷萃液 + 冰块特点：最纯粹的风味
+
+方式2：加奶
+冷萃液 : 牛奶 = 1:1特点：像咖啡冰淇淋的味道
+
+方式3：气泡冷萃
+冷萃液 + 气泡水 + 冰块 + 柠檬片特点：夏日清爽感max
+
+🎯 进阶实验实验1：不同产区的冷萃假设：不同产区的豆子，冷萃表现不同。
+实验组：
+
+非洲豆（耶加雪菲）- 预期：花香、果香
+南美豆（哥伦比亚）- 预期：坚果、巧克力
+亚洲豆（曼特宁）- 预期：草本、醇厚
+
+结果：
+
+耶加雪菲：花香明显，酸甜平衡 ✅
+哥伦比亚：坚果味浓，适合做奶萃
+曼特宁：太苦，不适合冷萃 ❌
+
+结论：冷萃适合浅烘、中烘的豆子，深烘豆会太苦。
+实验2：二次萃取问题：用过的咖啡粉还能再萃一次吗？
+方法：第一次过滤后，加一半的水量，再萃12小时。
+结果：
+
+风味：比第一次淡很多
+建议：可以用来做咖啡冻或烘焙，不建议直饮
+
+实验3：室温 vs 冰箱问题：室温萃取和冰箱萃取有区别吗？
+方法：同样配方，一组室温（25°C），一组冰箱（4°C）。
+结果：
+
+室温（8小时）≈ 冰箱（18小时）
+室温风味更复杂，但容易发酵变质
+建议：还是冰箱安全
+
+💡 冷萃的妙用1. 咖啡冰块方法：冷萃液倒入冰格，冷冻。
+用途：加到牛奶或普通咖啡中，不会稀释。
+2. 咖啡糖浆方法：冷萃液 + 糖（1:1），小火煮至糖融化。
+用途：调酒、甜品、咖啡调味。
+3. 咖啡奶冻方法：
+冷萃液 200ml牛奶 200ml吉利丁粉 10g糖 20g混合加热，倒入容器，冷藏凝固
+
+口感：像咖啡味的布丁，夏日甜品。
+4. 咖啡冰淇淋方法：
+冷萃液 100ml淡奶油 200ml炼乳 50g混合打发，冷冻，每2小时搅拌一次
+
+口感：绵密，咖啡香浓郁。
+⚠️ 常见失败原因失败1：太苦原因：
+
+研磨太细
+萃取时间太长
+用了深烘豆
+
+解决：用粗研磨、缩短时间、换浅烘豆。
+失败2：太淡原因：
+
+粉水比太低
+时间太短
+研磨太粗
+
+解决：增加粉量、延长时间、调细研磨。
+失败3：发酵味原因：
+
+萃取时间超过48小时
+室温萃取太久
+容器不干净
+
+解决：冰箱萃取、24小时内过滤、容器消毒。
+失败4：浑浊原因：
+
+过滤不充分
+研磨太细
+细粉太多
+
+解决：用滤纸二次过滤、换粗研磨、筛细粉。
+📊 成本计算自制 vs 购买
+
+
+项目
+自制（1L）
+星巴克（1L）
+精品店（1L）
+
+
+
+成本
+15-20元
+80-100元
+120-150元
+
+
+豆子
+80g × 0.2元&#x2F;g
+-
+-
+
+
+时间
+20分钟
+5分钟
+5分钟
+
+
+结论：自制性价比极高，适合经常喝的人。
+🎯 下阶段实验计划
+ 氮气冷萃（加氮气瓶）
+ 不同水质对比（矿泉水、纯净水、过滤水）
+ 厌氧发酵豆的冷萃表现
+ 冷萃浓缩液的长期保存
+
+
+💭 写在最后冷萃咖啡让我体会到了时间的力量。
+不需要复杂的设备，不需要高超的技术，只需要等待。
+18小时，水慢慢渗透咖啡粉，萃取出最纯粹的甜味。
+
+“好的咖啡需要等待，好的事情也是。”
+
+这个夏天，尝试做一次冷萃吧。
+你会发现，时间是最好的咖啡师。☕
+
+写于 2025年8月22日 | 冷萃实验第5次
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>咖啡</tag>
+        <tag>冷萃咖啡</tag>
+        <tag>夏日饮品</tag>
+        <tag>咖啡实验</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>用Python做数据分析：Pandas实战指南</title>
+    <url>/2025/09/05/2025-09-05-pandas-data-analysis/</url>
+    <content><![CDATA[
+🐍 “Pandas是Python数据科学的基石。”
+
+🎯 为什么学Pandas作为一个程序员+投资者，我每天都在和数据打交道：
+
+股票价格数据
+投资组合表现
+网站访问统计
+咖啡冲泡记录
+
+Pandas让这一切变得简单。
+🚀 快速入门安装pip install pandas numpy matplotlib seaborn
+
+核心数据结构import pandas as pdimport numpy as np# 1. Series - 一维数据s = pd.Series([1, 3, 5, np.nan, 6, 8])print(s)# 2. DataFrame - 二维数据df = pd.DataFrame(&#123;    &#x27;A&#x27;: [1, 2, 3, 4],    &#x27;B&#x27;: [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;],    &#x27;C&#x27;: [1.0, 2.0, 3.0, 4.0]&#125;)print(df)
+
+💡 实战案例1：股票数据分析获取数据import akshare as akimport pandas as pd# 获取贵州茅台历史数据df = ak.stock_zh_a_hist(    symbol=&quot;600519&quot;,    period=&quot;daily&quot;,    start_date=&quot;20230101&quot;,    end_date=&quot;20241231&quot;)# 查看数据结构print(df.head())print(df.info())
+
+数据清洗# 重命名列（英文，方便后续处理）df = df.rename(columns=&#123;    &#x27;日期&#x27;: &#x27;date&#x27;,    &#x27;开盘&#x27;: &#x27;open&#x27;,    &#x27;收盘&#x27;: &#x27;close&#x27;,    &#x27;最高&#x27;: &#x27;high&#x27;,    &#x27;最低&#x27;: &#x27;low&#x27;,    &#x27;成交量&#x27;: &#x27;volume&#x27;&#125;)# 转换日期格式df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date&#x27;])df.set_index(&#x27;date&#x27;, inplace=True)# 检查缺失值print(df.isnull().sum())# 删除缺失值df = df.dropna()# 数据类型转换df[&#x27;volume&#x27;] = df[&#x27;volume&#x27;].astype(int)
+
+计算技术指标# 移动平均线df[&#x27;MA5&#x27;] = df[&#x27;close&#x27;].rolling(window=5).mean()df[&#x27;MA20&#x27;] = df[&#x27;close&#x27;].rolling(window=20).mean()df[&#x27;MA60&#x27;] = df[&#x27;close&#x27;].rolling(window=60).mean()# 涨跌幅df[&#x27;returns&#x27;] = df[&#x27;close&#x27;].pct_change()# 波动率（20日）df[&#x27;volatility&#x27;] = df[&#x27;returns&#x27;].rolling(window=20).std() * np.sqrt(252)# RSI指标def calculate_rsi(prices, window=14):    delta = prices.diff()    gain = (delta.where(delta &gt; 0, 0)).rolling(window=window).mean()    loss = (-delta.where(delta &lt; 0, 0)).rolling(window=window).mean()    rs = gain / loss    rsi = 100 - (100 / (1 + rs))    return rsidf[&#x27;RSI&#x27;] = calculate_rsi(df[&#x27;close&#x27;])print(df.tail())
+
+数据分析# 基础统计print(&quot;基础统计：&quot;)print(df[&#x27;returns&#x27;].describe())# 年化收益total_return = (df[&#x27;close&#x27;].iloc[-1] / df[&#x27;close&#x27;].iloc[0]) - 1years = (df.index[-1] - df.index[0]).days / 365.25annual_return = (1 + total_return) ** (1/years) - 1print(f&quot;\n年化收益率: &#123;annual_return:.2%&#125;&quot;)# 最大回撤cumulative = (1 + df[&#x27;returns&#x27;]).cumprod()rolling_max = cumulative.expanding().max()drawdown = (cumulative - rolling_max) / rolling_maxmax_drawdown = drawdown.min()print(f&quot;最大回撤: &#123;max_drawdown:.2%&#125;&quot;)# 夏普比率（假设无风险利率2%）excess_return = df[&#x27;returns&#x27;].mean() * 252 - 0.02sharpe = excess_return / (df[&#x27;returns&#x27;].std() * np.sqrt(252))print(f&quot;夏普比率: &#123;sharpe:.2f&#125;&quot;)
+
+可视化import matplotlib.pyplot as pltimport seaborn as sns# 设置样式plt.style.use(&#x27;seaborn-v0_8&#x27;)sns.set_palette(&quot;husl&quot;)# 创建子图fig, axes = plt.subplots(3, 1, figsize=(12, 10))# 图1：价格与均线axes[0].plot(df.index, df[&#x27;close&#x27;], label=&#x27;Close&#x27;, linewidth=1)axes[0].plot(df.index, df[&#x27;MA5&#x27;], label=&#x27;MA5&#x27;, alpha=0.7)axes[0].plot(df.index, df[&#x27;MA20&#x27;], label=&#x27;MA20&#x27;, alpha=0.7)axes[0].set_title(&#x27;Stock Price with Moving Averages&#x27;)axes[0].legend()axes[0].grid(True, alpha=0.3)# 图2：收益率分布axes[1].hist(df[&#x27;returns&#x27;].dropna(), bins=50, alpha=0.7, edgecolor=&#x27;black&#x27;)axes[1].set_title(&#x27;Returns Distribution&#x27;)axes[1].set_xlabel(&#x27;Daily Returns&#x27;)axes[1].axvline(df[&#x27;returns&#x27;].mean(), color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;Mean&#x27;)axes[1].legend()# 图3：累计收益cumulative_returns = (1 + df[&#x27;returns&#x27;]).cumprod()axes[2].plot(df.index, cumulative_returns)axes[2].set_title(&#x27;Cumulative Returns&#x27;)axes[2].grid(True, alpha=0.3)plt.tight_layout()plt.show()
+
+💡 实战案例2：投资组合分析多资产数据获取# 获取多只股票数据stocks = [&#x27;600519&#x27;, &#x27;000858&#x27;, &#x27;000333&#x27;, &#x27;000002&#x27;]  # 茅台、五粮液、美的、万科stock_names = [&#x27;茅台&#x27;, &#x27;五粮液&#x27;, &#x27;美的&#x27;, &#x27;万科&#x27;]data = &#123;&#125;for symbol, name in zip(stocks, stock_names):    df = ak.stock_zh_a_hist(symbol=symbol, period=&quot;daily&quot;,                            start_date=&quot;20230101&quot;, end_date=&quot;20241231&quot;)    df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;日期&#x27;])    df.set_index(&#x27;date&#x27;, inplace=True)    data[name] = df[&#x27;收盘&#x27;]# 合并成DataFrameprices = pd.DataFrame(data)prices = prices.dropna()print(prices.head())
+
+收益与风险分析# 计算收益率returns = prices.pct_change().dropna()# 年化收益annual_returns = returns.mean() * 252print(&quot;年化收益：&quot;)print(annual_returns)# 年化波动率annual_volatility = returns.std() * np.sqrt(252)print(&quot;\n年化波动率：&quot;)print(annual_volatility)# 相关性矩阵correlation = returns.corr()print(&quot;\n相关性矩阵：&quot;)print(correlation)# 可视化相关性plt.figure(figsize=(8, 6))sns.heatmap(correlation, annot=True, cmap=&#x27;coolwarm&#x27;, center=0,            square=True, fmt=&#x27;.2f&#x27;)plt.title(&#x27;Stock Returns Correlation&#x27;)plt.show()
+
+投资组合优化# 计算协方差矩阵cov_matrix = returns.cov() * 252# 等权重组合weights = np.array([0.25, 0.25, 0.25, 0.25])portfolio_return = np.sum(annual_returns * weights)portfolio_volatility = np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))sharpe_ratio = (portfolio_return - 0.02) / portfolio_volatilityprint(f&quot;等权重组合：&quot;)print(f&quot;预期年化收益: &#123;portfolio_return:.2%&#125;&quot;)print(f&quot;年化波动率: &#123;portfolio_volatility:.2%&#125;&quot;)print(f&quot;夏普比率: &#123;sharpe_ratio:.2f&#125;&quot;)# 绘制有效前沿from scipy.optimize import minimizedef portfolio_performance(weights, returns, cov_matrix):    port_return = np.sum(returns * weights)    port_volatility = np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))    return port_return, port_volatilitydef minimize_volatility(weights, returns, cov_matrix):    return portfolio_performance(weights, returns, cov_matrix)[1]# 生成随机组合num_portfolios = 1000results = np.zeros((3, num_portfolios))weight_array = []for i in range(num_portfolios):    weights = np.random.random(4)    weights /= np.sum(weights)    weight_array.append(weights)        port_return, port_volatility = portfolio_performance(weights, annual_returns, cov_matrix)    results[0, i] = port_volatility    results[1, i] = port_return    results[2, i] = (port_return - 0.02) / port_volatility# 绘制plt.figure(figsize=(10, 6))plt.scatter(results[0, :], results[1, :], c=results[2, :],            cmap=&#x27;YlOrRd&#x27;, marker=&#x27;o&#x27;, s=10, alpha=0.5)plt.colorbar(label=&#x27;Sharpe Ratio&#x27;)plt.xlabel(&#x27;Volatility&#x27;)plt.ylabel(&#x27;Expected Return&#x27;)plt.title(&#x27;Efficient Frontier&#x27;)plt.grid(True, alpha=0.3)plt.show()
+
+💡 实战案例3：数据清洗技巧处理缺失值import pandas as pdimport numpy as np# 创建示例数据df = pd.DataFrame(&#123;    &#x27;A&#x27;: [1, 2, np.nan, 4, 5],    &#x27;B&#x27;: [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, np.nan, &#x27;e&#x27;],    &#x27;C&#x27;: [1.0, 2.0, 3.0, 4.0, 5.0]&#125;)# 查看缺失值print(df.isnull().sum())# 填充缺失值df[&#x27;A&#x27;].fillna(df[&#x27;A&#x27;].mean(), inplace=True)  # 用均值填充df[&#x27;B&#x27;].fillna(&#x27;unknown&#x27;, inplace=True)  # 用特定值填充# 删除缺失值df_clean = df.dropna()  # 删除包含缺失值的行df_clean = df.dropna(subset=[&#x27;A&#x27;, &#x27;B&#x27;])  # 只在特定列检查
+
+数据类型转换# 字符串转日期df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date_string&#x27;])# 字符串转数值df[&#x27;numeric&#x27;] = pd.to_numeric(df[&#x27;string_number&#x27;], errors=&#x27;coerce&#x27;)# 分类变量df[&#x27;category&#x27;] = df[&#x27;category&#x27;].astype(&#x27;category&#x27;)# 提取日期特征df[&#x27;year&#x27;] = df[&#x27;date&#x27;].dt.yeardf[&#x27;month&#x27;] = df[&#x27;date&#x27;].dt.monthdf[&#x27;day_of_week&#x27;] = df[&#x27;date&#x27;].dt.dayofweekdf[&#x27;quarter&#x27;] = df[&#x27;date&#x27;].dt.quarter
+
+数据合并# 创建示例数据df1 = pd.DataFrame(&#123;&#x27;key&#x27;: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;], &#x27;value1&#x27;: [1, 2, 3]&#125;)df2 = pd.DataFrame(&#123;&#x27;key&#x27;: [&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;], &#x27;value2&#x27;: [4, 5, 6]&#125;)# 不同合并方式inner = pd.merge(df1, df2, on=&#x27;key&#x27;, how=&#x27;inner&#x27;)  # 交集outer = pd.merge(df1, df2, on=&#x27;key&#x27;, how=&#x27;outer&#x27;)  # 并集left = pd.merge(df1, df2, on=&#x27;key&#x27;, how=&#x27;left&#x27;)   # 保留左表right = pd.merge(df1, df2, on=&#x27;key&#x27;, how=&#x27;right&#x27;)  # 保留右表# 按索引合并df_merged = pd.concat([df1, df2], axis=1)  # 横向合并df_stacked = pd.concat([df1, df2], axis=0)  # 纵向合并
+
+🎯 性能优化技巧1. 使用向量化操作# 慢：循环result = []for i in range(len(df)):    result.append(df.iloc[i][&#x27;A&#x27;] + df.iloc[i][&#x27;B&#x27;])# 快：向量化df[&#x27;result&#x27;] = df[&#x27;A&#x27;] + df[&#x27;B&#x27;]
+
+2. 使用Categorical类型# 如果有大量重复字符串，转换为categorydf[&#x27;category&#x27;] = df[&#x27;category&#x27;].astype(&#x27;category&#x27;)# 内存使用减少80%+
+
+3. 分块处理大文件# 处理大CSV文件chunk_size = 10000chunks = []for chunk in pd.read_csv(&#x27;large_file.csv&#x27;, chunksize=chunk_size):    # 处理每个chunk    processed = chunk.process()    chunks.append(processed)# 合并结果df = pd.concat(chunks)
+
+4. 使用query和eval# 比标准索引快df.query(&#x27;A &gt; 0 and B &lt; 100&#x27;)# 复杂计算df.eval(&#x27;C = A + B&#x27;)
+
+📊 常用代码模板模板1：数据探索def explore_data(df):    &quot;&quot;&quot;快速探索数据集&quot;&quot;&quot;    print(&quot;数据集形状:&quot;, df.shape)    print(&quot;\n数据类型:&quot;)    print(df.dtypes)    print(&quot;\n基础统计:&quot;)    print(df.describe())    print(&quot;\n缺失值:&quot;)    print(df.isnull().sum())    print(&quot;\n重复行数:&quot;, df.duplicated().sum())
+
+模板2：时间序列处理def resample_data(df, freq=&#x27;M&#x27;):    &quot;&quot;&quot;重采样时间序列数据&quot;&quot;&quot;    return df.resample(freq).agg(&#123;        &#x27;open&#x27;: &#x27;first&#x27;,        &#x27;high&#x27;: &#x27;max&#x27;,        &#x27;low&#x27;: &#x27;min&#x27;,        &#x27;close&#x27;: &#x27;last&#x27;,        &#x27;volume&#x27;: &#x27;sum&#x27;    &#125;)
+
+模板3：分组统计def group_analysis(df, group_col, value_col):    &quot;&quot;&quot;分组统计分析&quot;&quot;&quot;    return df.groupby(group_col)[value_col].agg([        &#x27;count&#x27;, &#x27;mean&#x27;, &#x27;std&#x27;, &#x27;min&#x27;, &#x27;max&#x27;    ]).round(2)
+
+
+💭 写在最后Pandas是数据分析师的”瑞士军刀”。
+掌握它，你可以：
+
+处理任何结构化数据
+快速进行数据清洗和转换
+生成专业级的分析报告
+
+学习建议：
+
+先掌握基础（DataFrame、Series）
+通过实战项目练习
+遇到问题查文档，不要死记API
+关注性能优化（大数据场景）
+
+
+“数据是新时代的石油，Pandas是炼油厂。”
+
+希望这篇指南对你有帮助！有任何问题，欢迎交流。🐼
+
+写于 2025年9月5日 | Pandas实战总结
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+      </categories>
+      <tags>
+        <tag>Python</tag>
+        <tag>Pandas</tag>
+        <tag>数据分析</tag>
+        <tag>量化分析</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>秋日摄影笔记：光影与色彩的捕捉</title>
+    <url>/2025/10/25/2025-10-25-autumn-photography/</url>
+    <content><![CDATA[
+🍂 “秋天是摄影师的节日。”
+
+🍁 为什么秋天最适合摄影秋天是我最喜欢的拍摄季节。
+原因：
+
+✅ 光线柔和（太阳角度低）
+✅ 色彩丰富（红、黄、橙、绿）
+✅ 空气通透（湿度低，能见度高）
+✅ 氛围感强（落叶、黄昏、雾气）
+
+📱 秋日摄影技巧最佳拍摄时间
+
+
+时间
+特点
+适合拍摄
+
+
+
+日出后1小时
+金色光线，低角度
+风景、建筑
+
+
+下午4-5点
+温暖，柔和
+人像、街景
+
+
+日落前30分钟
+金色时刻
+剪影、逆光
+
+
+阴天
+光线均匀
+细节、色彩
+
+
+秋日色彩搭配秋天的主色调：
+🟡 金黄（银杏、梧桐）🟠 橙红（枫叶、柿子）🟤 棕褐（落叶、树干）🟢 深绿（常青树）🔵 蓝天（对比色）
+
+拍摄技巧：
+
+寻找互补色对比（黄+蓝、红+绿）
+利用落叶做前景框架
+逆光拍摄叶片的通透感
+
+🎯 实战场景场景1：银杏大道拍摄要点：
+
+低角度仰拍，突出银杏高度
+利用落叶做前景
+逆光拍摄叶片纹理
+人物剪影增加故事感
+
+参数参考：
+时间：下午4点曝光：对准亮部，避免过曝构图：引导线（道路延伸）
+
+场景2：枫叶特写拍摄要点：
+
+微距模式，突出纹理
+大光圈虚化背景
+寻找有光影的叶片
+水滴增加细节
+
+场景3：秋日街景拍摄要点：
+
+寻找暖色调的建筑
+利用橱窗反射
+等待行人经过（动态元素）
+黄昏时的街灯（暖光）
+
+🎨 后期调色秋日滤镜参数（Lightroom）色温: +10（偏暖）色调: +5（偏洋红）曝光: +0.3对比度: +15高光: -30（保留亮部细节）阴影: +20（提亮暗部）白色色阶: +10黑色色阶: -10HSL调整:  黄色: 色相-10, 饱和度+20, 明亮度+10  橙色: 色相+10, 饱和度+15, 明亮度+5  红色: 饱和度+10分离色调:  高光: 色相45（橙黄）, 饱和度10  阴影: 色相220（蓝）, 饱和度5
+
+不同风格风格1：温暖复古
+
+色温偏暖
+降低饱和度
+添加颗粒
+
+风格2：高对比
+
+提高对比度
+加强橙黄饱和度
+暗角效果
+
+风格3：日系清新
+
+降低对比度
+提高曝光
+降低饱和度
+
+📸 本月拍摄计划
+ 香山红叶（10月底）
+ 钓鱼台银杏（11月初）
+ 胡同秋日（日常）
+ 黄昏剪影（每天）
+
+
+写于 2025年10月25日 | 秋日摄影季
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>摄影</tag>
+        <tag>秋天</tag>
+        <tag>光影</tag>
+        <tag>色彩</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2025年度技术复盘：成长、踩坑与收获</title>
+    <url>/2025/11/10/2025-11-10-annual-tech-review/</url>
+    <content><![CDATA[
+📝 “没有复盘，就没有进步。”
+
+📊 2025年技术数据代码统计
+GitHub commits：800+
+完成项目：15个
+技术文章：30篇
+学习时长：1000+小时
+
+技术栈变化年初：
+后端: Java/Spring Boot前端: ReactDevOps: Docker数据: MySQL
+
+年末：
+后端: Java/Spring Boot, Python/FastAPI, Go/Gin前端: React, Vue, Next.jsDevOps: Docker, Kubernetes, CI/CD数据: PostgreSQL, Redis, ClickHouse, ElasticSearch区块链: Solidity, Web3量化: Python/Pandas, Backtrader
+
+🎯 主要成就1. 系统学习Kubernetes成果：
+
+完成K8s管理员认证（CKA）
+搭建3个生产级K8s集群
+编写完整教程并发表
+
+收获：理解了云原生的核心理念，容器编排能力大幅提升。
+2. Web3开发入门成果：
+
+掌握Solidity智能合约开发
+部署ERC20代币和NFT合约
+完成DApp前端开发
+
+收获：打开了区块链世界的大门，理解了去中心化应用的技术栈。
+3. 量化交易系统成果：
+
+搭建完整的回测框架
+实现风险平价策略
+实盘运行3个月，收益15%
+
+收获：将编程技能应用到投资领域，实现了技术变现。
+⚠️ 踩过的坑坑1：追求新技术，忽视基础问题：花太多时间学K8s、区块链，数据结构算法有些生疏。
+教训：新技术要学，但基础不能丢。定期复习基础。
+坑2：项目半途而废问题：开了10个项目，完成5个。
+教训：专注比广度更重要。2026年要减少并行项目数。
+坑3：文档和测试不足问题：为了赶进度，省略了文档和测试。
+教训：后期维护成本远高于前期投入。必须坚持TDD。
+🚀 2026年技术规划重点方向
+云原生深化
+
+Service Mesh（Istio）
+GitOps（ArgoCD）
+可观测性（Prometheus&#x2F;Grafana&#x2F;ELK）
+
+
+AI工程化
+
+LLM应用开发
+模型部署与优化
+AI Agent构建
+
+
+架构能力提升
+
+系统设计
+微服务架构
+高并发处理
+
+
+
+学习计划
+
+
+季度
+重点
+目标
+
+
+
+Q1
+Istio + ArgoCD
+掌握Service Mesh和GitOps
+
+
+Q2
+LLM应用开发
+完成2个AI应用项目
+
+
+Q3
+系统设计
+刷完《系统设计面试》
+
+
+Q4
+总结沉淀
+输出年度技术白皮书
+
+
+💭 写在最后2025年是技术成长最快的一年。
+从单一技术栈到全栈，从Web2到Web3，从手动部署到云原生。
+每一步都不容易，但每一步都值得。
+
+“技术的路没有终点，只有不断前行的旅人。”
+
+2026年，继续加油！🚀
+
+写于 2025年11月10日 | 2025年度复盘
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+      </categories>
+      <tags>
+        <tag>年度复盘</tag>
+        <tag>技术成长</tag>
+        <tag>总结</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>咖啡与代码：我的晨间仪式</title>
+    <url>/2025/11/25/2025-11-25-morning-routine/</url>
+    <content><![CDATA[
+☕ “早晨的第一杯咖啡，是一天最好的开始。”
+
+🌅 我的晨间时间表06:00  起床、洗漱06:15  手冲咖啡（15分钟）06:30  阅读（30分钟）07:00  运动/冥想（30分钟）07:30  早餐08:00  开始工作
+
+☕ 手冲咖啡流程装备
+手冲壶：泰摩鱼Smart
+磨豆机：泰摩栗子C2
+滤杯：Hario V60
+电子秤：香山
+
+今日配方豆子: 埃塞俄比亚 耶加雪菲 G1烘焙度: 浅烘研磨度: 中细（白砂糖颗粒）粉量: 15g水量: 225ml水温: 92°C粉水比: 1:15时间: 2分30秒
+
+冲煮步骤
+温杯：热水冲洗滤纸和分享壶
+布粉：倒入15g咖啡粉，拍平
+闷蒸：注入30g水，等待30秒
+第一段：画圈注入至120g
+第二段：继续注入至225g
+享用：倒入预热好的杯子
+
+📖 晨间阅读阅读清单（2025年11月）
+《深入理解计算机系统》（技术）
+《西方哲学史》（哲学）
+《海伯利安》（科幻）
+
+阅读习惯
+Kindle + 纸质书交替
+边读边记笔记（Obsidian）
+读完必须输出（博客或笔记）
+
+🧘 晨间冥想10分钟冥想流程0-2min:   调整呼吸，放松身体2-5min:   专注呼吸，观察念头5-8min:   感恩练习8-10min:  设定今日意图
+
+今日意图
+“今天要保持专注，完成API文档的编写。”
+
+💻 开始工作今日待办（Notion）
+ 完成用户认证模块的代码
+ 编写API文档
+ 审查团队成员的PR
+ 学习Istio 30分钟
+
+启动命令# 启动开发环境docker-compose up -d# 运行测试npm test# 启动服务npm run dev
+
+🎯 晨间仪式的价值为什么坚持
+仪式感：区分”起床”和”开始一天”
+专注力：冥想和咖啡让大脑清醒
+掌控感：早起让我感觉掌控了时间
+健康：运动和规律作息
+
+给新手的建议Week 1：早起30分钟，只做一件事（咖啡或阅读）Week 2：加入冥想或运动Week 3：固定整个流程**Week 4+**：根据个人情况微调
+💭 写在最后晨间仪式不是为了自律而自律，而是为了让每一天都值得期待。
+一杯好咖啡、一段好文字、一个清醒的头脑——这就是我开启一天的方式。
+
+“你如何度过早晨，就如何度过一生。”
+
+你的晨间仪式是什么？欢迎分享！☕
+
+写于 2025年11月25日早晨8点 | 晨间咖啡时光
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>咖啡</tag>
+        <tag>生活方式</tag>
+        <tag>晨间仪式</tag>
+        <tag>效率</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>量化交易年度总结：收益、教训与进化</title>
+    <url>/2025/12/08/2025-12-08-quant-annual-review/</url>
+    <content><![CDATA[
+📈 “交易是认知的变现。”
+
+📊 2025年交易数据整体表现
+
+
+指标
+数值
+
+
+
+总收益率
++18.5%
+
+
+最大回撤
+-12.3%
+
+
+夏普比率
+1.25
+
+
+胜率
+58%
+
+
+盈亏比
+1.8
+
+
+交易次数
+45次
+
+
+月度收益1月:  +2.1%   2月:  +1.8%   3月:  -0.5%4月:  +3.2%   5月:  +2.8%   6月:  +1.5%7月:  -1.2%   8月:  +2.9%   9月:  +3.1%10月: -2.1%  11月: +2.5%  12月: +2.4% (进行中)
+
+🎯 主要策略回顾策略1：双均线趋势跟踪参数：MA10 &#x2F; MA30标的：沪深300 ETF表现：+12.3%
+优点：
+
+简单易懂
+趋势明确时表现好
+
+缺点：
+
+震荡市反复打脸
+滞后性明显
+
+策略2：风险平价组合配置：股票40% + 债券35% + 商品15% + 现金10%表现：+8.2%
+优点：
+
+波动率低
+回撤控制好
+
+缺点：
+
+牛市跑不赢指数
+需要定期再平衡
+
+策略3：定投+趋势增强规则：基础定投 + 根据趋势调整金额表现：+15.1%（最高）
+优点：
+
+结合了定投和择时的优点
+心理压力小
+
+缺点：
+
+需要长期坚持
+资金占用时间长
+
+⚠️ 教训总结教训1：没有严格执行止损案例：8月份某次交易，亏损达到8%仍未止损，最终亏损12%。
+反思：
+
+侥幸心理：”可能会反弹”
+没有纪律：预设止损位但没有执行
+
+改进：
+
+程序化止损，不人工干预
+降低单笔交易风险敞口
+
+教训2：过度优化参数案例：对双均线策略反复优化参数，在历史数据上表现完美，实盘却失效。
+反思：
+
+过度拟合历史数据
+忽略了样本外测试
+
+改进：
+
+简化策略，减少参数
+更多关注逻辑而非回测曲线
+
+教训3：情绪干扰决策案例：10月市场大跌，恐慌中清仓，错过了11月的反弹。
+反思：
+
+违反了既定策略
+被恐惧支配
+
+改进：
+
+坚持系统化交易
+减少看盘频率
+
+✅ 收获与成长1. 系统化思维从”凭感觉交易”到”系统化交易”。
+每个决策都有明确规则，减少了情绪干扰。
+2. 风险管理意识理解了活下去比赚得多更重要。
+控制回撤、分散风险，成为首要目标。
+3. 技术能力提升
+Python数据分析能力大幅提升
+搭建了完整的回测框架
+实现了自动化交易
+
+4. 心态成熟接受亏损是交易的一部分。不再追求每笔交易都盈利，而是关注长期期望值为正。
+🚀 2026年改进计划策略优化
+加入机器学习因子
+
+使用随机森林选择特征
+LSTM预测短期趋势
+
+
+多策略组合
+
+趋势策略 + 均值回归策略
+不同策略在不同市场环境切换
+
+
+全球市场配置
+
+A股 + 美股 + 港股
+降低单一市场风险
+
+
+
+风控加强
+严格仓位管理
+
+单标的最大仓位 ≤ 20%
+总仓位根据市场估值动态调整
+
+
+多层止损机制
+
+单笔交易止损：-5%
+单日最大亏损：-3%
+单月最大回撤：-10%
+
+
+压力测试
+
+模拟极端市场情况
+评估策略在危机中的表现
+
+
+
+技术升级
+实盘自动化
+
+对接券商API
+完全自动化执行
+
+
+监控系统
+
+实时风险监控
+异常自动告警
+
+
+回测平台
+
+更完善的数据
+更真实的滑点模拟
+
+
+
+📚 学习资源推荐书籍
+《量化交易：如何建立自己的算法交易事业》
+《海龟交易法则》
+《漫步华尔街》
+
+课程
+Coursera: Machine Learning for Trading
+Quantopian Lectures
+
+工具
+Backtrader（回测）
+Zipline（回测）
+TradingView（图表分析）
+
+💭 写在最后2025年是量化交易的起步年。
+18.5%的收益不算高，但重要的是建立了系统，养成了纪律。
+
+“交易是马拉松，不是百米冲刺。”
+
+2026年，继续进化，持续盈利。
+风险提示：本文仅为个人经验分享，不构成投资建议。量化交易有风险，入市需谨慎。
+
+写于 2025年12月8日 | 2025量化交易年度总结
+]]></content>
+      <categories>
+        <category>投资笔记</category>
+      </categories>
+      <tags>
+        <tag>量化交易</tag>
+        <tag>年度总结</tag>
+        <tag>投资经验</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2025年度十佳电影：光影里的思考</title>
+    <url>/2025/12/22/2025-12-22-movies-of-2025/</url>
+    <content><![CDATA[
+🎬 “电影是生活的切片，也是思想的火花。”
+
+🎭 我的2025年观影数据
+观影数量：87部
+院线观影：23部
+重看经典：15部
+平均每周：1.7部
+
+从这87部中，选出10部最值得推荐的。
+
+🏆 2025年度十佳1. 《奥本海默》（Oppenheimer, 2023）- 重看导演：克里斯托弗·诺兰类型：传记&#x2F;历史评分：⭐⭐⭐⭐⭐
+重看感悟：
+2023年第一次看时，被技术震撼。
+2025年重看，被道德困境触动。
+奥本海默站在人类历史的十字路口，他创造了可以毁灭世界的武器，却无力控制它的使用。
+思考：
+
+科学家的责任边界在哪里？
+技术进步与道德约束的关系
+个人在历史洪流中的无力感
+
+
+2. 《坠落的审判》（Anatomy of a Fall, 2023）导演：茹斯汀·特里耶类型：剧情&#x2F;悬疑评分：⭐⭐⭐⭐⭐
+为什么推荐：
+一场没有真相的审判。
+电影最厉害的是：你永远不会知道真相是什么。
+但通过不同视角的叙述，你会看到婚姻的复杂性、语言的无力、以及真相的主观性。
+思考：
+
+我们真的能了解另一个人吗？
+婚姻中的权力博弈
+真相vs合理的怀疑
+
+
+3. 《过往人生》（Past Lives, 2023）导演：席琳·宋类型：爱情&#x2F;剧情评分：⭐⭐⭐⭐⭐
+为什么推荐：
+这是我今年看过最美的爱情片。
+不是轰轰烈烈，而是克制、含蓄、遗憾。
+两个青梅竹马的人，12年后在纽约重逢，但一切都已经不同了。
+思考：
+
+什么是”因缘”？
+错过的爱情是否更美好？
+移民身份与归属感
+
+最动人的场景：最后的长镜头，三个人坐在酒吧外，没有对话，只有眼神交流。那种复杂情感，胜过千言万语。
+
+4. 《可怜的东西》（Poor Things, 2023）导演：欧格斯·兰斯莫斯类型：科幻&#x2F;喜剧评分：⭐⭐⭐⭐
+为什么推荐：
+怪诞、大胆、疯狂。
+ Emma Stone的演技炸裂，饰演一个被科学家复活的女人，用婴儿的大脑探索世界。
+思考：
+
+女性身体自主权
+父权社会的荒谬
+成长就是不断打破规训
+
+视觉风格：蒸汽朋克美学，每一帧都像油画。
+
+5. 《网络迷踪2》（Missing, 2023）导演：尼古拉斯·D·约翰逊类型：悬疑&#x2F;惊悚评分：⭐⭐⭐⭐
+为什么推荐：
+全片通过电脑屏幕、手机屏幕、监控画面讲述故事。
+这种”桌面电影”形式在第一部已经惊艳，第二部依然精彩。
+思考：
+
+我们在数字世界留下了多少痕迹？
+社交媒体的真实性
+父母与子女的代沟
+
+程序员共鸣：主角用技术手段找人，很多细节都很真实。
+
+6. 《蜘蛛侠：纵横宇宙》（Spider-Man: Across the Spider-Verse, 2023）导演：乔伊姆·多斯·桑托斯类型：动画&#x2F;动作评分：⭐⭐⭐⭐⭐
+为什么推荐：
+动画电影的巅峰。
+不同画风代表不同宇宙，视觉上是一场盛宴。
+但更重要的是，它讲了一个好故事：关于成长、责任、选择。
+思考：
+
+“凡事皆有例外” - 打破宿命论
+父子关系
+多元宇宙的可能性
+
+
+7. 《留校联盟》（The Holdovers, 2023）导演：亚历山大·佩恩类型：剧情&#x2F;喜剧评分：⭐⭐⭐⭐
+为什么推荐：
+复古风格的温情片。
+一个讨厌学生的老师，被迫在圣诞节留校照顾一个学生。
+两个人从互相看不顺眼，到建立深厚友谊。
+思考：
+
+孤独与连接
+师生关系的本质
+过去的创伤如何影响现在
+
+适合：冬天看，很温暖。
+
+8. 《花月杀手》（Killers of the Flower Moon, 2023）导演：马丁·斯科塞斯类型：历史&#x2F;犯罪评分：⭐⭐⭐⭐
+为什么推荐：
+3个半小时，一点都不觉得长。
+讲述美国历史上最黑暗的种族屠杀之一，奥塞奇族印第安人被系统性谋杀。
+思考：
+
+贪婪与邪恶
+制度的共谋
+历史的遗忘
+
+表演：小李子和德尼罗的对手戏精彩。
+
+9. 《机器人之梦》（Robot Dreams, 2023）导演：巴勃罗·贝格尔类型：动画&#x2F;剧情评分：⭐⭐⭐⭐⭐
+为什么推荐：
+没有一句台词，却让我哭得稀里哗啦。
+一只狗和一个机器人的友谊故事。
+思考：
+
+友谊的本质
+放手与成长
+孤独是生命的常态
+
+最动人场景：结尾，机器人在窗边看狗和新朋友玩耍，选择了不打扰。然后两个人隔空跳起了曾经一起跳的舞。
+
+10. 《坠楼死亡的剖析》重看（同第2部，但值得再次推荐）
+
+📊 分类统计类型分布
+剧情：35部
+科幻：15部
+悬疑：12部
+动画：10部
+纪录片：8部
+其他：7部
+
+地区分布
+美国：45部
+欧洲：20部
+亚洲：15部
+其他：7部
+
+年代分布
+2023新片：40部
+2020-2022：25部
+经典重看：22部
+
+🎯 2026年观影计划必看清单
+ 《沙丘2》
+ 《死侍3》
+ 《小丑2》
+ 《疯狂的麦克斯：狂暴女神》
+ 更多独立电影和纪录片
+
+重看计划
+ 《教父》三部曲
+ 《肖申克的救赎》
+ 《盗梦空间》
+
+
+💭 写在最后2025年看了87部电影，是观影最多的一年。
+电影让我：
+
+体验了87种不同的人生
+思考了很多平时不会想的问题
+在黑暗中流了很多眼泪
+
+
+“电影发明以后，人类的生命延长了三倍。”
+
+2026年，继续看电影，继续被触动，继续思考。
+你2025年看过最好的电影是哪部？欢迎推荐！🎬
+
+写于 2025年12月22日 | 2025年度观影总结
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>年度总结</tag>
+        <tag>电影</tag>
+        <tag>推荐</tag>
+        <tag>影评</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026年技术路线图：想要掌握的新技能</title>
+    <url>/2026/01/05/2026-01-05-tech-roadmap-2026/</url>
+    <content><![CDATA[
+🚀 “种一棵树最好的时间是十年前，其次是现在。”
+
+🎯 2026年技术愿景核心目标成为云原生 + AI工程化领域的专家。
+具体指标
+ 获得CKAD（Kubernetes应用开发者）认证
+ 掌握LLM应用开发，完成3个实战项目
+ 系统设计能力达到大厂P7水平
+ 技术博客阅读量达到100万
+ 开源项目获得1000+ stars
+
+📚 学习路线图Q1：云原生深化（1-3月）重点
+Service Mesh - Istio
+
+流量管理
+安全策略
+可观测性
+
+
+GitOps - ArgoCD
+
+声明式部署
+自动同步
+回滚策略
+
+
+可观测性
+
+Prometheus监控
+Grafana可视化
+ELK日志系统
+Jaeger链路追踪
+
+
+
+项目实践搭建完整的云原生平台：
+Kubernetes集群  ├── Istio服务网格  ├── ArgoCD GitOps  ├── Prometheus + Grafana监控  ├── ELK日志收集  └── 示例微服务应用
+
+输出
+ 云原生系列文章（5篇）
+ 开源项目：cloud-native-starter-kit
+ CKAD认证
+
+
+Q2：AI工程化（4-6月）重点
+LLM应用开发
+
+RAG（检索增强生成）
+Agent架构
+Prompt工程
+模型微调
+
+
+AI基础设施
+
+模型部署（vLLM, Triton）
+向量数据库（Pinecone, Milvus）
+推理优化
+
+
+MLOps
+
+模型版本管理
+A&#x2F;B测试
+监控与反馈
+
+
+
+项目实践
+智能客服系统
+
+RAG知识库
+多轮对话管理
+意图识别
+
+
+代码审查助手
+
+自动Code Review
+Bug检测
+优化建议
+
+
+个人AI助手
+
+日程管理
+知识管理
+自动化工作流
+
+
+
+输出
+ AI工程化系列文章（5篇）
+ 3个AI应用项目
+ 技术分享（公司内部或社区）
+
+
+Q3：架构能力提升（7-9月）重点
+系统设计
+
+高并发架构
+分布式系统
+微服务设计
+数据一致性
+
+
+性能优化
+
+数据库优化
+缓存策略
+异步处理
+负载均衡
+
+
+安全架构
+
+零信任架构
+OAuth&#x2F;OIDC
+数据加密
+安全审计
+
+
+
+学习方式
+刷《系统设计面试》
+阅读经典论文（Google Spanner, Dynamo等）
+架构评审练习
+参与开源项目架构设计
+
+输出
+ 系统设计系列文章（5篇）
+ 架构决策记录（ADR）模板
+ 内部技术分享
+
+
+Q4：总结与输出（10-12月）重点
+知识沉淀
+
+整理全年学习笔记
+编写技术白皮书
+制作视频教程
+
+
+社区贡献
+
+开源项目维护
+技术演讲
+mentorship
+
+
+职业规划
+
+评估技能提升效果
+制定2027年计划
+考虑职业转型或晋升
+
+
+
+输出
+ 年度技术白皮书
+ 视频教程系列
+ 2027年技术路线图
+
+🛠️ 技能变现思考途径1：技术博客策略：
+
+深耕云原生和AI领域
+高质量原创技术文章
+SEO优化，提升流量
+
+变现：
+
+广告收入
+付费专栏
+技术咨询
+
+途径2：开源项目策略：
+
+解决实际问题的工具
+完善的文档和示例
+积极维护，响应Issue
+
+变现：
+
+GitHub Sponsors
+企业版&#x2F;高级功能
+技术支持服务
+
+途径3：付费产品想法：
+
+云原生部署模板
+AI应用开发课程
+技术咨询服务
+
+途径4：职业发展目标：
+
+晋升为架构师
+或加入更好的平台
+或创业
+
+⏰ 时间管理每日时间安排05:30 - 07:00  早起学习（技术）07:00 - 08:00  运动 + 早餐08:00 - 12:00  深度工作（重要项目）12:00 - 13:30  午餐 + 休息13:30 - 18:00  工作（会议/协作）18:00 - 19:30  晚餐 + 散步19:30 - 21:30  学习/写作/开源21:30 - 22:30  阅读 + 复盘22:30          睡觉
+
+每周安排
+周一到周五：主要工作时间
+周六：项目实践 + 写作
+周日：复盘 + 规划 + 休息
+
+月度检查点每月最后一天：
+
+回顾本月学习进度
+检查输出成果
+调整下月计划
+记录收获和反思
+
+📖 推荐学习资源云原生
+《Kubernetes in Action》（重读）
+《Istio in Action》
+CNCF官方课程
+
+AI工程化
+《Building LLM Applications》
+DeepLearning.AI课程
+LangChain官方文档
+
+系统设计
+《Designing Data-Intensive Applications》（重读）
+《System Design Interview》
+DDIA作者博客
+
+💭 写在最后2026年是关键的一年。
+云原生和AI是两个最大的技术趋势，掌握它们，就是掌握未来。
+但比技能更重要的是：持续学习的能力和输出知识的习惯。
+
+“未来属于终身学习者。”
+
+2026年，一起进化！🚀
+
+写于 2026年1月5日 | 2026新年计划
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+      </categories>
+      <tags>
+        <tag>新年计划</tag>
+        <tag>技术规划</tag>
+        <tag>职业发展</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>我的极简数字生活：断舍离一年的感悟</title>
+    <url>/2026/01/20/2026-01-20-digital-minimalism/</url>
+    <content><![CDATA[
+🍃 “少即是多，尤其在数字时代。”
+
+🤔 为什么开始数字极简2024年底，我意识到一个问题：
+我花了太多时间在屏幕上。
+
+每天解锁手机150+次
+刷短视频2小时以上
+未读邮件999+
+通知不断打断专注
+
+这不是技术的问题，是我的问题。
+于是我决定：进行一年的数字极简实验。
+🗑️ 第一步：App清理手机App断舍离清理原则：
+
+30天没用过的 → 删除
+有网页版的 → 删除App
+重复功能的 → 只留一个
+纯娱乐的 → 移到文件夹，限制使用
+
+清理结果：
+清理前：127个App清理后：43个App删除：84个App（66%）
+
+保留的核心App：
+
+通讯：微信、钉钉
+效率：Notion、Obsidian
+阅读：微信读书
+健康：Keep、睡眠监测
+财务：记账软件
+工具：相机、地图、支付
+
+社交媒体清理取消关注：
+
+微信公众号：从200+降到50个
+Twitter：从500+降到100个
+YouTube订阅：从200+降到30个
+
+筛选标准：
+
+是否对我有实际价值？
+是否让我感到焦虑？
+是否只是习惯性浏览？
+
+📧 第二步：信息管理邮件处理Inbox Zero原则：
+
+每天处理邮件，不堆积
+2分钟内能处理的 → 立即处理
+需要跟进的 → 移到待办
+无用的 → 立即删除
+
+自动化：
+
+邮件分类规则
+广告邮件自动归档
+周报自动过滤
+
+通知管理关闭的通知：
+
+所有游戏通知
+大部分社交App通知
+新闻推送
+促销信息
+
+保留的通知：
+
+电话、短信
+日历提醒
+重要工作通知
+健康提醒
+
+设置：
+
+勿扰模式：22:00-07:00
+工作时：仅允许重要通知
+
+RSS订阅从被动到主动：
+
+取消社交媒体feed
+用RSS订阅优质博客
+每天固定时间阅读（30分钟）
+
+我的订阅源（20个）：
+
+技术博客：10个
+投资研究：5个
+生活方式：3个
+其他：2个
+
+📱 第三步：使用习惯手机使用规则1. 不带手机进卧室   - 用传统闹钟   - 睡前阅读用Kindle2. 吃饭时不用手机   - 专注吃饭   - 和家人朋友交流3. 工作时手机放远处   - 减少随手刷的冲动   - 用Forest App限制使用4. 每天限时使用   - 社交媒体：30分钟   - 短视频：15分钟   - 游戏：周末1小时
+
+数字安息日每周日：
+
+不用社交媒体
+不看新闻
+不处理非紧急邮件
+专注线下活动
+
+✅ 一年后的变化数据对比
+
+
+指标
+清理前
+清理后
+变化
+
+
+
+日均解锁手机
+150次
+60次
+-60%
+
+
+日均屏幕时间
+6.5小时
+3.5小时
+-46%
+
+
+社交媒体时间
+2小时
+30分钟
+-75%
+
+
+未读邮件
+999+
+&lt;10
+-99%
+
+
+App数量
+127个
+43个
+-66%
+
+
+主观感受专注力提升：
+
+可以连续深度工作2小时以上
+阅读时长从每周3小时提升到10小时
+学习新技术的效率提高
+
+焦虑减少：
+
+不再担心错过什么（FOMO减少）
+信息过载的感觉消失了
+睡眠质量改善
+
+时间变多：
+
+每天多出3小时
+用于：阅读、运动、咖啡、写作
+生活更充实
+
+意外的收获社交质量提升：
+
+线上交流少了，但深度增加了
+线下见面更频繁
+关系更真实
+
+创造力提升：
+
+无聊时开始思考
+灵感变多了
+写作产量翻倍
+
+⚠️ 遇到的挑战挑战1：FOMO（害怕错过）问题：刚开始担心错过重要信息。
+解决：
+
+告诉自己：真正重要的会主动找到你
+每周集中处理一次信息
+信任筛选后的信息源
+
+挑战2：社交压力问题：朋友问”为什么没回消息”。
+解决：
+
+提前告知朋友自己的习惯
+紧急事情打电话
+固定时间回复消息
+
+挑战3：工作需求问题：工作需要即时响应。
+解决：
+
+工作时保持通讯畅通
+非工作时间设置自动回复
+和团队达成默契
+
+🎯 数字极简的核心理念1. 工具服务于人不是工具越多效率越高，而是：
+
+用最少的工具完成目标
+定期审视工具是否必要
+不被工具绑架
+
+2. 主动选择信息从被动接收（算法推荐）到主动筛选（RSS、订阅）。
+3. 留白很重要不要让每一分钟都被占据。
+
+发呆的时间
+无聊的时间
+思考的时间
+
+4. 线下优先真实世界比数字世界更重要。
+
+面对面交流
+户外活动
+手工制作
+
+💡 给你的建议如果你想开始数字极简：
+第一步：清理（Week 1）
+删除30天没用的App
+取消关注一半的信息源
+关闭非必要通知
+
+第二步：建立规则（Week 2-4）
+设定手机使用时间
+建立固定信息处理时间
+尝试数字安息日
+
+第三步：优化（Month 2+）
+根据体验调整
+找到最适合自己的节奏
+不要追求极致，追求可持续
+
+📱 我的当前数字配置手机（iPhone）主屏幕：
+[电话] [短信] [相机] [地图][微信] [钉钉] [Notion] [Obsidian][微信读书] [Keep] [钱包] [设置]
+
+其他App：
+
+放在一个文件夹
+共24个App
+每周审视一次
+
+电脑（MacBook）Dock栏：
+[Finder] [Chrome] [VS Code] [iTerm][Notion] [Obsidian] [微信] [钉钉]
+
+桌面：
+
+保持整洁
+常用文件放iCloud
+定期清理下载文件夹
+
+💭 写在最后数字极简不是反技术，而是：让技术回归工具的本质。
+一年后，我没有变成”数字隐士”，反而：
+
+工作效率更高
+生活质量更好
+人际关系更深
+
+
+“自由不是想做什么就做什么，而是不想做什么就可以不做。”
+
+数字极简，给了我选择的自由。
+2026年，继续保持这种平衡。🍃
+
+写于 2026年1月20日 | 数字极简一年
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>生活方式</tag>
+        <tag>数字极简</tag>
+        <tag>断舍离</tag>
+        <tag>专注力</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>AI Agents 实战笔记：从 Prompt 到自主决策的进化</title>
+    <url>/2026/03/18/2026-03-18-ai-agents-practice/</url>
+    <content><![CDATA[
+🤖 “AI 不会取代你，但会用 AI 的人会。”
+
+🎯 为什么开始折腾 Agent2026 年初，Claude Code 和各类 AI 编程工具已经很好用，但它们有个共同的局限——只能响应，不能行动。
+我想让 AI 能够：
+
+自动爬取数据、分析、产出日报
+监控服务器状态并自主决策是否重启
+在多个信息源之间协调，完成端到端的工作流
+
+于是我花了三个月，从零搭了一套 Agent 系统。这篇文章记录过程中最值得分享的东西。
+🧱 架构演进Phase 1：Function Calling 链路最初的想法很简单——让 LLM 调用工具：
+用户意图 → LLM 理解 → 选择 Tool → 执行 → 结果回传 → LLM 总结
+
+这个阶段用了两个星期就跑通了。核心组件：
+
+Tool Registry：一个 Tool 定义，用 JSON Schema 描述参数
+Executor：沙箱化的 Python&#x2F;Shell 执行环境
+Loop Controller：控制 LLM ↔ Tool 的往返次数上限
+
+Phase 2：Memory &amp; Context第一个问题很快出现了：Agent 记不住上下文。
+单次对话的理想很丰满，现实是每次调用都要重新描述一遍环境和目标。解决方案借鉴了人脑的工作方式：
+
+Working Memory（工作记忆）：当前会话的完整上下文，直接注入 prompt
+Short-term Memory（短期记忆）：最近 N 轮对话的摘要，用 LLM 自动压缩
+Long-term Memory（长期记忆）：向量数据库存储的历史经验，按需检索
+
+# 记忆检索的核心逻辑def retrieve_context(query: str, session_id: str) -&gt; str:    work_mem = session_store.get(session_id)    short_mem = summarize_recent_turns(session_id, n=5)    long_mem = vector_db.search(query, top_k=3)    return compose_prompt(work_mem, short_mem, long_mem)
+
+Phase 3：Multi-Agent 协作单 Agent 的瓶颈在于「万能胶」式的 prompt 太长，质量下降明显。改成了多 Agent 模式：
+
+
+
+Agent
+职责
+
+
+
+Planner
+拆解用户目标为子任务，分配给 Specialist
+
+
+Coder
+编写和执行代码，处理数据
+
+
+Researcher
+联网搜索、阅读文档、提取信息
+
+
+Critic
+审查其他 Agent 的输出，检查逻辑一致性
+
+
+关键是 Critic Agent——它让我在测试中发现了 Planner 经常过度乐观地估计某个子任务已完成的 bug。
+📉 三个最大的坑1. Token 消耗黑洞多 Agent 意味着每次交互都在消耗大量 token。优化后我把日均消耗从 $12 降到了 $3：
+
+Planner 用轻量模型（Claude Sonnet），Coder 用旗舰模型
+工具返回结果做了截断 + 结构化摘要，而不是原样传回
+加入 Early Exit 逻辑：简单任务跳过 Planner 直接执行
+
+2. 工具调用的「幻觉」LLM 有时会调用不存在的工具，或者给工具传了不合理的参数。我的应对：
+
+Tool Registry 在每次请求时动态注入当前可用工具列表
+工具结果必须包含 error 字段，Agent 据此决定是否重试
+设置 hard limit：单次任务最多调用 8 次工具
+
+3. 安全边界让 AI 执行 Shell 命令是危险的。做了三层防护：
+
+命令白名单 + 危险模式正则拦截
+Docker 沙箱运行所有 exec 指令
+所有操作记录到审计日志，Alert 异常行为
+
+✅ 现在的效果三个月的迭代后，Agent 已经能实际承担工作：
+
+
+
+场景
+效果
+
+
+
+每日技术新闻摘要
+自动抓取 HN &#x2F; Reddit &#x2F; 少数派 → 分类 → 输出日报
+
+
+服务器健康巡检
+每 4 小时检查关键指标，异常自动告警
+
+
+代码 PR Review 辅助
+自动跑测试、检查代码规范、生成 review 建议
+
+
+最大的感受：Agent 不是替代人类决策，而是压缩「信息 → 决策」之间的距离。它让我从「查数据 → 分析 → 写结论」变成了「读结论 → 做判断」。
+🔭 下一步
+探索 Agent-to-Agent 协议，让不同系统的 Agent 可以互操作
+接入更多私有数据源（笔记、代码仓库、阅读记录）
+尝试让 Agent 参与长期项目，而不仅仅是单次任务
+
+
+💡 如果你也在做 Agent 相关的东西，或者对某个细节感兴趣——欢迎在评论区交流。
+
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>AI工具</category>
+      </categories>
+      <tags>
+        <tag>工作流</tag>
+        <tag>编程助手</tag>
+        <tag>开发效率</tag>
+        <tag>AI Agent</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>加密市场春季复盘：周期、叙事与数据</title>
+    <url>/2026/04/15/2026-04-15-crypto-market-spring-review/</url>
+    <content><![CDATA[
+📊 “别人贪婪时我恐惧，别人恐惧时我贪婪。”
+
+🌐 宏观背景2026 Q1 的市场情绪经历了明显的三个阶段：
+
+
+
+阶段
+时间
+情绪
+BTC 区间
+
+
+
+恐慌
+1月初–1月底
+ETF 流出、监管传闻
+$62K–$71K
+
+
+修复
+2月–3月中
+机构持仓数据回暖
+$71K–$88K
+
+
+亢奋
+3月下旬
+减半效应 + 山寨季预期
+$88K–$102K
+
+
+🔍 链上数据说了什么交易所余额持续下降BTC 在交易所的存量从年初的 238 万枚降到 3 月底的 221 万枚，降幅约 7%。这是自 2024 年以来最陡的下降斜率，说明长期持有者在持续提币。
+稳定币流入USDT&#x2F;USDC 在 CEX 上的总余额增加了约 $12B（+18%），其中 3 月单月就贡献了近一半。这部分资金还没有大规模转化为买盘，说明观望资金充足。
+Gas 费与链上活动以太坊 L1 Gas 费中位数从 1 月的 8 Gwei 回升到 3 月底的 28 Gwei：
+
+Arbitrum &#x2F; Optimism 日活地址增长 40%
+EigenLayer 再质押 TVL 突破 $30B
+Solana 生态 Meme 币热潮复燃（$BONK $WIF 创年内新高）
+
+🧭 我的策略调整减仓山寨，加大 BTC&#x2F;ETH 比例Q1 初我的山寨配置占了 35%，到了 3 月降到 18%。逻辑：
+
+山寨季的确来了，但选币越来越难，踩雷概率高
+不如直接买 BTC&#x2F;ETH，用时间换确定性
+剩下的山寨仓位集中在有真实收入的协议（MakerDAO、Lido、AAVE）
+
+策略仓位的尝试建了一个小仓位的量化实验：
+策略：趋势跟踪 + 波动率目标标的：BTC/USDT Perp杠杆：1x–1.5x（动态调整）Q1 收益：+14.3%（beta 调整后 +6.8%）
+
+不算漂亮，但在波动中保持住了底线。最大的教训是不要在同一方向上加仓超过 3 天——市场反转往往比想象中快。
+📚 推荐阅读
+The Bitcoin Standard — Saifedean Ammous（重温经典）
+Glassnode Week On-chain Report — 每周必读
+Lyn Alden 的宏观分析邮件通讯
+
+🔮 Q2 展望几个关注点：
+
+以太坊 ETF 质押功能审批进展——如果通过，可能引发 ETH 的供需重估
+AI + Crypto 的叙事能走多远（去中心化推理、Agent 支付）
+监管：SEC 和 CFTC 的新主席上任后的政策方向
+技术面上，BTC 能否站稳 $100K 以上超过 4 周
+
+
+⚠️ 以上不构成投资建议。加密货币是高风险资产，请做好自己的研究（DYOR）。
+
+]]></content>
+      <categories>
+        <category>投资笔记</category>
+      </categories>
+      <tags>
+        <tag>量化交易</tag>
+        <tag>投资策略</tag>
+        <tag>加密货币</tag>
+        <tag>区块链</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>山中无甲子：一次关于慢下来的徒步笔记</title>
+    <url>/2026/05/10/2026-05-10-spring-hike-thoughts/</url>
+    <content><![CDATA[
+🌲 “一天有 24 小时，但在山里，时间是用光照的变化来计算的。”
+
+🥾 为什么出发连着写了一个月的 Agent 代码，调试 crypto 策略，看盘——脑子像一台过热的 GPU。
+朋友发了条消息：”徽杭古道，两天一夜，走不走？”
+我想了五秒钟。然后回复：”走。”
+⛰️ 路线概览徽杭古道是连接安徽绩溪和浙江临安的古商道，全长约 20 公里。我们的路线：
+
+Day 1：绩溪伏岭镇 → 蓝天凹（约 12km，爬升 800m）
+Day 2：蓝天凹 → 浙川村 → 临安（约 8km，下行）
+
+难度适中，有爬升但不算虐。五月初山里温度刚好，不冷不热，杜鹃花正开着。
+🧠 走路时我在想什么关于「快」与「慢」过去几年我一直追求快：更快地学新技术、更快地出结果、更快地迭代。但爬山这件事没法快——路就那么多，脚步就那个频率，急也没用。
+有趣的是，当我接受这个事实后，反而进入了很好的状态。技术工作也是一样：有些问题急不来，需要时间沉淀，需要「把脚放在路上的那一脚一脚」。
+关于信号与噪音山里的信号断断续续。第一天下午开始，手机只有一格信号，后来干脆没有了。
+那 18 个小时里我错过了：
+
+3 篇行业新闻推送
+2 条工作消息
+一堆无关紧要的通知
+
+但世界没有崩塌。回来后我发现——大部分「紧急」其实都是人为制造的焦虑。
+📸 路上的风景清晨五点半的蓝天凹，雾气从谷底升起来，像有人在下面烧水。站在隘口，一边是安徽的青山，一边是浙江的竹海——几百年前的徽商，挑着茶叶和盐，走的就是这条路。
+
+没有拍太多照片——光顾着看了。但记住了几个画面：
+
+石阶缝隙里长出的紫色野花
+溪水从碎石上滑过，发出持续的白噪音
+黄昏时分，远山从翠绿变成靛蓝再变成黛色，一共只用了二十分钟
+
+🔄 回到城市下山后回到临安，第一件事不是回消息，而是在茶馆喝了一杯龙井。
+老板说：”今年的春茶刚炒好没几天，你们赶上了。”
+我突然意识到：茶叶有季节，杜鹃花有花期，股市有周期，人生也有节律。关键在于你是否意识到自己正处于哪个季节。
+💭 最后的想法如果读到这里的你也觉得最近太忙、太焦虑、太被 push——考虑一下周末找个近处的山走走。不需要徽杭古道，哪怕是城市周边的步道也行。
+
+🌿 技术解决效率问题，但有些东西只能靠距离来获得。
+
+
+路线信息：徽杭古道常规路线，适合有一定运动基础的新手。建议 5 月或 10 月前往，避开雨季。需要的话留言，我可以分享详细攻略。
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>生活方式</tag>
+        <tag>徒步</tag>
+        <tag>自然</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>重构 iwangpo.com：一个全栈 Side Project 的四个月</title>
+    <url>/2026/06/22/2026-06-22-side-project-four-months/</url>
+    <content><![CDATA[
+🏗️ “做 Side Project 最好的时机是十年前，其次是现在。”
+
+🤷 为什么重做网站旧的 iwangpo.com 跑了两年多，累积了一些技术债：
+
+Hexo 版本老旧，插件兼容性差
+Nginx 配置碎片化，加一个子域名要改三处
+SSL 证书管理依赖手动 renewal
+没有 CI&#x2F;CD，每次更新要手动 hexo generate &amp;&amp; rsync
+
+与其修修补补，不如从头重构。
+🧰 技术选型
+
+
+组件
+选择
+理由
+
+
+
+静态生成
+Hexo + NexT 8.27
+熟悉，Markdown 工作流不变
+
+
+Web Server
+Nginx + HTTP&#x2F;2
+性能稳定，配置可控
+
+
+SSL
+Certbot + DNS Challenge
+通配符证书，全自动续期
+
+
+代理
+Xray + VLESS + XHTTP
+自用隧道，跑在独立端口
+
+
+进程守护
+Supervisor
+轻量可靠
+
+
+📐 架构设计                ┌──────────────┐                │  Cloudflare  │                └──────┬───────┘                       │                ┌──────▼───────┐                │    Nginx     │                │  (port 443)  │                └──┬───┬───┬──┘                   │   │   │         ┌─────────┘   │   └──────────┐         ▼             ▼              ▼┌────────────┐ ┌────────────┐ ┌────────────┐│ iwangpo.com│ │ bghunt.cn  │ │ subdomain  ││  (static)  │ │  (static)  │ │  (proxy)   │└────────────┘ └────────────┘ └────────────┘
+
+核心设计原则：一个文件管一个域名的所有子域名。
+🔧 几个有意思的实现1. Nginx 配置模块化之前的配置 18 个 server 块散落四处。优化后用了 map 做动态路由：
+map $host $backend_port &#123;    api.bghunt.cn     7086;    silly.bghunt.cn   7089;    default           7086;&#125;server &#123;    listen 443 ssl http2;    server_name api.bghunt.cn silly.bghunt.cn ...;    location / &#123;        proxy_pass http://127.0.0.1:$backend_port;    &#125;&#125;
+
+2. 证书自动续期的教训最坑的是 certbot 升级后 dns-cloudflare 插件消失，导致 iwangpo.com 证书过期了整整 50 天才发现。
+解决方法：在 supervisor 配置里加了 certbot 的定期检查，同时写了份 AGENTS.md 文档记录所有关键配置（这样不管谁来接手都能快速定位问题）。
+3. 代理通道升级从旧的 Shadowsocks 无缝迁移到 VLESS + XHTTP，新增了 uTLS 指纹伪装。整套跑在 Supervisor 守护下，出问题自动重启。
+📊 性能对比
+
+
+指标
+重构前
+重构后
+
+
+
+首页加载 (3G)
+2.8s
+0.9s
+
+
+SSL 评分
+B
+A+
+
+
+首次内容绘制
+1.6s
+0.4s
+
+
+Gzip 压缩率
+未启用
+~72%
+
+
+缓存命中率
+0%
+~85%
+
+
+工具用到了：Lighthouse、SSL Labs、WebPageTest。
+🎁 意外收获写字变多了。
+重构网站的过程强迫我整理了之前的文章目录，发现自己 2025 年写了 20 多篇，2026 年前两个月只写了一篇。这让我重新意识到：写作是最高效的学习方式之一。
+具体的好处：
+
+技术决策记录下来了，下次不纠结
+徒步笔记写出来，一年的回忆有了锚点
+投资复盘让策略偏差变得可见
+
+🗺️ 后续计划
+接入 CDN（Cloudflare 全站加速）
+考虑从 Hexo 迁移到 Astro（更现代化）
+设计一个自定义 NexT 主题变体
+加一个 Newsletter 订阅
+
+
+🚀 Side Project 最大的意义不是结果，而是过程中逼自己完成的工作流、文档和决策习惯——这些会在未来的项目中持续复利。
+
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+      </categories>
+      <tags>
+        <tag>DevOps</tag>
+        <tag>全栈开发</tag>
+        <tag>项目管理</tag>
+        <tag>SEO</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）</title>
+    <url>/2026/12/06/2026-12-06-tailscale-remote-macmini/</url>
+    <content><![CDATA[
+写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。
+
+背景Mac mini 放在家里当服务器，人在外面时面临经典问题：没有公网 IP（或不想暴露端口）、frp 要多维护一台跳板、SSH 直连家庭宽带既麻烦又不安全。
+Tailscale（基于 WireGuard 的组网服务）解决了大半：两台设备登录同一账号，各自拿到一个 100.x.y.z 的内网 IP，中间打洞直连，流量端到端加密。配合 tailscale up --ssh，连 SSH 配置都省了。
+一、基础安装服务端（Mac mini，通过 SSH 操作）# 普通用户身份安装brew update &amp;&amp; brew install tailscale# 建软链，让系统能找到命令sudo ln -s /opt/homebrew/bin/tailscale /usr/local/bin/tailscalesudo ln -s /opt/homebrew/sbin/tailscaled /usr/local/bin/tailscaled# 手动拉起守护进程并登录（会输出一个 login.tailscale.com 链接，浏览器打开授权）sudo tailscaled &gt; /dev/null 2&gt;&amp;1 &amp;sudo tailscale up --accept-routes --ssh# 拿到 tailnet IPtailscale ip -4
+
+客户端（有界面的笔记本）brew install --cask tailscale
+
+菜单栏点图标登录同一账号即可。
+一个省事的技巧：tailscale up --ssh 开启后，Tailscale 自带 SSH 认证，以后 ssh user@100.x.y.z 直接连，frp 都不用了。
+二、和代理软件共存（真正的难点）家里笔记本上跑着 Karing &#x2F; Sing-box 这类代理，它们的 TUN 网卡会和 Tailscale 打架：DNS 被劫持导致证书报错、100.x 内网流量被代理截走。解法是两边各让一步：
+服务端：改用用户态网络（Userspace Networking）不抢占 TUN 网卡，改成用户态运行 + SOCKS5 本地代理。修改 /Library/LaunchDaemons/homebrew.mxcl.tailscale.plist，核心参数：
+&lt;key&gt;ProgramArguments&lt;/key&gt;&lt;array&gt;    &lt;string&gt;/opt/homebrew/bin/tailscaled&lt;/string&gt;    &lt;string&gt;--tun=userspace-networking&lt;/string&gt;    &lt;string&gt;--socks5-server=localhost:1055&lt;/string&gt;    &lt;string&gt;--state=/opt/homebrew/var/lib/tailscale/tailscaled.state&lt;/string&gt;&lt;/array&gt;
+
+然后重载服务并激活：
+sudo launchctl unload -w /Library/LaunchDaemons/homebrew.mxcl.tailscale.plist 2&gt;/dev/nullsudo launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.tailscale.plist# 禁止 DNS 劫持 + 开启 SSHsudo tailscale up --reset --accept-dns=false --ssh
+
+关键一步：用户态模式下没有完整网卡，访问 Docker 里服务要显式映射端口（以 LiteLLM 的 4000 端口为例）：
+tailscale serve --bg --tcp 4000 127.0.0.1:4000# 取消映射：tailscale serve --tcp=4000 off
+
+客户端：禁 DNS 接管 + 代理分流sudo tailscale up --reset --accept-dns=false
+
+代理侧（Karing &#x2F; Sing-box 界面或配置）加三条规则：
+
+路由：目标 IP 100.64.0.0/10 → DIRECT 直连
+DNS Fake-IP Filter：加入 100.64.0.0/10，防止内网 IP 被虚假化
+开启「绕过局域网（Bypass LAN）」
+
+三、稳定性守护长期跑的服务最怕进程悄悄挂掉。我的做法是两层：
+
+launchd 固化：KeepAlive + RunAtLoad，开机自启、崩了自动拉起
+看门狗脚本：一个 tmux 里跑的 tsu 包装脚本，定时 ping 一个稳定的 tailnet 节点，连续失败 3 次就自动 restart，全过程写日志
+
+核心思路一句话：不要信任任何长期进程，用 watchdog + 自动重启兜底。（脚本全文需要的话可以单独整理一篇。）
+四、验证流程（照着跑一遍就知通没通）# 1. 节点状态（预期：active）tailscale status | grep macmini-1# 2. 端口连通（预期：succeeded）nc -vz 100.112.203.89 4000# 3. 应用层（预期：返回模型列表 JSON）curl http://100.112.203.89:4000/v1/models# 4. Tailscale 内置 SSH（免配置直连）tailscale ssh username@100.112.203.89
+
+注意：用户态模式不支持 ICMP，ping 不通是正常的，用 nc &#x2F; curl 验证。
+五、踩过的坑
+SSH 闪断：tailscale up 改路由时，走公网 IP 的 SSH 会闪断几秒——先在 tmux&#x2F;screen 里再操作
+网络扩展授权：SSH 下 sudo tailscale up 可能报 failed to connect to local tailscaled，重启一次 Mac mini 即可
+证书报错复发：浏览器访问 Google 报证书错误，说明本地 Tailscale 又接管了 DNS，重跑 --accept-dns=false
+brew upgrade 会覆盖 plist：升级后检查一遍 LaunchDaemons 配置
+ICMP 不支持：用户态模式的固有限制
+
+六、退役说明（2026-12）现在我不再 SSH 上家里的机器了——Codex 桌面版可以直接对话操作 Mac mini，出门在外用微信指挥，agent 替我执行一切。Tailscale 这套「人手动连上去干活」的方案完成了使命。
+不过它没有完全退役：tailscale serve 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。工具没死，只是用法从「人用」变成了「agent 用」。
+]]></content>
+      <categories>
+        <category>运维</category>
+      </categories>
+      <tags>
+        <tag>Tailscale</tag>
+        <tag>macOS</tag>
+        <tag>远程办公</tag>
+        <tag>运维</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南</title>
+    <url>/2026/02/06/ai-programming-notes/</url>
+    <content><![CDATA[
+💡 本文记录使用 Claude Code 和 OpenCode 进行 AI 辅助编程的实战经验与心得体会。
+
+🎯 写在前面随着 AI 编程助手的快速发展，Claude Code 和 OpenCode 已经成为我日常开发的得力助手。这篇文章总结了使用过程中的核心概念、常用命令和最佳实践。
+
+🧠 四大核心概念理解这四个概念，是高效使用 AI 编程助手的关键：
+
+
+
+概念
+一句话理解
+使用场景
+
+
+
+Agents
+专家代理，决定”谁来执行”
+复杂任务 → /plan, 代码审查 → /code-review, 安全检查 → /security
+
+
+Hooks
+自动触发器，决定”何时做什么”
+自动格式化、类型检查、保存上下文、提醒警告
+
+
+Tools
+工具函数，决定”用什么执行”
+Read, Edit, Bash, run-tests, security-audit
+
+
+Skills
+知识手册，决定”知道怎么做”
+Django&#x2F;Spring Boot&#x2F;Go 开发指导，TDD&#x2F;安全最佳实践
+
+
+
+🚀 常用命令速查规划与开发/plan &quot;功能描述&quot;              # 创建实现计划（使用 planner agent）/tdd &quot;功能描述&quot;               # TDD 工作流（先写测试）/code-review                 # 代码审查/security                    # 安全审查/build-fix                   # 修复构建错误
+
+Go 开发专用/go-review                  # Go 代码审查/go-test                    # Go TDD/go-build                   # Go 构建修复
+
+测试与验证/e2e                        # E2E 测试/test-coverage             # 测试覆盖率分析/verify                    # 验证循环
+
+多智能体并行（Claude Code）/multi-workflow &quot;任务&quot;      # 完整多智能体工作流/multi-backend              # 后端并行开发/multi-frontend             # 前端并行开发/orchestrate               # 编排多个 agent
+
+
+⚡ Hooks 自动触发清单Hooks 是 AI 编程助手最强大的特性之一，能够在特定时机自动执行操作：
+PreToolUse（执行前）
+✅ 阻止在 tmux 外运行 dev server
+✅ 提醒使用 tmux（长时命令）
+✅ git push 前提醒检查
+✅ 阻止创建无关 .md 文件
+
+PostToolUse（执行后）
+✅ 自动格式化 JS&#x2F;TS（Prettier）
+✅ 类型检查 TypeScript
+✅ 警告 console.log
+✅ PR 创建后显示 URL
+
+Stop（每次响应后）
+✅ 检查 console.log
+✅ 建议手动压缩上下文
+
+SessionStart&#x2F;End（会话生命周期）
+✅ 加载&#x2F;保存上下文
+✅ 评估可提取的模式
+
+
+📚 推荐的 Skills（必用）后端开发
+django-patterns - Django 架构模式
+springboot-patterns - Spring Boot 模式
+golang-patterns - Go 模式
+postgres-patterns - PostgreSQL 优化
+
+工程实践
+tdd-workflow - TDD 工作流
+security-review - 安全审查
+backend-patterns - 后端通用模式
+verification-loop - 验证循环
+
+高级功能
+continuous-learning - 持续学习（自动提取模式）
+iterative-retrieval - 迭代检索
+
+
+🔧 OpenCode 特有功能自定义 Toolsrun-tests(&#123; coverage: true &#125;)      // 运行测试check-coverage(&#123; threshold: 80 &#125;)  // 检查覆盖率security-audit(&#123; severity: &quot;high&quot; &#125;) // 安全扫描
+
+Plugin 事件（20+）
+file.edited - 文件编辑后
+tool.execute.before/after - 工具执行前后
+session.idle - 会话空闲
+session.created/deleted - 会话创建&#x2F;结束
+
+
+💡 我的最佳实践1. 新项目启动流程/plan &quot;实现用户认证系统&quot;     # 先规划# 确认计划后/tdd &quot;实现登录功能&quot;          # TDD 开发/code-review                 # 审查代码/security                    # 安全检查
+
+2. 日常开发流程# 修改代码（自动触发 hooks 格式化）# .../code-review                 # 提交前审查/test-coverage              # 检查覆盖率/e2e                        # 运行 E2E 测试
+
+3. 工具选择建议
+需要完整功能 → Claude Code（33命令 + Hooks + Rules）
+需要自定义工具 → OpenCode（run-tests, security-audit）
+生产级项目 → 两者结合使用
+
+
+⚠️ 注意事项
+Hooks 100% 触发，Skills 是概率性的（50-80%）
+Skills 通用，可在 Claude Code 和 OpenCode 间共享
+Agents 格式不同，不能混用
+Commands 格式不同，但功能类似
+使用 /multi-* 系列命令时，确保理解并行化开销
+定期运行 /learn 提取模式，积累团队知识
+
+
+🔗 快速参考配置位置：
+
+Claude Code: ~/.claude/ (agents, commands, hooks, rules, skills)
+OpenCode: ~/.opencode/ecc/ (opencode.json, prompts, tools, plugins)
+
+文件结构：
+
+Agents: ~/.claude/agents/*.md (14个)
+Commands: ~/.claude/commands/*.md (33个)
+Hooks: ~/.claude/hooks/hooks.json
+Skills: ~/.claude/skills/*/ (31个)
+Rules: ~/.claude/rules/&#123;common,python,golang,typescript&#125;/
+
+
+🎉 结语AI 编程助手正在改变我们的开发方式。通过合理使用 Agents、Hooks、Tools 和 Skills，可以大幅提升开发效率和代码质量。希望这篇笔记对你有所帮助！
+
+💬 持续学习，不断进化 - AI 时代，保持学习的心态最重要。
+
+
+创建于 2026-02-06 | AI 编程实践笔记
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>AI工具</category>
+      </categories>
+      <tags>
+        <tag>效率工具</tag>
+        <tag>AI编程</tag>
+        <tag>ClaudeCode</tag>
+        <tag>OpenCode</tag>
+        <tag>开发工具</tag>
+        <tag>最佳实践</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <url>/2026/02/08/hello-world/</url>
+    <content><![CDATA[Welcome to my first blog!
+]]></content>
+  </entry>
+  <entry>
+    <title>📝 SEO 优化待办清单</title>
+    <url>/2026/02/06/seo-todo-list/</url>
+    <content><![CDATA[
+📋 本文记录网站 SEO 优化和运营的待办事项，方便跟踪进度和管理任务。
+
+
+🔴 高优先级任务搜索引擎注册
+ 
+注册 Google Search Console
+
+访问 https://search.google.com/search-console
+添加属性: https://iwangpo.com
+验证网站所有权
+提交 Sitemap: https://iwangpo.com/sitemap.xml
+检查索引状态和搜索查询
+
+
+ 
+注册 Bing Webmaster Tools
+
+访问 https://www.bing.com/webmasters
+添加网站
+验证所有权
+提交 Sitemap
+
+
+ 
+注册百度站长平台 (针对国内用户)
+
+访问 https://ziyuan.baidu.com
+添加网站并验证
+提交 Sitemap
+申请收录
+
+
+
+Google Analytics 配置
+ 
+创建 Google Analytics 账户
+
+访问 https://analytics.google.com
+创建 GA4 数据流
+获取测量 ID (格式: G-XXXXXXXXXX)
+在 _config.next.yml 中配置 tracking_id
+
+
+ 
+设置 GA4 事件追踪
+
+页面浏览
+文章阅读时间
+搜索查询
+点击事件
+
+
+
+
+🟡 中优先级任务内容优化
+ 
+撰写更多高质量文章
+
+AI 编程系列文章
+技术教程和最佳实践
+项目经验分享
+目标: 每月 2-4 篇
+
+
+ 
+优化现有文章
+
+Hello World 文章完善
+添加更多内链
+优化关键词密度
+添加相关文章推荐
+
+
+ 
+创建文章模板
+
+标准化 Front-matter
+SEO 优化检查清单
+内容结构模板
+
+
+
+技术优化
+ 
+图片优化
+
+启用 WebP 格式
+添加懒加载
+压缩图片大小
+添加描述性 Alt 文本
+
+
+ 
+性能优化
+
+启用 CDN (Cloudflare)
+启用 Gzip&#x2F;Brotli 压缩
+优化 CSS&#x2F;JS 加载
+减少第三方脚本
+
+
+ 
+安全性优化
+
+配置 CSP 头
+检查 HTTPS 证书续期
+定期安全扫描
+
+
+
+
+🟢 低优先级任务外链建设
+ 
+社交媒体推广
+
+Twitter&#x2F;X 账号创建
+微博&#x2F;知乎分享
+GitHub Profile 优化
+技术社区参与
+
+
+ 
+外部链接获取
+
+Guest Posting
+技术博客交换友链
+参与开源项目
+在技术论坛回答问题
+
+
+
+高级功能
+ 
+评论系统
+
+配置 Giscus (GitHub Discussions)
+或 Gitalk
+或 Disqus
+
+
+ 
+阅读统计
+
+文章阅读量统计
+热门文章排行
+用户行为分析
+
+
+ 
+多语言支持
+
+英文文章翻译
+语言切换功能
+Hreflang 标签配置
+
+
+ 
+网站图标优化
+
+Favicon 多尺寸
+PWA 图标
+Safari 固定标签页图标
+
+
+
+
+📊 定期维护任务每周
+ 检查 Google Search Console 错误
+ 查看搜索查询和点击数据
+ 分析网站访问统计
+ 检查死链和 404 错误
+
+每月
+ 更新 Sitemap
+ 检查网站加载速度
+ 审查关键词排名
+ 优化低表现内容
+
+每季度
+ SEO 全面审计
+ 竞争对手分析
+ 内容策略调整
+ 技术债务清理
+
+
+🎯 关键指标追踪
+
+
+指标
+当前值
+目标值
+追踪工具
+
+
+
+自然搜索流量
+-
+100&#x2F;月
+Google Analytics
+
+
+平均排名位置
+-
+前 10 页
+Google Search Console
+
+
+点击率 (CTR)
+-
+&gt; 3%
+Google Search Console
+
+
+索引页面数
+-
+全部页面
+Google Search Console
+
+
+页面加载时间
+-
+&lt; 2s
+PageSpeed Insights
+
+
+Core Web Vitals
+-
+全部达标
+PageSpeed Insights
+
+
+
+🔧 有用的工具清单SEO 分析工具
+Google Search Console
+Bing Webmaster Tools
+Google Analytics
+Google PageSpeed Insights
+GTmetrix
+
+关键词研究
+Google Trends
+Keywords Everywhere
+Ubersuggest
+Ahrefs Webmaster Tools
+
+技术检查
+Screaming Frog
+SEOquake
+Wappalyzer
+
+
+📝 更新记录
+
+
+日期
+更新内容
+状态
+
+
+
+2026-02-06
+创建 SEO 待办清单
+进行中
+
+
+2026-02-06
+完成基础 SEO 配置
+✅ 完成
+
+
+2026-02-06
+创建 robots.txt 和 Sitemap
+✅ 完成
+
+
+
+
+💡 提示: 将此页面添加为书签，定期更新进度。完成一项任务后在此页面打勾更新。
+
+
+创建于 2026-02-06 | 最后更新: 2026-02-06
+]]></content>
+      <categories>
+        <category>工作计划</category>
+      </categories>
+      <tags>
+        <tag>SEO</tag>
+        <tag>待办事项</tag>
+        <tag>网站优化</tag>
+      </tags>
+  </entry>
+</search>

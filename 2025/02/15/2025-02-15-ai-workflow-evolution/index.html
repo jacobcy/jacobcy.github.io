@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="回顾使用ChatGPT一年的心路历程，从最初的尝鲜到深度融入工作流，分享AI如何改变我的编程、写作和学习方式">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPT 一周年：我的AI工作流进化史">
+<meta property="og:url" content="https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="回顾使用ChatGPT一年的心路历程，从最初的尝鲜到深度融入工作流，分享AI如何改变我的编程、写作和学习方式">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-02-15T01:30:00.000Z">
+<meta property="article:modified_time" content="2025-02-15T01:30:00.000Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="AI工具">
+<meta property="article:tag" content="效率提升">
+<meta property="article:tag" content="工作流">
+<meta property="article:tag" content="ChatGPT">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/","path":"2025/02/15/2025-02-15-ai-workflow-evolution/","title":"ChatGPT 一周年：我的AI工作流进化史"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>ChatGPT 一周年：我的AI工作流进化史 | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">🚀 初识：从怀疑到惊艳</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">📈 我的AI工作流进化三阶段</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.1.</span> <span class="nav-text">阶段一：尝鲜期（2022.12 - 2023.3）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.</span> <span class="nav-text">阶段二：磨合期（2023.3 - 2023.8）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.3.</span> <span class="nav-text">阶段三：融合期（2023.8 - 至今）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link"><span class="nav-number">2.3.1.</span> <span class="nav-text">💻 编程工作流</span></a></li><li class="nav-item nav-level-4"><a class="nav-link"><span class="nav-number">2.3.2.</span> <span class="nav-text">📝 写作工作流</span></a></li><li class="nav-item nav-level-4"><a class="nav-link"><span class="nav-number">2.3.3.</span> <span class="nav-text">📚 学习工作流</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">🛠️ 我的AI工具栈2025</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">💡 这一年教会我的事</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.1.</span> <span class="nav-text">1. Prompt是新时代的”搜索语法”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.2.</span> <span class="nav-text">2. 批判性思维更重要了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.3.</span> <span class="nav-text">3. 创造力 &gt; 知识储备</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.4.</span> <span class="nav-text">4. 人机协作是终极形态</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">🎯 给新手的建议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">🔮 展望未来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">☕ 写在最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="ChatGPT 一周年：我的AI工作流进化史 | 凉风有信">
+      <meta itemprop="description" content="回顾使用ChatGPT一年的心路历程，从最初的尝鲜到深度融入工作流，分享AI如何改变我的编程、写作和学习方式">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          ChatGPT 一周年：我的AI工作流进化史
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-02-15 09:30:00" itemprop="dateCreated datePublished" datetime="2025-02-15T09:30:00+08:00">2025-02-15</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">技术笔记</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/AI%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">AI工具</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">回顾使用ChatGPT一年的心路历程，从最初的尝鲜到深度融入工作流，分享AI如何改变我的编程、写作和学习方式</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>🎉 2022年11月30日，ChatGPT横空出世。一年后的今天，它已经成为我数字生活中不可或缺的一部分。</p>
+</blockquote>
+<h2><span id="初识从怀疑到惊艳">🚀 初识：从怀疑到惊艳</span></h2><p>记得第一次使用ChatGPT是在2022年12月初。当时朋友圈被各种”神回复”刷屏，我半信半疑地注册了账号。</p>
+<p>第一个Prompt很简单：”用Python写一个递归计算斐波那契数列的函数”。</p>
+<p>当它不仅给出代码，还解释了递归原理、时间复杂度，甚至提供了迭代优化版本时，我意识到：<strong>这东西不一样</strong>。</p>
+<h2><span id="我的ai工作流进化三阶段">📈 我的AI工作流进化三阶段</span></h2><h3><span id="阶段一尝鲜期202212-20233">阶段一：尝鲜期（2022.12 - 2023.3）</span></h3><p><strong>特点</strong>：把ChatGPT当高级搜索引擎用</p>
+<ul>
+<li>❓ “Python列表推导式怎么用？”</li>
+<li>❓ “Docker和虚拟机有什么区别？”</li>
+<li>❓ “这段报错是什么意思？”</li>
+</ul>
+<p><strong>收获</strong>：快速获取信息，但经常得到”正确的废话”</p>
+<p><strong>痛点</strong>：</p>
+<ul>
+<li>回答太泛泛，缺乏针对性</li>
+<li>不能处理长上下文</li>
+<li>偶尔一本正经地胡说八道</li>
+</ul>
+<h3><span id="阶段二磨合期20233-20238">阶段二：磨合期（2023.3 - 2023.8）</span></h3><p><strong>特点</strong>：学习Prompt工程，开始建立工作流</p>
+<p><strong>关键转折点</strong>：读了《Prompt Engineering Guide》</p>
+<p>开始使用的技巧：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"># 角色扮演法</span><br><span class="line">&quot;你是一位资深的Python开发者，请review以下代码...&quot;</span><br><span class="line"></span><br><span class="line"># 分步骤法  </span><br><span class="line">&quot;请分三步解释这个概念：1) 核心定义 2) 实际例子 3) 常见误区&quot;</span><br><span class="line"></span><br><span class="line"># 示例引导法</span><br><span class="line">&quot;请按照以下格式输出：</span><br><span class="line">- 优点：[列举]</span><br><span class="line">- 缺点：[列举]  </span><br><span class="line">- 适用场景：[列举]&quot;</span><br></pre></td></tr></table></figure>
+
+<p><strong>建立的工作流</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>Prompt模板</th>
+<th>效果提升</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代码Debug</td>
+<td>“这段代码报错[错误信息]，请分析原因并给出修复方案”</td>
+<td>解决率从40%→70%</td>
+</tr>
+<tr>
+<td>技术调研</td>
+<td>“对比A和B，用表格列出优缺点，并给出选择建议”</td>
+<td>决策效率↑200%</td>
+</tr>
+<tr>
+<td>文档撰写</td>
+<td>“帮我起草一份XX文档的提纲，包含执行摘要、正文、结论”</td>
+<td>写作速度↑150%</td>
+</tr>
+</tbody></table>
+<h3><span id="阶段三融合期20238-至今">阶段三：融合期（2023.8 - 至今）</span></h3><p><strong>特点</strong>：AI深度嵌入日常工作流，成为”第二大脑”</p>
+<h4><span id="编程工作流">💻 编程工作流</span></h4><p><strong>Before</strong>：Google → Stack Overflow → 试代码 → 调试 → 搞定</p>
+<p><strong>After</strong>：</p>
+<ol>
+<li>直接问AI，获取初步方案</li>
+<li>让AI解释关键点</li>
+<li>自己实现核心逻辑</li>
+<li>让AI review代码</li>
+<li>优化，完成</li>
+</ol>
+<p><strong>时间节省</strong>：简单任务从30分钟→5分钟，复杂任务也有30%+的效率提升</p>
+<h4><span id="写作工作流">📝 写作工作流</span></h4><p><strong>博客创作流程</strong>：</p>
+<ol>
+<li>让AI帮忙头脑风暴选题</li>
+<li>生成大纲和结构</li>
+<li>分段撰写，AI辅助润色</li>
+<li>最后人工把关和个性化</li>
+</ol>
+<p><strong>关键洞察</strong>：AI是加速器，不是替代者。我的思考+AI的执行&#x3D;最佳组合</p>
+<h4><span id="学习工作流">📚 学习工作流</span></h4><p><strong>费曼学习法 + AI</strong>：</p>
+<ol>
+<li>读完一本书&#x2F;技术文档</li>
+<li>用自己的话向AI解释</li>
+<li>AI提问，我回答</li>
+<li>查漏补缺，深化理解</li>
+</ol>
+<h2><span id="️-我的ai工具栈2025">🛠️ 我的AI工具栈2025</span></h2><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>使用频率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ChatGPT Plus</strong></td>
+<td>通用问答、代码、写作</td>
+<td>每日</td>
+</tr>
+<tr>
+<td><strong>Claude</strong></td>
+<td>长文档分析、复杂推理</td>
+<td>每周3-4次</td>
+</tr>
+<tr>
+<td><strong>GitHub Copilot</strong></td>
+<td>代码补全、生成</td>
+<td>每日</td>
+</tr>
+<tr>
+<td><strong>Midjourney</strong></td>
+<td>文章配图、创意设计</td>
+<td>每月</td>
+</tr>
+<tr>
+<td><strong>Notion AI</strong></td>
+<td>笔记整理、会议纪要</td>
+<td>每周</td>
+</tr>
+</tbody></table>
+<h2><span id="这一年教会我的事">💡 这一年教会我的事</span></h2><h3><span id="1-prompt是新时代的搜索语法">1. Prompt是新时代的”搜索语法”</span></h3><p>会Google搜索的人很多，但会写Prompt的人还不多。这是一个可以建立的护城河。</p>
+<h3><span id="2-批判性思维更重要了">2. 批判性思维更重要了</span></h3><p>AI擅长”生成看似合理的内容”，但不保证正确。验证和判断的能力变得稀缺。</p>
+<h3><span id="3-创造力-gt-知识储备">3. 创造力 &gt; 知识储备</span></h3><p>当知识获取成本趋近于零时，<strong>如何连接知识、提出新问题、创造新价值</strong>变得更加重要。</p>
+<h3><span id="4-人机协作是终极形态">4. 人机协作是终极形态</span></h3><p>最好的结果来自：人类的方向感 + AI的执行效率</p>
+<p>尝试过的极端：</p>
+<ul>
+<li>❌ 完全依赖AI → 输出平庸，缺乏灵魂</li>
+<li>❌ 完全不用AI → 效率低下，浪费时间</li>
+<li>✅ 人机协作 → 效率与质量兼得</li>
+</ul>
+<h2><span id="给新手的建议">🎯 给新手的建议</span></h2><p>如果你刚开始使用AI工具，这是我的建议路径：</p>
+<p><strong>Week 1-2：建立习惯</strong></p>
+<ul>
+<li>每天至少使用3次</li>
+<li>记录哪些场景好用，哪些不好用</li>
+</ul>
+<p><strong>Week 3-4：学习技巧</strong></p>
+<ul>
+<li>读1-2篇Prompt Engineering文章</li>
+<li>建立自己的Prompt模板库</li>
+</ul>
+<p><strong>Month 2-3：深度整合</strong></p>
+<ul>
+<li>找到3-5个高频场景</li>
+<li>优化工作流，形成肌肉记忆</li>
+</ul>
+<p><strong>Month 4+：持续进化</strong></p>
+<ul>
+<li>关注新模型、新功能</li>
+<li>不断迭代你的使用方法</li>
+</ul>
+<h2><span id="展望未来">🔮 展望未来</span></h2><p>2024年将是AI Agent元年，我期待：</p>
+<ul>
+<li><strong>多模态能力</strong>：文本+图像+语音的无缝切换</li>
+<li><strong>个性化记忆</strong>：AI真正”了解”我，给出定制化建议</li>
+<li><strong>工具调用</strong>：AI直接操作软件，完成端到端任务</li>
+<li><strong>本地部署</strong>：隐私保护与AI能力的平衡</li>
+</ul>
+<hr>
+<h2><span id="写在最后">☕ 写在最后</span></h2><p>一年前的今天，我还在用传统方式编程、写作、学习。</p>
+<p>一年后的今天，AI已经成为我的协作者、老师、灵感来源。</p>
+<p>变化太快，快得让人眩晕。但我知道：<strong>拥抱变化的人，才有资格定义未来</strong>。</p>
+<blockquote>
+<p>“AI不会取代人类，但会用AI的人类会取代不用AI的人类。”</p>
+</blockquote>
+<p>新的一年，继续探索，继续进化。🚀</p>
+<hr>
+<p><em>写于 2025年2月15日 | ChatGPT发布一周年纪念日</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/" title="ChatGPT 一周年：我的AI工作流进化史">https://jacobcy.github.io/2025/02/15/2025-02-15-ai-workflow-evolution/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/AI%E5%B7%A5%E5%85%B7/" rel="tag"># AI工具</a>
+              <a href="/tags/%E6%95%88%E7%8E%87%E6%8F%90%E5%8D%87/" rel="tag"># 效率提升</a>
+              <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag"># 工作流</a>
+              <a href="/tags/ChatGPT/" rel="tag"># ChatGPT</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+            </div>
+            <div class="post-nav-item">
+                <a href="/2025/02/28/2025-02-28-coffee-beginner-guide/" rel="next" title="我的咖啡入门：从速溶到手冲的装备清单">
+                  我的咖啡入门：从速溶到手冲的装备清单 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="深入解析 Claude Code 和 OpenCode 的使用技巧，包括 Agents、Hooks、Skills 等核心概念，以及常用命令和最佳实践，助你提升 AI 辅助编程效率">
+<meta property="og:type" content="article">
+<meta property="og:title" content="🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南">
+<meta property="og:url" content="https://jacobcy.github.io/2026/02/06/ai-programming-notes/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="深入解析 Claude Code 和 OpenCode 的使用技巧，包括 Agents、Hooks、Skills 等核心概念，以及常用命令和最佳实践，助你提升 AI 辅助编程效率">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-02-06T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-02-06T02:00:00.000Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="效率工具">
+<meta property="article:tag" content="AI编程">
+<meta property="article:tag" content="ClaudeCode">
+<meta property="article:tag" content="OpenCode">
+<meta property="article:tag" content="开发工具">
+<meta property="article:tag" content="最佳实践">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2026/02/06/ai-programming-notes/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2026/02/06/ai-programming-notes/","path":"2026/02/06/ai-programming-notes/","title":"🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南 | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">🎯 写在前面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">🧠 四大核心概念</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">🚀 常用命令速查</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.1.</span> <span class="nav-text">规划与开发</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.2.</span> <span class="nav-text">Go 开发专用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.3.</span> <span class="nav-text">测试与验证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.4.</span> <span class="nav-text">多智能体并行（Claude Code）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">⚡ Hooks 自动触发清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.1.</span> <span class="nav-text">PreToolUse（执行前）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.2.</span> <span class="nav-text">PostToolUse（执行后）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.3.</span> <span class="nav-text">Stop（每次响应后）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.4.</span> <span class="nav-text">SessionStart&#x2F;End（会话生命周期）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">📚 推荐的 Skills（必用）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.1.</span> <span class="nav-text">后端开发</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.2.</span> <span class="nav-text">工程实践</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.3.</span> <span class="nav-text">高级功能</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">🔧 OpenCode 特有功能</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.1.</span> <span class="nav-text">自定义 Tools</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.2.</span> <span class="nav-text">Plugin 事件（20+）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">💡 我的最佳实践</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.1.</span> <span class="nav-text">1. 新项目启动流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.2.</span> <span class="nav-text">2. 日常开发流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.3.</span> <span class="nav-text">3. 工具选择建议</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">8.</span> <span class="nav-text">⚠️ 注意事项</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">9.</span> <span class="nav-text">🔗 快速参考</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">10.</span> <span class="nav-text">🎉 结语</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2026/02/06/ai-programming-notes/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南 | 凉风有信">
+      <meta itemprop="description" content="深入解析 Claude Code 和 OpenCode 的使用技巧，包括 Agents、Hooks、Skills 等核心概念，以及常用命令和最佳实践，助你提升 AI 辅助编程效率">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-02-06 10:00:00" itemprop="dateCreated datePublished" datetime="2026-02-06T10:00:00+08:00">2026-02-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">技术笔记</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/AI%E5%B7%A5%E5%85%B7/" itemprop="url" rel="index"><span itemprop="name">AI工具</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">深入解析 Claude Code 和 OpenCode 的使用技巧，包括 Agents、Hooks、Skills 等核心概念，以及常用命令和最佳实践，助你提升 AI 辅助编程效率</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>💡 本文记录使用 Claude Code 和 OpenCode 进行 AI 辅助编程的实战经验与心得体会。</p>
+</blockquote>
+<h2><span id="写在前面">🎯 写在前面</span></h2><p>随着 AI 编程助手的快速发展，Claude Code 和 OpenCode 已经成为我日常开发的得力助手。这篇文章总结了使用过程中的核心概念、常用命令和最佳实践。</p>
+<hr>
+<h2><span id="四大核心概念">🧠 四大核心概念</span></h2><p>理解这四个概念，是高效使用 AI 编程助手的关键：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>一句话理解</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agents</strong></td>
+<td>专家代理，决定”谁来执行”</td>
+<td>复杂任务 → <code>/plan</code>, 代码审查 → <code>/code-review</code>, 安全检查 → <code>/security</code></td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>自动触发器，决定”何时做什么”</td>
+<td>自动格式化、类型检查、保存上下文、提醒警告</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>工具函数，决定”用什么执行”</td>
+<td><code>Read</code>, <code>Edit</code>, <code>Bash</code>, <code>run-tests</code>, <code>security-audit</code></td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>知识手册，决定”知道怎么做”</td>
+<td>Django&#x2F;Spring Boot&#x2F;Go 开发指导，TDD&#x2F;安全最佳实践</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><span id="常用命令速查">🚀 常用命令速查</span></h2><h3><span id="规划与开发">规划与开发</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">/plan <span class="string">&quot;功能描述&quot;</span>              <span class="comment"># 创建实现计划（使用 planner agent）</span></span><br><span class="line">/tdd <span class="string">&quot;功能描述&quot;</span>               <span class="comment"># TDD 工作流（先写测试）</span></span><br><span class="line">/code-review                 <span class="comment"># 代码审查</span></span><br><span class="line">/security                    <span class="comment"># 安全审查</span></span><br><span class="line">/build-fix                   <span class="comment"># 修复构建错误</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="go-开发专用">Go 开发专用</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/go-review                  <span class="comment"># Go 代码审查</span></span><br><span class="line">/go-test                    <span class="comment"># Go TDD</span></span><br><span class="line">/go-build                   <span class="comment"># Go 构建修复</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="测试与验证">测试与验证</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/e2e                        <span class="comment"># E2E 测试</span></span><br><span class="line">/test-coverage             <span class="comment"># 测试覆盖率分析</span></span><br><span class="line">/verify                    <span class="comment"># 验证循环</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="多智能体并行claude-code">多智能体并行（Claude Code）</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">/multi-workflow <span class="string">&quot;任务&quot;</span>      <span class="comment"># 完整多智能体工作流</span></span><br><span class="line">/multi-backend              <span class="comment"># 后端并行开发</span></span><br><span class="line">/multi-frontend             <span class="comment"># 前端并行开发</span></span><br><span class="line">/orchestrate               <span class="comment"># 编排多个 agent</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2><span id="hooks-自动触发清单">⚡ Hooks 自动触发清单</span></h2><p>Hooks 是 AI 编程助手最强大的特性之一，能够在特定时机自动执行操作：</p>
+<h3><span id="pretooluse执行前">PreToolUse（执行前）</span></h3><ul>
+<li>✅ 阻止在 tmux 外运行 dev server</li>
+<li>✅ 提醒使用 tmux（长时命令）</li>
+<li>✅ git push 前提醒检查</li>
+<li>✅ 阻止创建无关 .md 文件</li>
+</ul>
+<h3><span id="posttooluse执行后">PostToolUse（执行后）</span></h3><ul>
+<li>✅ <strong>自动格式化</strong> JS&#x2F;TS（Prettier）</li>
+<li>✅ <strong>类型检查</strong> TypeScript</li>
+<li>✅ <strong>警告</strong> console.log</li>
+<li>✅ PR 创建后显示 URL</li>
+</ul>
+<h3><span id="stop每次响应后">Stop（每次响应后）</span></h3><ul>
+<li>✅ 检查 console.log</li>
+<li>✅ 建议手动压缩上下文</li>
+</ul>
+<h3><span id="sessionstartx2fend会话生命周期">SessionStart&#x2F;End（会话生命周期）</span></h3><ul>
+<li>✅ 加载&#x2F;保存上下文</li>
+<li>✅ 评估可提取的模式</li>
+</ul>
+<hr>
+<h2><span id="推荐的-skills必用">📚 推荐的 Skills（必用）</span></h2><h3><span id="后端开发">后端开发</span></h3><ul>
+<li><code>django-patterns</code> - Django 架构模式</li>
+<li><code>springboot-patterns</code> - Spring Boot 模式</li>
+<li><code>golang-patterns</code> - Go 模式</li>
+<li><code>postgres-patterns</code> - PostgreSQL 优化</li>
+</ul>
+<h3><span id="工程实践">工程实践</span></h3><ul>
+<li><code>tdd-workflow</code> - TDD 工作流</li>
+<li><code>security-review</code> - 安全审查</li>
+<li><code>backend-patterns</code> - 后端通用模式</li>
+<li><code>verification-loop</code> - 验证循环</li>
+</ul>
+<h3><span id="高级功能">高级功能</span></h3><ul>
+<li><code>continuous-learning</code> - 持续学习（自动提取模式）</li>
+<li><code>iterative-retrieval</code> - 迭代检索</li>
+</ul>
+<hr>
+<h2><span id="opencode-特有功能">🔧 OpenCode 特有功能</span></h2><h3><span id="自定义-tools">自定义 Tools</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">run-<span class="title function_">tests</span>(&#123; <span class="attr">coverage</span>: <span class="literal">true</span> &#125;)      <span class="comment">// 运行测试</span></span><br><span class="line">check-<span class="title function_">coverage</span>(&#123; <span class="attr">threshold</span>: <span class="number">80</span> &#125;)  <span class="comment">// 检查覆盖率</span></span><br><span class="line">security-<span class="title function_">audit</span>(&#123; <span class="attr">severity</span>: <span class="string">&quot;high&quot;</span> &#125;) <span class="comment">// 安全扫描</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="plugin-事件20">Plugin 事件（20+）</span></h3><ul>
+<li><code>file.edited</code> - 文件编辑后</li>
+<li><code>tool.execute.before/after</code> - 工具执行前后</li>
+<li><code>session.idle</code> - 会话空闲</li>
+<li><code>session.created/deleted</code> - 会话创建&#x2F;结束</li>
+</ul>
+<hr>
+<h2><span id="我的最佳实践">💡 我的最佳实践</span></h2><h3><span id="1-新项目启动流程">1. 新项目启动流程</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">/plan <span class="string">&quot;实现用户认证系统&quot;</span>     <span class="comment"># 先规划</span></span><br><span class="line"><span class="comment"># 确认计划后</span></span><br><span class="line">/tdd <span class="string">&quot;实现登录功能&quot;</span>          <span class="comment"># TDD 开发</span></span><br><span class="line">/code-review                 <span class="comment"># 审查代码</span></span><br><span class="line">/security                    <span class="comment"># 安全检查</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="2-日常开发流程">2. 日常开发流程</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 修改代码（自动触发 hooks 格式化）</span></span><br><span class="line"><span class="comment"># ...</span></span><br><span class="line">/code-review                 <span class="comment"># 提交前审查</span></span><br><span class="line">/test-coverage              <span class="comment"># 检查覆盖率</span></span><br><span class="line">/e2e                        <span class="comment"># 运行 E2E 测试</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="3-工具选择建议">3. 工具选择建议</span></h3><ul>
+<li><strong>需要完整功能</strong> → Claude Code（33命令 + Hooks + Rules）</li>
+<li><strong>需要自定义工具</strong> → OpenCode（run-tests, security-audit）</li>
+<li><strong>生产级项目</strong> → 两者结合使用</li>
+</ul>
+<hr>
+<h2><span id="️-注意事项">⚠️ 注意事项</span></h2><ol>
+<li><strong>Hooks 100% 触发</strong>，Skills 是概率性的（50-80%）</li>
+<li><strong>Skills 通用</strong>，可在 Claude Code 和 OpenCode 间共享</li>
+<li><strong>Agents 格式不同</strong>，不能混用</li>
+<li><strong>Commands 格式不同</strong>，但功能类似</li>
+<li>使用 <code>/multi-*</code> 系列命令时，确保理解<strong>并行化开销</strong></li>
+<li>定期运行 <code>/learn</code> 提取模式，积累团队知识</li>
+</ol>
+<hr>
+<h2><span id="快速参考">🔗 快速参考</span></h2><p>配置位置：</p>
+<ul>
+<li><strong>Claude Code</strong>: <code>~/.claude/</code> (agents, commands, hooks, rules, skills)</li>
+<li><strong>OpenCode</strong>: <code>~/.opencode/ecc/</code> (opencode.json, prompts, tools, plugins)</li>
+</ul>
+<p>文件结构：</p>
+<ul>
+<li><strong>Agents</strong>: <code>~/.claude/agents/*.md</code> (14个)</li>
+<li><strong>Commands</strong>: <code>~/.claude/commands/*.md</code> (33个)</li>
+<li><strong>Hooks</strong>: <code>~/.claude/hooks/hooks.json</code></li>
+<li><strong>Skills</strong>: <code>~/.claude/skills/*/</code> (31个)</li>
+<li><strong>Rules</strong>: <code>~/.claude/rules/&#123;common,python,golang,typescript&#125;/</code></li>
+</ul>
+<hr>
+<h2><span id="结语">🎉 结语</span></h2><p>AI 编程助手正在改变我们的开发方式。通过合理使用 Agents、Hooks、Tools 和 Skills，可以大幅提升开发效率和代码质量。希望这篇笔记对你有所帮助！</p>
+<blockquote>
+<p>💬 <strong>持续学习，不断进化</strong> - AI 时代，保持学习的心态最重要。</p>
+</blockquote>
+<hr>
+<p><em>创建于 2026-02-06 | AI 编程实践笔记</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2026/02/06/ai-programming-notes/" title="🤖 AI 编程心得笔记 - Claude Code 与 OpenCode 实战指南">https://jacobcy.github.io/2026/02/06/ai-programming-notes/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/" rel="tag"># 效率工具</a>
+              <a href="/tags/AI%E7%BC%96%E7%A8%8B/" rel="tag"># AI编程</a>
+              <a href="/tags/ClaudeCode/" rel="tag"># ClaudeCode</a>
+              <a href="/tags/OpenCode/" rel="tag"># OpenCode</a>
+              <a href="/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/" rel="tag"># 开发工具</a>
+              <a href="/tags/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/" rel="tag"># 最佳实践</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/01/20/2026-01-20-digital-minimalism/" rel="prev" title="我的极简数字生活：断舍离一年的感悟">
+                  <i class="fa fa-angle-left"></i> 我的极简数字生活：断舍离一年的感悟
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/02/06/seo-todo-list/" rel="next" title="📝 SEO 优化待办清单">
+                  📝 SEO 优化待办清单 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

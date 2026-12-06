@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Pandas数据分析完全指南，从数据清洗、处理到可视化的完整实战，包含量化投资、商业分析等真实案例">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用Python做数据分析：Pandas实战指南">
+<meta property="og:url" content="https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="Pandas数据分析完全指南，从数据清洗、处理到可视化的完整实战，包含量化投资、商业分析等真实案例">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-09-05T07:00:00.000Z">
+<meta property="article:modified_time" content="2025-09-05T07:00:00.000Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="Pandas">
+<meta property="article:tag" content="数据分析">
+<meta property="article:tag" content="量化分析">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/","path":"2025/09/05/2025-09-05-pandas-data-analysis/","title":"用Python做数据分析：Pandas实战指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用Python做数据分析：Pandas实战指南 | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">🎯 为什么学Pandas</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">🚀 快速入门</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.1.</span> <span class="nav-text">安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.</span> <span class="nav-text">核心数据结构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">💡 实战案例1：股票数据分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.1.</span> <span class="nav-text">获取数据</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.2.</span> <span class="nav-text">数据清洗</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.3.</span> <span class="nav-text">计算技术指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.4.</span> <span class="nav-text">数据分析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.5.</span> <span class="nav-text">可视化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">💡 实战案例2：投资组合分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.1.</span> <span class="nav-text">多资产数据获取</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.2.</span> <span class="nav-text">收益与风险分析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.3.</span> <span class="nav-text">投资组合优化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">💡 实战案例3：数据清洗技巧</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.1.</span> <span class="nav-text">处理缺失值</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.2.</span> <span class="nav-text">数据类型转换</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.3.</span> <span class="nav-text">数据合并</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">🎯 性能优化技巧</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.1.</span> <span class="nav-text">1. 使用向量化操作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.2.</span> <span class="nav-text">2. 使用Categorical类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.3.</span> <span class="nav-text">3. 分块处理大文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.4.</span> <span class="nav-text">4. 使用query和eval</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">📊 常用代码模板</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.1.</span> <span class="nav-text">模板1：数据探索</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.2.</span> <span class="nav-text">模板2：时间序列处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.3.</span> <span class="nav-text">模板3：分组统计</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">8.</span> <span class="nav-text">💭 写在最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用Python做数据分析：Pandas实战指南 | 凉风有信">
+      <meta itemprop="description" content="Pandas数据分析完全指南，从数据清洗、处理到可视化的完整实战，包含量化投资、商业分析等真实案例">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用Python做数据分析：Pandas实战指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-09-05 15:00:00" itemprop="dateCreated datePublished" datetime="2025-09-05T15:00:00+08:00">2025-09-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">技术笔记</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">Pandas数据分析完全指南，从数据清洗、处理到可视化的完整实战，包含量化投资、商业分析等真实案例</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>🐍 “Pandas是Python数据科学的基石。”</p>
+</blockquote>
+<h2><span id="为什么学pandas">🎯 为什么学Pandas</span></h2><p>作为一个程序员+投资者，我每天都在和数据打交道：</p>
+<ul>
+<li>股票价格数据</li>
+<li>投资组合表现</li>
+<li>网站访问统计</li>
+<li>咖啡冲泡记录</li>
+</ul>
+<p><strong>Pandas让这一切变得简单</strong>。</p>
+<h2><span id="快速入门">🚀 快速入门</span></h2><h3><span id="安装">安装</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install pandas numpy matplotlib seaborn</span><br></pre></td></tr></table></figure>
+
+<h3><span id="核心数据结构">核心数据结构</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. Series - 一维数据</span></span><br><span class="line">s = pd.Series([<span class="number">1</span>, <span class="number">3</span>, <span class="number">5</span>, np.nan, <span class="number">6</span>, <span class="number">8</span>])</span><br><span class="line"><span class="built_in">print</span>(s)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. DataFrame - 二维数据</span></span><br><span class="line">df = pd.DataFrame(&#123;</span><br><span class="line">    <span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>],</span><br><span class="line">    <span class="string">&#x27;B&#x27;</span>: [<span class="string">&#x27;a&#x27;</span>, <span class="string">&#x27;b&#x27;</span>, <span class="string">&#x27;c&#x27;</span>, <span class="string">&#x27;d&#x27;</span>],</span><br><span class="line">    <span class="string">&#x27;C&#x27;</span>: [<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>]</span><br><span class="line">&#125;)</span><br><span class="line"><span class="built_in">print</span>(df)</span><br></pre></td></tr></table></figure>
+
+<h2><span id="实战案例1股票数据分析">💡 实战案例1：股票数据分析</span></h2><h3><span id="获取数据">获取数据</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> akshare <span class="keyword">as</span> ak</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"></span><br><span class="line"><span class="comment"># 获取贵州茅台历史数据</span></span><br><span class="line">df = ak.stock_zh_a_hist(</span><br><span class="line">    symbol=<span class="string">&quot;600519&quot;</span>,</span><br><span class="line">    period=<span class="string">&quot;daily&quot;</span>,</span><br><span class="line">    start_date=<span class="string">&quot;20230101&quot;</span>,</span><br><span class="line">    end_date=<span class="string">&quot;20241231&quot;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看数据结构</span></span><br><span class="line"><span class="built_in">print</span>(df.head())</span><br><span class="line"><span class="built_in">print</span>(df.info())</span><br></pre></td></tr></table></figure>
+
+<h3><span id="数据清洗">数据清洗</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 重命名列（英文，方便后续处理）</span></span><br><span class="line">df = df.rename(columns=&#123;</span><br><span class="line">    <span class="string">&#x27;日期&#x27;</span>: <span class="string">&#x27;date&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;开盘&#x27;</span>: <span class="string">&#x27;open&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;收盘&#x27;</span>: <span class="string">&#x27;close&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;最高&#x27;</span>: <span class="string">&#x27;high&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;最低&#x27;</span>: <span class="string">&#x27;low&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;成交量&#x27;</span>: <span class="string">&#x27;volume&#x27;</span></span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 转换日期格式</span></span><br><span class="line">df[<span class="string">&#x27;date&#x27;</span>] = pd.to_datetime(df[<span class="string">&#x27;date&#x27;</span>])</span><br><span class="line">df.set_index(<span class="string">&#x27;date&#x27;</span>, inplace=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 检查缺失值</span></span><br><span class="line"><span class="built_in">print</span>(df.isnull().<span class="built_in">sum</span>())</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除缺失值</span></span><br><span class="line">df = df.dropna()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 数据类型转换</span></span><br><span class="line">df[<span class="string">&#x27;volume&#x27;</span>] = df[<span class="string">&#x27;volume&#x27;</span>].astype(<span class="built_in">int</span>)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="计算技术指标">计算技术指标</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 移动平均线</span></span><br><span class="line">df[<span class="string">&#x27;MA5&#x27;</span>] = df[<span class="string">&#x27;close&#x27;</span>].rolling(window=<span class="number">5</span>).mean()</span><br><span class="line">df[<span class="string">&#x27;MA20&#x27;</span>] = df[<span class="string">&#x27;close&#x27;</span>].rolling(window=<span class="number">20</span>).mean()</span><br><span class="line">df[<span class="string">&#x27;MA60&#x27;</span>] = df[<span class="string">&#x27;close&#x27;</span>].rolling(window=<span class="number">60</span>).mean()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 涨跌幅</span></span><br><span class="line">df[<span class="string">&#x27;returns&#x27;</span>] = df[<span class="string">&#x27;close&#x27;</span>].pct_change()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 波动率（20日）</span></span><br><span class="line">df[<span class="string">&#x27;volatility&#x27;</span>] = df[<span class="string">&#x27;returns&#x27;</span>].rolling(window=<span class="number">20</span>).std() * np.sqrt(<span class="number">252</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># RSI指标</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">calculate_rsi</span>(<span class="params">prices, window=<span class="number">14</span></span>):</span><br><span class="line">    delta = prices.diff()</span><br><span class="line">    gain = (delta.where(delta &gt; <span class="number">0</span>, <span class="number">0</span>)).rolling(window=window).mean()</span><br><span class="line">    loss = (-delta.where(delta &lt; <span class="number">0</span>, <span class="number">0</span>)).rolling(window=window).mean()</span><br><span class="line">    rs = gain / loss</span><br><span class="line">    rsi = <span class="number">100</span> - (<span class="number">100</span> / (<span class="number">1</span> + rs))</span><br><span class="line">    <span class="keyword">return</span> rsi</span><br><span class="line"></span><br><span class="line">df[<span class="string">&#x27;RSI&#x27;</span>] = calculate_rsi(df[<span class="string">&#x27;close&#x27;</span>])</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(df.tail())</span><br></pre></td></tr></table></figure>
+
+<h3><span id="数据分析">数据分析</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 基础统计</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;基础统计：&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(df[<span class="string">&#x27;returns&#x27;</span>].describe())</span><br><span class="line"></span><br><span class="line"><span class="comment"># 年化收益</span></span><br><span class="line">total_return = (df[<span class="string">&#x27;close&#x27;</span>].iloc[-<span class="number">1</span>] / df[<span class="string">&#x27;close&#x27;</span>].iloc[<span class="number">0</span>]) - <span class="number">1</span></span><br><span class="line">years = (df.index[-<span class="number">1</span>] - df.index[<span class="number">0</span>]).days / <span class="number">365.25</span></span><br><span class="line">annual_return = (<span class="number">1</span> + total_return) ** (<span class="number">1</span>/years) - <span class="number">1</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;\n年化收益率: <span class="subst">&#123;annual_return:<span class="number">.2</span>%&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 最大回撤</span></span><br><span class="line">cumulative = (<span class="number">1</span> + df[<span class="string">&#x27;returns&#x27;</span>]).cumprod()</span><br><span class="line">rolling_max = cumulative.expanding().<span class="built_in">max</span>()</span><br><span class="line">drawdown = (cumulative - rolling_max) / rolling_max</span><br><span class="line">max_drawdown = drawdown.<span class="built_in">min</span>()</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;最大回撤: <span class="subst">&#123;max_drawdown:<span class="number">.2</span>%&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 夏普比率（假设无风险利率2%）</span></span><br><span class="line">excess_return = df[<span class="string">&#x27;returns&#x27;</span>].mean() * <span class="number">252</span> - <span class="number">0.02</span></span><br><span class="line">sharpe = excess_return / (df[<span class="string">&#x27;returns&#x27;</span>].std() * np.sqrt(<span class="number">252</span>))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;夏普比率: <span class="subst">&#123;sharpe:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="可视化">可视化</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">import</span> seaborn <span class="keyword">as</span> sns</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置样式</span></span><br><span class="line">plt.style.use(<span class="string">&#x27;seaborn-v0_8&#x27;</span>)</span><br><span class="line">sns.set_palette(<span class="string">&quot;husl&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建子图</span></span><br><span class="line">fig, axes = plt.subplots(<span class="number">3</span>, <span class="number">1</span>, figsize=(<span class="number">12</span>, <span class="number">10</span>))</span><br><span class="line"></span><br><span class="line"><span class="comment"># 图1：价格与均线</span></span><br><span class="line">axes[<span class="number">0</span>].plot(df.index, df[<span class="string">&#x27;close&#x27;</span>], label=<span class="string">&#x27;Close&#x27;</span>, linewidth=<span class="number">1</span>)</span><br><span class="line">axes[<span class="number">0</span>].plot(df.index, df[<span class="string">&#x27;MA5&#x27;</span>], label=<span class="string">&#x27;MA5&#x27;</span>, alpha=<span class="number">0.7</span>)</span><br><span class="line">axes[<span class="number">0</span>].plot(df.index, df[<span class="string">&#x27;MA20&#x27;</span>], label=<span class="string">&#x27;MA20&#x27;</span>, alpha=<span class="number">0.7</span>)</span><br><span class="line">axes[<span class="number">0</span>].set_title(<span class="string">&#x27;Stock Price with Moving Averages&#x27;</span>)</span><br><span class="line">axes[<span class="number">0</span>].legend()</span><br><span class="line">axes[<span class="number">0</span>].grid(<span class="literal">True</span>, alpha=<span class="number">0.3</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 图2：收益率分布</span></span><br><span class="line">axes[<span class="number">1</span>].hist(df[<span class="string">&#x27;returns&#x27;</span>].dropna(), bins=<span class="number">50</span>, alpha=<span class="number">0.7</span>, edgecolor=<span class="string">&#x27;black&#x27;</span>)</span><br><span class="line">axes[<span class="number">1</span>].set_title(<span class="string">&#x27;Returns Distribution&#x27;</span>)</span><br><span class="line">axes[<span class="number">1</span>].set_xlabel(<span class="string">&#x27;Daily Returns&#x27;</span>)</span><br><span class="line">axes[<span class="number">1</span>].axvline(df[<span class="string">&#x27;returns&#x27;</span>].mean(), color=<span class="string">&#x27;red&#x27;</span>, linestyle=<span class="string">&#x27;--&#x27;</span>, label=<span class="string">&#x27;Mean&#x27;</span>)</span><br><span class="line">axes[<span class="number">1</span>].legend()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 图3：累计收益</span></span><br><span class="line">cumulative_returns = (<span class="number">1</span> + df[<span class="string">&#x27;returns&#x27;</span>]).cumprod()</span><br><span class="line">axes[<span class="number">2</span>].plot(df.index, cumulative_returns)</span><br><span class="line">axes[<span class="number">2</span>].set_title(<span class="string">&#x27;Cumulative Returns&#x27;</span>)</span><br><span class="line">axes[<span class="number">2</span>].grid(<span class="literal">True</span>, alpha=<span class="number">0.3</span>)</span><br><span class="line"></span><br><span class="line">plt.tight_layout()</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<h2><span id="实战案例2投资组合分析">💡 实战案例2：投资组合分析</span></h2><h3><span id="多资产数据获取">多资产数据获取</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 获取多只股票数据</span></span><br><span class="line">stocks = [<span class="string">&#x27;600519&#x27;</span>, <span class="string">&#x27;000858&#x27;</span>, <span class="string">&#x27;000333&#x27;</span>, <span class="string">&#x27;000002&#x27;</span>]  <span class="comment"># 茅台、五粮液、美的、万科</span></span><br><span class="line">stock_names = [<span class="string">&#x27;茅台&#x27;</span>, <span class="string">&#x27;五粮液&#x27;</span>, <span class="string">&#x27;美的&#x27;</span>, <span class="string">&#x27;万科&#x27;</span>]</span><br><span class="line"></span><br><span class="line">data = &#123;&#125;</span><br><span class="line"><span class="keyword">for</span> symbol, name <span class="keyword">in</span> <span class="built_in">zip</span>(stocks, stock_names):</span><br><span class="line">    df = ak.stock_zh_a_hist(symbol=symbol, period=<span class="string">&quot;daily&quot;</span>, </span><br><span class="line">                           start_date=<span class="string">&quot;20230101&quot;</span>, end_date=<span class="string">&quot;20241231&quot;</span>)</span><br><span class="line">    df[<span class="string">&#x27;date&#x27;</span>] = pd.to_datetime(df[<span class="string">&#x27;日期&#x27;</span>])</span><br><span class="line">    df.set_index(<span class="string">&#x27;date&#x27;</span>, inplace=<span class="literal">True</span>)</span><br><span class="line">    data[name] = df[<span class="string">&#x27;收盘&#x27;</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 合并成DataFrame</span></span><br><span class="line">prices = pd.DataFrame(data)</span><br><span class="line">prices = prices.dropna()</span><br><span class="line"><span class="built_in">print</span>(prices.head())</span><br></pre></td></tr></table></figure>
+
+<h3><span id="收益与风险分析">收益与风险分析</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 计算收益率</span></span><br><span class="line">returns = prices.pct_change().dropna()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 年化收益</span></span><br><span class="line">annual_returns = returns.mean() * <span class="number">252</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;年化收益：&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(annual_returns)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 年化波动率</span></span><br><span class="line">annual_volatility = returns.std() * np.sqrt(<span class="number">252</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n年化波动率：&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(annual_volatility)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 相关性矩阵</span></span><br><span class="line">correlation = returns.corr()</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n相关性矩阵：&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(correlation)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可视化相关性</span></span><br><span class="line">plt.figure(figsize=(<span class="number">8</span>, <span class="number">6</span>))</span><br><span class="line">sns.heatmap(correlation, annot=<span class="literal">True</span>, cmap=<span class="string">&#x27;coolwarm&#x27;</span>, center=<span class="number">0</span>,</span><br><span class="line">            square=<span class="literal">True</span>, fmt=<span class="string">&#x27;.2f&#x27;</span>)</span><br><span class="line">plt.title(<span class="string">&#x27;Stock Returns Correlation&#x27;</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<h3><span id="投资组合优化">投资组合优化</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 计算协方差矩阵</span></span><br><span class="line">cov_matrix = returns.cov() * <span class="number">252</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 等权重组合</span></span><br><span class="line">weights = np.array([<span class="number">0.25</span>, <span class="number">0.25</span>, <span class="number">0.25</span>, <span class="number">0.25</span>])</span><br><span class="line">portfolio_return = np.<span class="built_in">sum</span>(annual_returns * weights)</span><br><span class="line">portfolio_volatility = np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))</span><br><span class="line">sharpe_ratio = (portfolio_return - <span class="number">0.02</span>) / portfolio_volatility</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;等权重组合：&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;预期年化收益: <span class="subst">&#123;portfolio_return:<span class="number">.2</span>%&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;年化波动率: <span class="subst">&#123;portfolio_volatility:<span class="number">.2</span>%&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;夏普比率: <span class="subst">&#123;sharpe_ratio:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 绘制有效前沿</span></span><br><span class="line"><span class="keyword">from</span> scipy.optimize <span class="keyword">import</span> minimize</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">portfolio_performance</span>(<span class="params">weights, returns, cov_matrix</span>):</span><br><span class="line">    port_return = np.<span class="built_in">sum</span>(returns * weights)</span><br><span class="line">    port_volatility = np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))</span><br><span class="line">    <span class="keyword">return</span> port_return, port_volatility</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">minimize_volatility</span>(<span class="params">weights, returns, cov_matrix</span>):</span><br><span class="line">    <span class="keyword">return</span> portfolio_performance(weights, returns, cov_matrix)[<span class="number">1</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成随机组合</span></span><br><span class="line">num_portfolios = <span class="number">1000</span></span><br><span class="line">results = np.zeros((<span class="number">3</span>, num_portfolios))</span><br><span class="line">weight_array = []</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(num_portfolios):</span><br><span class="line">    weights = np.random.random(<span class="number">4</span>)</span><br><span class="line">    weights /= np.<span class="built_in">sum</span>(weights)</span><br><span class="line">    weight_array.append(weights)</span><br><span class="line">    </span><br><span class="line">    port_return, port_volatility = portfolio_performance(weights, annual_returns, cov_matrix)</span><br><span class="line">    results[<span class="number">0</span>, i] = port_volatility</span><br><span class="line">    results[<span class="number">1</span>, i] = port_return</span><br><span class="line">    results[<span class="number">2</span>, i] = (port_return - <span class="number">0.02</span>) / port_volatility</span><br><span class="line"></span><br><span class="line"><span class="comment"># 绘制</span></span><br><span class="line">plt.figure(figsize=(<span class="number">10</span>, <span class="number">6</span>))</span><br><span class="line">plt.scatter(results[<span class="number">0</span>, :], results[<span class="number">1</span>, :], c=results[<span class="number">2</span>, :], </span><br><span class="line">           cmap=<span class="string">&#x27;YlOrRd&#x27;</span>, marker=<span class="string">&#x27;o&#x27;</span>, s=<span class="number">10</span>, alpha=<span class="number">0.5</span>)</span><br><span class="line">plt.colorbar(label=<span class="string">&#x27;Sharpe Ratio&#x27;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&#x27;Volatility&#x27;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&#x27;Expected Return&#x27;</span>)</span><br><span class="line">plt.title(<span class="string">&#x27;Efficient Frontier&#x27;</span>)</span><br><span class="line">plt.grid(<span class="literal">True</span>, alpha=<span class="number">0.3</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+
+<h2><span id="实战案例3数据清洗技巧">💡 实战案例3：数据清洗技巧</span></h2><h3><span id="处理缺失值">处理缺失值</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># 创建示例数据</span></span><br><span class="line">df = pd.DataFrame(&#123;</span><br><span class="line">    <span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, np.nan, <span class="number">4</span>, <span class="number">5</span>],</span><br><span class="line">    <span class="string">&#x27;B&#x27;</span>: [<span class="string">&#x27;a&#x27;</span>, <span class="string">&#x27;b&#x27;</span>, <span class="string">&#x27;c&#x27;</span>, np.nan, <span class="string">&#x27;e&#x27;</span>],</span><br><span class="line">    <span class="string">&#x27;C&#x27;</span>: [<span class="number">1.0</span>, <span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">5.0</span>]</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看缺失值</span></span><br><span class="line"><span class="built_in">print</span>(df.isnull().<span class="built_in">sum</span>())</span><br><span class="line"></span><br><span class="line"><span class="comment"># 填充缺失值</span></span><br><span class="line">df[<span class="string">&#x27;A&#x27;</span>].fillna(df[<span class="string">&#x27;A&#x27;</span>].mean(), inplace=<span class="literal">True</span>)  <span class="comment"># 用均值填充</span></span><br><span class="line">df[<span class="string">&#x27;B&#x27;</span>].fillna(<span class="string">&#x27;unknown&#x27;</span>, inplace=<span class="literal">True</span>)  <span class="comment"># 用特定值填充</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除缺失值</span></span><br><span class="line">df_clean = df.dropna()  <span class="comment"># 删除包含缺失值的行</span></span><br><span class="line">df_clean = df.dropna(subset=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># 只在特定列检查</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="数据类型转换">数据类型转换</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 字符串转日期</span></span><br><span class="line">df[<span class="string">&#x27;date&#x27;</span>] = pd.to_datetime(df[<span class="string">&#x27;date_string&#x27;</span>])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 字符串转数值</span></span><br><span class="line">df[<span class="string">&#x27;numeric&#x27;</span>] = pd.to_numeric(df[<span class="string">&#x27;string_number&#x27;</span>], errors=<span class="string">&#x27;coerce&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 分类变量</span></span><br><span class="line">df[<span class="string">&#x27;category&#x27;</span>] = df[<span class="string">&#x27;category&#x27;</span>].astype(<span class="string">&#x27;category&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 提取日期特征</span></span><br><span class="line">df[<span class="string">&#x27;year&#x27;</span>] = df[<span class="string">&#x27;date&#x27;</span>].dt.year</span><br><span class="line">df[<span class="string">&#x27;month&#x27;</span>] = df[<span class="string">&#x27;date&#x27;</span>].dt.month</span><br><span class="line">df[<span class="string">&#x27;day_of_week&#x27;</span>] = df[<span class="string">&#x27;date&#x27;</span>].dt.dayofweek</span><br><span class="line">df[<span class="string">&#x27;quarter&#x27;</span>] = df[<span class="string">&#x27;date&#x27;</span>].dt.quarter</span><br></pre></td></tr></table></figure>
+
+<h3><span id="数据合并">数据合并</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建示例数据</span></span><br><span class="line">df1 = pd.DataFrame(&#123;<span class="string">&#x27;key&#x27;</span>: [<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>, <span class="string">&#x27;C&#x27;</span>], <span class="string">&#x27;value1&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]&#125;)</span><br><span class="line">df2 = pd.DataFrame(&#123;<span class="string">&#x27;key&#x27;</span>: [<span class="string">&#x27;B&#x27;</span>, <span class="string">&#x27;C&#x27;</span>, <span class="string">&#x27;D&#x27;</span>], <span class="string">&#x27;value2&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 不同合并方式</span></span><br><span class="line">inner = pd.merge(df1, df2, on=<span class="string">&#x27;key&#x27;</span>, how=<span class="string">&#x27;inner&#x27;</span>)  <span class="comment"># 交集</span></span><br><span class="line">outer = pd.merge(df1, df2, on=<span class="string">&#x27;key&#x27;</span>, how=<span class="string">&#x27;outer&#x27;</span>)  <span class="comment"># 并集</span></span><br><span class="line">left = pd.merge(df1, df2, on=<span class="string">&#x27;key&#x27;</span>, how=<span class="string">&#x27;left&#x27;</span>)   <span class="comment"># 保留左表</span></span><br><span class="line">right = pd.merge(df1, df2, on=<span class="string">&#x27;key&#x27;</span>, how=<span class="string">&#x27;right&#x27;</span>)  <span class="comment"># 保留右表</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 按索引合并</span></span><br><span class="line">df_merged = pd.concat([df1, df2], axis=<span class="number">1</span>)  <span class="comment"># 横向合并</span></span><br><span class="line">df_stacked = pd.concat([df1, df2], axis=<span class="number">0</span>)  <span class="comment"># 纵向合并</span></span><br></pre></td></tr></table></figure>
+
+<h2><span id="性能优化技巧">🎯 性能优化技巧</span></h2><h3><span id="1-使用向量化操作">1. 使用向量化操作</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 慢：循环</span></span><br><span class="line">result = []</span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(df)):</span><br><span class="line">    result.append(df.iloc[i][<span class="string">&#x27;A&#x27;</span>] + df.iloc[i][<span class="string">&#x27;B&#x27;</span>])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 快：向量化</span></span><br><span class="line">df[<span class="string">&#x27;result&#x27;</span>] = df[<span class="string">&#x27;A&#x27;</span>] + df[<span class="string">&#x27;B&#x27;</span>]</span><br></pre></td></tr></table></figure>
+
+<h3><span id="2-使用categorical类型">2. 使用Categorical类型</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 如果有大量重复字符串，转换为category</span></span><br><span class="line">df[<span class="string">&#x27;category&#x27;</span>] = df[<span class="string">&#x27;category&#x27;</span>].astype(<span class="string">&#x27;category&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 内存使用减少80%+</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="3-分块处理大文件">3. 分块处理大文件</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 处理大CSV文件</span></span><br><span class="line">chunk_size = <span class="number">10000</span></span><br><span class="line">chunks = []</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> chunk <span class="keyword">in</span> pd.read_csv(<span class="string">&#x27;large_file.csv&#x27;</span>, chunksize=chunk_size):</span><br><span class="line">    <span class="comment"># 处理每个chunk</span></span><br><span class="line">    processed = chunk.process()</span><br><span class="line">    chunks.append(processed)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 合并结果</span></span><br><span class="line">df = pd.concat(chunks)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="4-使用query和eval">4. 使用query和eval</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 比标准索引快</span></span><br><span class="line">df.query(<span class="string">&#x27;A &gt; 0 and B &lt; 100&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 复杂计算</span></span><br><span class="line">df.<span class="built_in">eval</span>(<span class="string">&#x27;C = A + B&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<h2><span id="常用代码模板">📊 常用代码模板</span></h2><h3><span id="模板1数据探索">模板1：数据探索</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">explore_data</span>(<span class="params">df</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;快速探索数据集&quot;&quot;&quot;</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;数据集形状:&quot;</span>, df.shape)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n数据类型:&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(df.dtypes)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n基础统计:&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(df.describe())</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n缺失值:&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(df.isnull().<span class="built_in">sum</span>())</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n重复行数:&quot;</span>, df.duplicated().<span class="built_in">sum</span>())</span><br></pre></td></tr></table></figure>
+
+<h3><span id="模板2时间序列处理">模板2：时间序列处理</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">resample_data</span>(<span class="params">df, freq=<span class="string">&#x27;M&#x27;</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;重采样时间序列数据&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> df.resample(freq).agg(&#123;</span><br><span class="line">        <span class="string">&#x27;open&#x27;</span>: <span class="string">&#x27;first&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;high&#x27;</span>: <span class="string">&#x27;max&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;low&#x27;</span>: <span class="string">&#x27;min&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;close&#x27;</span>: <span class="string">&#x27;last&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;volume&#x27;</span>: <span class="string">&#x27;sum&#x27;</span></span><br><span class="line">    &#125;)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="模板3分组统计">模板3：分组统计</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">group_analysis</span>(<span class="params">df, group_col, value_col</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;分组统计分析&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> df.groupby(group_col)[value_col].agg([</span><br><span class="line">        <span class="string">&#x27;count&#x27;</span>, <span class="string">&#x27;mean&#x27;</span>, <span class="string">&#x27;std&#x27;</span>, <span class="string">&#x27;min&#x27;</span>, <span class="string">&#x27;max&#x27;</span></span><br><span class="line">    ]).<span class="built_in">round</span>(<span class="number">2</span>)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2><span id="写在最后">💭 写在最后</span></h2><p>Pandas是数据分析师的”瑞士军刀”。</p>
+<p>掌握它，你可以：</p>
+<ul>
+<li>处理任何结构化数据</li>
+<li>快速进行数据清洗和转换</li>
+<li>生成专业级的分析报告</li>
+</ul>
+<p><strong>学习建议</strong>：</p>
+<ol>
+<li>先掌握基础（DataFrame、Series）</li>
+<li>通过实战项目练习</li>
+<li>遇到问题查文档，不要死记API</li>
+<li>关注性能优化（大数据场景）</li>
+</ol>
+<blockquote>
+<p>“数据是新时代的石油，Pandas是炼油厂。”</p>
+</blockquote>
+<p>希望这篇指南对你有帮助！有任何问题，欢迎交流。🐼</p>
+<hr>
+<p><em>写于 2025年9月5日 | Pandas实战总结</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/" title="用Python做数据分析：Pandas实战指南">https://jacobcy.github.io/2025/09/05/2025-09-05-pandas-data-analysis/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/Pandas/" rel="tag"># Pandas</a>
+              <a href="/tags/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/" rel="tag"># 数据分析</a>
+              <a href="/tags/%E9%87%8F%E5%8C%96%E5%88%86%E6%9E%90/" rel="tag"># 量化分析</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2025/08/22/2025-08-22-cold-brew-experiment/" rel="prev" title="冷萃咖啡实验：时间带来的风味变化">
+                  <i class="fa fa-angle-left"></i> 冷萃咖啡实验：时间带来的风味变化
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2025/10/25/2025-10-25-autumn-photography/" rel="next" title="秋日摄影笔记：光影与色彩的捕捉">
+                  秋日摄影笔记：光影与色彩的捕捉 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

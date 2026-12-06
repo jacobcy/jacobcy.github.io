@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Web3开发入门实战，使用Solidity编写智能合约，Hardhat框架搭建DApp，包含完整的ERC20代币和NFT合约代码">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Web3开发初探：智能合约与DApp搭建">
+<meta property="og:url" content="https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="Web3开发入门实战，使用Solidity编写智能合约，Hardhat框架搭建DApp，包含完整的ERC20代币和NFT合约代码">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-06-12T07:00:00.000Z">
+<meta property="article:modified_time" content="2025-06-12T07:00:00.000Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="Web3">
+<meta property="article:tag" content="智能合约">
+<meta property="article:tag" content="Solidity">
+<meta property="article:tag" content="DApp">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/","path":"2025/06/12/2025-06-12-web3-development-guide/","title":"Web3开发初探：智能合约与DApp搭建"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Web3开发初探：智能合约与DApp搭建 | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">🤔 为什么学习Web3开发</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">🛠️ 技术栈选择</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.1.</span> <span class="nav-text">开发语言：Solidity</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.</span> <span class="nav-text">开发框架：Hardhat</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">🚀 环境搭建</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.1.</span> <span class="nav-text">安装依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.2.</span> <span class="nav-text">项目结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.3.</span> <span class="nav-text">Hardhat配置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">💡 实战1：ERC20代币合约</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.1.</span> <span class="nav-text">什么是ERC20</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.2.</span> <span class="nav-text">完整代码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.3.</span> <span class="nav-text">编译合约</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.4.</span> <span class="nav-text">编写测试</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.5.</span> <span class="nav-text">部署脚本</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">🎨 实战2：NFT合约</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.1.</span> <span class="nav-text">什么是ERC721</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.2.</span> <span class="nav-text">NFT合约代码</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">🌐 构建前端DApp</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.1.</span> <span class="nav-text">技术栈</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.2.</span> <span class="nav-text">安装前端依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.3.</span> <span class="nav-text">连接钱包组件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.4.</span> <span class="nav-text">代币交互组件</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">⚠️ 安全注意事项</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.1.</span> <span class="nav-text">常见漏洞</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.2.</span> <span class="nav-text">安全工具</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">8.</span> <span class="nav-text">🚀 下一步学习计划</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">8.1.</span> <span class="nav-text">进阶主题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">8.2.</span> <span class="nav-text">推荐资源</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">9.</span> <span class="nav-text">💭 写在最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Web3开发初探：智能合约与DApp搭建 | 凉风有信">
+      <meta itemprop="description" content="Web3开发入门实战，使用Solidity编写智能合约，Hardhat框架搭建DApp，包含完整的ERC20代币和NFT合约代码">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Web3开发初探：智能合约与DApp搭建
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-06-12 15:00:00" itemprop="dateCreated datePublished" datetime="2025-06-12T15:00:00+08:00">2025-06-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">技术笔记</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/%E5%8C%BA%E5%9D%97%E9%93%BE/" itemprop="url" rel="index"><span itemprop="name">区块链</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">Web3开发入门实战，使用Solidity编写智能合约，Hardhat框架搭建DApp，包含完整的ERC20代币和NFT合约代码</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>⛓️ “代码即法律，在区块链上成为现实。”</p>
+</blockquote>
+<h2><span id="为什么学习web3开发">🤔 为什么学习Web3开发</span></h2><p>作为一个程序员，我对Web3的态度经历了三个阶段：</p>
+<ol>
+<li><strong>2021年</strong>：炒作期，觉得都是骗局</li>
+<li><strong>2022-2023年</strong>：熊市沉淀期，开始认真研究技术</li>
+<li><strong>2024年至今</strong>：理解了去中心化的价值，决定深入学习</li>
+</ol>
+<p><strong>Web3不仅仅是加密货币，它是一种新的计算范式</strong>：</p>
+<ul>
+<li>代码开源且可验证</li>
+<li>数据所有权归用户</li>
+<li>去中心化治理</li>
+</ul>
+<p>作为开发者，了解这个领域可以：</p>
+<ul>
+<li>拓展技术视野</li>
+<li>抓住新的职业机会</li>
+<li>理解未来互联网的可能形态</li>
+</ul>
+<h2><span id="️-技术栈选择">🛠️ 技术栈选择</span></h2><h3><span id="开发语言solidity">开发语言：Solidity</span></h3><p><strong>为什么选择Solidity？</strong></p>
+<ul>
+<li>以太坊生态最成熟</li>
+<li>学习资源丰富</li>
+<li>职业机会多</li>
+</ul>
+<p><strong>备选</strong>：Rust（Solana）、Move（Aptos&#x2F;Sui）</p>
+<h3><span id="开发框架hardhat">开发框架：Hardhat</span></h3><p>对比：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>特点</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hardhat</strong></td>
+<td>灵活，插件丰富</td>
+<td>专业开发 ✅</td>
+</tr>
+<tr>
+<td><strong>Foundry</strong></td>
+<td>快速，Solidity测试</td>
+<td>高级用户</td>
+</tr>
+<tr>
+<td><strong>Truffle</strong></td>
+<td>老牌，稳定</td>
+<td>入门学习</td>
+</tr>
+</tbody></table>
+<p>我选Hardhat，因为文档好，社区活跃。</p>
+<h2><span id="环境搭建">🚀 环境搭建</span></h2><h3><span id="安装依赖">安装依赖</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建项目目录</span></span><br><span class="line"><span class="built_in">mkdir</span> my-web3-project</span><br><span class="line"><span class="built_in">cd</span> my-web3-project</span><br><span class="line"></span><br><span class="line"><span class="comment"># 初始化npm项目</span></span><br><span class="line">npm init -y</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装Hardhat</span></span><br><span class="line">npm install --save-dev hardhat</span><br><span class="line"></span><br><span class="line"><span class="comment"># 初始化Hardhat项目</span></span><br><span class="line">npx hardhat init</span><br><span class="line"><span class="comment"># 选择: Create a TypeScript project</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装其他依赖</span></span><br><span class="line">npm install --save-dev @nomicfoundation/hardhat-toolbox</span><br><span class="line">npm install dotenv</span><br></pre></td></tr></table></figure>
+
+<h3><span id="项目结构">项目结构</span></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">my-web3-project/</span><br><span class="line">├── contracts/          # 智能合约</span><br><span class="line">├── scripts/            # 部署脚本</span><br><span class="line">├── test/               # 测试文件</span><br><span class="line">├── hardhat.config.ts   # Hardhat配置</span><br><span class="line">├── .env                # 环境变量（不提交到git）</span><br><span class="line">└── package.json</span><br></pre></td></tr></table></figure>
+
+<h3><span id="hardhat配置">Hardhat配置</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// hardhat.config.ts</span></span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">HardhatUserConfig</span> &#125; <span class="keyword">from</span> <span class="string">&quot;hardhat/config&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> <span class="string">&quot;@nomicfoundation/hardhat-toolbox&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> * <span class="keyword">as</span> dotenv <span class="keyword">from</span> <span class="string">&quot;dotenv&quot;</span>;</span><br><span class="line"></span><br><span class="line">dotenv.<span class="title function_">config</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="attr">config</span>: <span class="title class_">HardhatUserConfig</span> = &#123;</span><br><span class="line">  <span class="attr">solidity</span>: <span class="string">&quot;0.8.19&quot;</span>,</span><br><span class="line">  <span class="attr">networks</span>: &#123;</span><br><span class="line">    <span class="attr">hardhat</span>: &#123;</span><br><span class="line">      <span class="attr">chainId</span>: <span class="number">1337</span></span><br><span class="line">    &#125;,</span><br><span class="line">    <span class="attr">sepolia</span>: &#123;</span><br><span class="line">      <span class="attr">url</span>: process.<span class="property">env</span>.<span class="property">SEPOLIA_RPC_URL</span> || <span class="string">&quot;&quot;</span>,</span><br><span class="line">      <span class="attr">accounts</span>: process.<span class="property">env</span>.<span class="property">PRIVATE_KEY</span> ? [process.<span class="property">env</span>.<span class="property">PRIVATE_KEY</span>] : []</span><br><span class="line">    &#125;,</span><br><span class="line">    <span class="attr">mainnet</span>: &#123;</span><br><span class="line">      <span class="attr">url</span>: process.<span class="property">env</span>.<span class="property">MAINNET_RPC_URL</span> || <span class="string">&quot;&quot;</span>,</span><br><span class="line">      <span class="attr">accounts</span>: process.<span class="property">env</span>.<span class="property">PRIVATE_KEY</span> ? [process.<span class="property">env</span>.<span class="property">PRIVATE_KEY</span>] : []</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;,</span><br><span class="line">  <span class="attr">etherscan</span>: &#123;</span><br><span class="line">    <span class="attr">apiKey</span>: process.<span class="property">env</span>.<span class="property">ETHERSCAN_API_KEY</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> config;</span><br></pre></td></tr></table></figure>
+
+<h2><span id="实战1erc20代币合约">💡 实战1：ERC20代币合约</span></h2><h3><span id="什么是erc20">什么是ERC20</span></h3><p>ERC20是以太坊代币标准，定义了代币的基本功能：</p>
+<ul>
+<li>转账</li>
+<li>查询余额</li>
+<li>授权</li>
+</ul>
+<h3><span id="完整代码">完整代码</span></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br></pre></td><td class="code"><pre><span class="line">// contracts/MyToken.sol</span><br><span class="line">// SPDX-License-Identifier: MIT</span><br><span class="line">pragma solidity ^0.8.19;</span><br><span class="line"></span><br><span class="line">import &quot;@openzeppelin/contracts/token/ERC20/ERC20.sol&quot;;</span><br><span class="line">import &quot;@openzeppelin/contracts/access/Ownable.sol&quot;;</span><br><span class="line"></span><br><span class="line">contract MyToken is ERC20, Ownable &#123;</span><br><span class="line">    uint256 public constant MAX_SUPPLY = 1000000 * 10**18; // 100万代币</span><br><span class="line">    uint256 public constant INITIAL_SUPPLY = 100000 * 10**18; // 初始发行10万</span><br><span class="line">    </span><br><span class="line">    // 事件定义</span><br><span class="line">    event TokensMinted(address indexed to, uint256 amount);</span><br><span class="line">    event TokensBurned(address indexed from, uint256 amount);</span><br><span class="line">    </span><br><span class="line">    constructor() ERC20(&quot;My Token&quot;, &quot;MTK&quot;) Ownable(msg.sender) &#123;</span><br><span class="line">        _mint(msg.sender, INITIAL_SUPPLY);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    // 铸造新代币（仅限合约所有者）</span><br><span class="line">    function mint(address to, uint256 amount) public onlyOwner &#123;</span><br><span class="line">        require(totalSupply() + amount &lt;= MAX_SUPPLY, &quot;Exceeds max supply&quot;);</span><br><span class="line">        _mint(to, amount);</span><br><span class="line">        emit TokensMinted(to, amount);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    // 销毁代币</span><br><span class="line">    function burn(uint256 amount) public &#123;</span><br><span class="line">        _burn(msg.sender, amount);</span><br><span class="line">        emit TokensBurned(msg.sender, amount);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    // 空投功能</span><br><span class="line">    function airdrop(address[] calldata recipients, uint256 amount) external onlyOwner &#123;</span><br><span class="line">        require(recipients.length &gt; 0, &quot;Empty recipients list&quot;);</span><br><span class="line">        require(balanceOf(msg.sender) &gt;= amount * recipients.length, &quot;Insufficient balance&quot;);</span><br><span class="line">        </span><br><span class="line">        for (uint i = 0; i &lt; recipients.length; i++) &#123;</span><br><span class="line">            _transfer(msg.sender, recipients[i], amount);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    // 查询合约ETH余额</span><br><span class="line">    function getContractBalance() external view returns (uint256) &#123;</span><br><span class="line">        return address(this).balance;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    // 提取合约ETH（仅限所有者）</span><br><span class="line">    function withdraw() external onlyOwner &#123;</span><br><span class="line">        uint256 balance = address(this).balance;</span><br><span class="line">        require(balance &gt; 0, &quot;No ETH to withdraw&quot;);</span><br><span class="line">        </span><br><span class="line">        (bool success, ) = payable(owner()).call&#123;value: balance&#125;(&quot;&quot;);</span><br><span class="line">        require(success, &quot;Transfer failed&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    receive() external payable &#123;&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3><span id="编译合约">编译合约</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hardhat compile</span><br></pre></td></tr></table></figure>
+
+<h3><span id="编写测试">编写测试</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// test/MyToken.test.ts</span></span><br><span class="line"><span class="keyword">import</span> &#123; expect &#125; <span class="keyword">from</span> <span class="string">&quot;chai&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; ethers &#125; <span class="keyword">from</span> <span class="string">&quot;hardhat&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">MyToken</span> &#125; <span class="keyword">from</span> <span class="string">&quot;../typechain-types&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="title function_">describe</span>(<span class="string">&quot;MyToken&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">let</span> <span class="attr">myToken</span>: <span class="title class_">MyToken</span>;</span><br><span class="line">  <span class="keyword">let</span> <span class="attr">owner</span>: <span class="built_in">any</span>;</span><br><span class="line">  <span class="keyword">let</span> <span class="attr">addr1</span>: <span class="built_in">any</span>;</span><br><span class="line">  <span class="keyword">let</span> <span class="attr">addr2</span>: <span class="built_in">any</span>;</span><br><span class="line"></span><br><span class="line">  <span class="title function_">beforeEach</span>(<span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    [owner, addr1, addr2] = <span class="keyword">await</span> ethers.<span class="title function_">getSigners</span>();</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">const</span> <span class="title class_">MyTokenFactory</span> = <span class="keyword">await</span> ethers.<span class="title function_">getContractFactory</span>(<span class="string">&quot;MyToken&quot;</span>);</span><br><span class="line">    myToken = <span class="keyword">await</span> <span class="title class_">MyTokenFactory</span>.<span class="title function_">deploy</span>();</span><br><span class="line">    <span class="keyword">await</span> myToken.<span class="title function_">waitForDeployment</span>();</span><br><span class="line">  &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="title function_">describe</span>(<span class="string">&quot;Deployment&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should set the right owner&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">owner</span>()).<span class="property">to</span>.<span class="title function_">equal</span>(owner.<span class="property">address</span>);</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should assign the total supply of tokens to the owner&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> ownerBalance = <span class="keyword">await</span> myToken.<span class="title function_">balanceOf</span>(owner.<span class="property">address</span>);</span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">totalSupply</span>()).<span class="property">to</span>.<span class="title function_">equal</span>(ownerBalance);</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should have correct name and symbol&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">name</span>()).<span class="property">to</span>.<span class="title function_">equal</span>(<span class="string">&quot;My Token&quot;</span>);</span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">symbol</span>()).<span class="property">to</span>.<span class="title function_">equal</span>(<span class="string">&quot;MTK&quot;</span>);</span><br><span class="line">    &#125;);</span><br><span class="line">  &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="title function_">describe</span>(<span class="string">&quot;Transactions&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should transfer tokens between accounts&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">await</span> myToken.<span class="title function_">transfer</span>(addr1.<span class="property">address</span>, <span class="number">50</span>);</span><br><span class="line">      <span class="keyword">const</span> addr1Balance = <span class="keyword">await</span> myToken.<span class="title function_">balanceOf</span>(addr1.<span class="property">address</span>);</span><br><span class="line">      <span class="title function_">expect</span>(addr1Balance).<span class="property">to</span>.<span class="title function_">equal</span>(<span class="number">50</span>);</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should fail if sender doesn&#x27;t have enough tokens&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> initialOwnerBalance = <span class="keyword">await</span> myToken.<span class="title function_">balanceOf</span>(owner.<span class="property">address</span>);</span><br><span class="line">      </span><br><span class="line">      <span class="keyword">await</span> <span class="title function_">expect</span>(</span><br><span class="line">        myToken.<span class="title function_">connect</span>(addr1).<span class="title function_">transfer</span>(owner.<span class="property">address</span>, <span class="number">1</span>)</span><br><span class="line">      ).<span class="property">to</span>.<span class="property">be</span>.<span class="title function_">revertedWithCustomError</span>(myToken, <span class="string">&quot;ERC20InsufficientBalance&quot;</span>);</span><br><span class="line"></span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">balanceOf</span>(owner.<span class="property">address</span>)).<span class="property">to</span>.<span class="title function_">equal</span>(initialOwnerBalance);</span><br><span class="line">    &#125;);</span><br><span class="line">  &#125;);</span><br><span class="line"></span><br><span class="line">  <span class="title function_">describe</span>(<span class="string">&quot;Minting&quot;</span>, <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should allow owner to mint tokens&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">await</span> myToken.<span class="title function_">mint</span>(addr1.<span class="property">address</span>, <span class="number">100</span>);</span><br><span class="line">      <span class="title function_">expect</span>(<span class="keyword">await</span> myToken.<span class="title function_">balanceOf</span>(addr1.<span class="property">address</span>)).<span class="property">to</span>.<span class="title function_">equal</span>(<span class="number">100</span>);</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should not allow non-owner to mint tokens&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">await</span> <span class="title function_">expect</span>(</span><br><span class="line">        myToken.<span class="title function_">connect</span>(addr1).<span class="title function_">mint</span>(addr1.<span class="property">address</span>, <span class="number">100</span>)</span><br><span class="line">      ).<span class="property">to</span>.<span class="property">be</span>.<span class="title function_">revertedWithCustomError</span>(myToken, <span class="string">&quot;OwnableUnauthorizedAccount&quot;</span>);</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="title function_">it</span>(<span class="string">&quot;Should not exceed max supply&quot;</span>, <span class="keyword">async</span> <span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="keyword">const</span> maxSupply = <span class="keyword">await</span> myToken.<span class="title function_">MAX_SUPPLY</span>();</span><br><span class="line">      <span class="keyword">await</span> <span class="title function_">expect</span>(</span><br><span class="line">        myToken.<span class="title function_">mint</span>(addr1.<span class="property">address</span>, maxSupply)</span><br><span class="line">      ).<span class="property">to</span>.<span class="property">be</span>.<span class="title function_">revertedWith</span>(<span class="string">&quot;Exceeds max supply&quot;</span>);</span><br><span class="line">    &#125;);</span><br><span class="line">  &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<p>运行测试：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hardhat <span class="built_in">test</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="部署脚本">部署脚本</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// scripts/deploy.ts</span></span><br><span class="line"><span class="keyword">import</span> &#123; ethers &#125; <span class="keyword">from</span> <span class="string">&quot;hardhat&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">main</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> [deployer] = <span class="keyword">await</span> ethers.<span class="title function_">getSigners</span>();</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;Deploying contracts with the account:&quot;</span>, deployer.<span class="property">address</span>);</span><br><span class="line"></span><br><span class="line">  <span class="keyword">const</span> <span class="title class_">MyToken</span> = <span class="keyword">await</span> ethers.<span class="title function_">getContractFactory</span>(<span class="string">&quot;MyToken&quot;</span>);</span><br><span class="line">  <span class="keyword">const</span> myToken = <span class="keyword">await</span> <span class="title class_">MyToken</span>.<span class="title function_">deploy</span>();</span><br><span class="line"></span><br><span class="line">  <span class="keyword">await</span> myToken.<span class="title function_">waitForDeployment</span>();</span><br><span class="line"></span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;MyToken deployed to:&quot;</span>, <span class="keyword">await</span> myToken.<span class="title function_">getAddress</span>());</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;Token name:&quot;</span>, <span class="keyword">await</span> myToken.<span class="title function_">name</span>());</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;Token symbol:&quot;</span>, <span class="keyword">await</span> myToken.<span class="title function_">symbol</span>());</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;Total supply:&quot;</span>, <span class="keyword">await</span> myToken.<span class="title function_">totalSupply</span>());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">main</span>()</span><br><span class="line">  .<span class="title function_">then</span>(<span class="function">() =&gt;</span> process.<span class="title function_">exit</span>(<span class="number">0</span>))</span><br><span class="line">  .<span class="title function_">catch</span>(<span class="function">(<span class="params">error</span>) =&gt;</span> &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">error</span>(error);</span><br><span class="line">    process.<span class="title function_">exit</span>(<span class="number">1</span>);</span><br><span class="line">  &#125;);</span><br></pre></td></tr></table></figure>
+
+<p>部署到本地网络：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hardhat run scripts/deploy.ts</span><br></pre></td></tr></table></figure>
+
+<p>部署到测试网：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx hardhat run scripts/deploy.ts --network sepolia</span><br></pre></td></tr></table></figure>
+
+<h2><span id="实战2nft合约">🎨 实战2：NFT合约</span></h2><h3><span id="什么是erc721">什么是ERC721</span></h3><p>ERC721是非同质化代币标准，每个代币都是唯一的。</p>
+<p>应用场景：数字艺术品、游戏道具、身份凭证等。</p>
+<h3><span id="nft合约代码">NFT合约代码</span></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br></pre></td><td class="code"><pre><span class="line">// contracts/MyNFT.sol</span><br><span class="line">// SPDX-License-Identifier: MIT</span><br><span class="line">pragma solidity ^0.8.19;</span><br><span class="line"></span><br><span class="line">import &quot;@openzeppelin/contracts/token/ERC721/ERC721.sol&quot;;</span><br><span class="line">import &quot;@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol&quot;;</span><br><span class="line">import &quot;@openzeppelin/contracts/access/Ownable.sol&quot;;</span><br><span class="line">import &quot;@openzeppelin/contracts/utils/Counters.sol&quot;;</span><br><span class="line"></span><br><span class="line">contract MyNFT is ERC721, ERC721URIStorage, Ownable &#123;</span><br><span class="line">    using Counters for Counters.Counter;</span><br><span class="line">    </span><br><span class="line">    Counters.Counter private _tokenIdCounter;</span><br><span class="line">    </span><br><span class="line">    uint256 public constant MAX_SUPPLY = 10000;</span><br><span class="line">    uint256 public constant MINT_PRICE = 0.01 ether;</span><br><span class="line">    uint256 public constant MAX_PER_WALLET = 5;</span><br><span class="line">    </span><br><span class="line">    string public baseTokenURI;</span><br><span class="line">    bool public saleIsActive = false;</span><br><span class="line">    </span><br><span class="line">    mapping(address =&gt; uint256) public walletMints;</span><br><span class="line">    </span><br><span class="line">    event NFTMinted(address indexed minter, uint256 indexed tokenId);</span><br><span class="line">    event SaleStateChanged(bool isActive);</span><br><span class="line">    </span><br><span class="line">    constructor(string memory _baseURI) ERC721(&quot;My NFT Collection&quot;, &quot;MNFT&quot;) Ownable(msg.sender) &#123;</span><br><span class="line">        baseTokenURI = _baseURI;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function mint() public payable &#123;</span><br><span class="line">        require(saleIsActive, &quot;Sale is not active&quot;);</span><br><span class="line">        require(msg.value &gt;= MINT_PRICE, &quot;Insufficient payment&quot;);</span><br><span class="line">        require(_tokenIdCounter.current() &lt; MAX_SUPPLY, &quot;Max supply reached&quot;);</span><br><span class="line">        require(walletMints[msg.sender] &lt; MAX_PER_WALLET, &quot;Max per wallet reached&quot;);</span><br><span class="line">        </span><br><span class="line">        uint256 tokenId = _tokenIdCounter.current();</span><br><span class="line">        _tokenIdCounter.increment();</span><br><span class="line">        </span><br><span class="line">        _safeMint(msg.sender, tokenId);</span><br><span class="line">        walletMints[msg.sender]++;</span><br><span class="line">        </span><br><span class="line">        emit NFTMinted(msg.sender, tokenId);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function mintMultiple(uint256 quantity) public payable &#123;</span><br><span class="line">        require(saleIsActive, &quot;Sale is not active&quot;);</span><br><span class="line">        require(msg.value &gt;= MINT_PRICE * quantity, &quot;Insufficient payment&quot;);</span><br><span class="line">        require(_tokenIdCounter.current() + quantity &lt;= MAX_SUPPLY, &quot;Would exceed max supply&quot;);</span><br><span class="line">        require(walletMints[msg.sender] + quantity &lt;= MAX_PER_WALLET, &quot;Would exceed max per wallet&quot;);</span><br><span class="line">        </span><br><span class="line">        for (uint256 i = 0; i &lt; quantity; i++) &#123;</span><br><span class="line">            uint256 tokenId = _tokenIdCounter.current();</span><br><span class="line">            _tokenIdCounter.increment();</span><br><span class="line">            _safeMint(msg.sender, tokenId);</span><br><span class="line">            emit NFTMinted(msg.sender, tokenId);</span><br><span class="line">        &#125;</span><br><span class="line">        </span><br><span class="line">        walletMints[msg.sender] += quantity;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function toggleSale() public onlyOwner &#123;</span><br><span class="line">        saleIsActive = !saleIsActive;</span><br><span class="line">        emit SaleStateChanged(saleIsActive);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function setBaseURI(string memory _baseURI) public onlyOwner &#123;</span><br><span class="line">        baseTokenURI = _baseURI;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function withdraw() public onlyOwner &#123;</span><br><span class="line">        uint256 balance = address(this).balance;</span><br><span class="line">        require(balance &gt; 0, &quot;No funds to withdraw&quot;);</span><br><span class="line">        </span><br><span class="line">        (bool success, ) = payable(owner()).call&#123;value: balance&#125;(&quot;&quot;);</span><br><span class="line">        require(success, &quot;Transfer failed&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function _baseURI() internal view override returns (string memory) &#123;</span><br><span class="line">        return baseTokenURI;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) &#123;</span><br><span class="line">        return super.tokenURI(tokenId);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function supportsInterface(bytes4 interfaceId) public view override(ERC721, ERC721URIStorage) returns (bool) &#123;</span><br><span class="line">        return super.supportsInterface(interfaceId);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    function totalSupply() public view returns (uint256) &#123;</span><br><span class="line">        return _tokenIdCounter.current();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2><span id="构建前端dapp">🌐 构建前端DApp</span></h2><h3><span id="技术栈">技术栈</span></h3><ul>
+<li><strong>React</strong> + <strong>TypeScript</strong></li>
+<li><strong>ethers.js</strong> - 与区块链交互</li>
+<li><strong>Tailwind CSS</strong> - 样式</li>
+<li><strong>RainbowKit</strong> - 钱包连接</li>
+</ul>
+<h3><span id="安装前端依赖">安装前端依赖</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在项目根目录创建前端文件夹</span></span><br><span class="line"><span class="built_in">mkdir</span> frontend</span><br><span class="line"><span class="built_in">cd</span> frontend</span><br><span class="line">npx create-react-app . --template typescript</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安装依赖</span></span><br><span class="line">npm install ethers @rainbow-me/rainbowkit wagmi viem</span><br><span class="line">npm install -D tailwindcss postcss autoprefixer</span><br><span class="line">npx tailwindcss init -p</span><br></pre></td></tr></table></figure>
+
+<h3><span id="连接钱包组件">连接钱包组件</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// frontend/src/App.tsx</span></span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">RainbowKitProvider</span>, getDefaultConfig &#125; <span class="keyword">from</span> <span class="string">&#x27;@rainbow-me/rainbowkit&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">WagmiProvider</span> &#125; <span class="keyword">from</span> <span class="string">&#x27;wagmi&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; mainnet, sepolia &#125; <span class="keyword">from</span> <span class="string">&#x27;wagmi/chains&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">QueryClient</span>, <span class="title class_">QueryClientProvider</span> &#125; <span class="keyword">from</span> <span class="string">&#x27;@tanstack/react-query&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> <span class="string">&#x27;@rainbow-me/rainbowkit/styles.css&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> <span class="title class_">TokenDashboard</span> <span class="keyword">from</span> <span class="string">&#x27;./components/TokenDashboard&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> config = <span class="title function_">getDefaultConfig</span>(&#123;</span><br><span class="line">  <span class="attr">appName</span>: <span class="string">&#x27;My Web3 App&#x27;</span>,</span><br><span class="line">  <span class="attr">projectId</span>: <span class="string">&#x27;YOUR_WALLET_CONNECT_PROJECT_ID&#x27;</span>,</span><br><span class="line">  <span class="attr">chains</span>: [mainnet, sepolia],</span><br><span class="line">  <span class="attr">ssr</span>: <span class="literal">true</span>,</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> queryClient = <span class="keyword">new</span> <span class="title class_">QueryClient</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">App</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> (</span><br><span class="line">    <span class="language-xml"><span class="tag">&lt;<span class="name">WagmiProvider</span> <span class="attr">config</span>=<span class="string">&#123;config&#125;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">QueryClientProvider</span> <span class="attr">client</span>=<span class="string">&#123;queryClient&#125;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">RainbowKitProvider</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">          <span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;min-h-screen bg-gray-100&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;<span class="name">header</span> <span class="attr">className</span>=<span class="string">&quot;bg-white shadow&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">              <span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;max-w-7xl mx-auto py-6 px-4 flex justify-between items-center&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">                <span class="tag">&lt;<span class="name">h1</span> <span class="attr">className</span>=<span class="string">&quot;text-3xl font-bold text-gray-900&quot;</span>&gt;</span>My Web3 App<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">                <span class="tag">&lt;<span class="name">ConnectButton</span> /&gt;</span></span></span><br><span class="line"><span class="language-xml">              <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;/<span class="name">header</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;<span class="name">main</span> <span class="attr">className</span>=<span class="string">&quot;max-w-7xl mx-auto py-6 px-4&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">              <span class="tag">&lt;<span class="name">TokenDashboard</span> /&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;/<span class="name">main</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">          <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;/<span class="name">RainbowKitProvider</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">QueryClientProvider</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;/<span class="name">WagmiProvider</span>&gt;</span></span></span><br><span class="line">  );</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> <span class="title class_">App</span>;</span><br></pre></td></tr></table></figure>
+
+<h3><span id="代币交互组件">代币交互组件</span></h3><figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// frontend/src/components/TokenDashboard.tsx</span></span><br><span class="line"><span class="keyword">import</span> &#123; useAccount, useReadContract, useWriteContract &#125; <span class="keyword">from</span> <span class="string">&#x27;wagmi&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; formatUnits, parseUnits &#125; <span class="keyword">from</span> <span class="string">&#x27;viem&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> &#123; useState &#125; <span class="keyword">from</span> <span class="string">&#x27;react&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="variable constant_">TOKEN_ABI</span> = [</span><br><span class="line">  <span class="string">&quot;function balanceOf(address owner) view returns (uint256)&quot;</span>,</span><br><span class="line">  <span class="string">&quot;function transfer(address to, uint256 amount) returns (bool)&quot;</span>,</span><br><span class="line">  <span class="string">&quot;function totalSupply() view returns (uint256)&quot;</span>,</span><br><span class="line">  <span class="string">&quot;function name() view returns (string)&quot;</span>,</span><br><span class="line">  <span class="string">&quot;function symbol() view returns (string)&quot;</span></span><br><span class="line">];</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="variable constant_">TOKEN_ADDRESS</span> = <span class="string">&quot;YOUR_DEPLOYED_CONTRACT_ADDRESS&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> <span class="keyword">function</span> <span class="title function_">TokenDashboard</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> &#123; address, isConnected &#125; = <span class="title function_">useAccount</span>();</span><br><span class="line">  <span class="keyword">const</span> [recipient, setRecipient] = <span class="title function_">useState</span>(<span class="string">&#x27;&#x27;</span>);</span><br><span class="line">  <span class="keyword">const</span> [amount, setAmount] = <span class="title function_">useState</span>(<span class="string">&#x27;&#x27;</span>);</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">const</span> &#123; <span class="attr">data</span>: balance &#125; = <span class="title function_">useReadContract</span>(&#123;</span><br><span class="line">    <span class="attr">address</span>: <span class="variable constant_">TOKEN_ADDRESS</span>,</span><br><span class="line">    <span class="attr">abi</span>: <span class="variable constant_">TOKEN_ABI</span>,</span><br><span class="line">    <span class="attr">functionName</span>: <span class="string">&#x27;balanceOf&#x27;</span>,</span><br><span class="line">    <span class="attr">args</span>: address ? [address] : <span class="literal">undefined</span>,</span><br><span class="line">  &#125;);</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">const</span> &#123; <span class="attr">data</span>: tokenName &#125; = <span class="title function_">useReadContract</span>(&#123;</span><br><span class="line">    <span class="attr">address</span>: <span class="variable constant_">TOKEN_ADDRESS</span>,</span><br><span class="line">    <span class="attr">abi</span>: <span class="variable constant_">TOKEN_ABI</span>,</span><br><span class="line">    <span class="attr">functionName</span>: <span class="string">&#x27;name&#x27;</span>,</span><br><span class="line">  &#125;);</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">const</span> &#123; writeContract &#125; = <span class="title function_">useWriteContract</span>();</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">const</span> <span class="title function_">handleTransfer</span> = (<span class="params"></span>) =&gt; &#123;</span><br><span class="line">    <span class="keyword">if</span> (!recipient || !amount) <span class="keyword">return</span>;</span><br><span class="line">    </span><br><span class="line">    <span class="title function_">writeContract</span>(&#123;</span><br><span class="line">      <span class="attr">address</span>: <span class="variable constant_">TOKEN_ADDRESS</span>,</span><br><span class="line">      <span class="attr">abi</span>: <span class="variable constant_">TOKEN_ABI</span>,</span><br><span class="line">      <span class="attr">functionName</span>: <span class="string">&#x27;transfer&#x27;</span>,</span><br><span class="line">      <span class="attr">args</span>: [recipient, <span class="title function_">parseUnits</span>(amount, <span class="number">18</span>)],</span><br><span class="line">    &#125;);</span><br><span class="line">  &#125;;</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">if</span> (!isConnected) &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="language-xml"><span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;text-center py-10&quot;</span>&gt;</span>请连接钱包<span class="tag">&lt;/<span class="name">div</span>&gt;</span></span>;</span><br><span class="line">  &#125;</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">return</span> (</span><br><span class="line">    <span class="language-xml"><span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;bg-white shadow rounded-lg p-6&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">h2</span> <span class="attr">className</span>=<span class="string">&quot;text-2xl font-bold mb-4&quot;</span>&gt;</span>&#123;tokenName&#125;<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      </span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;mb-6&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span> <span class="attr">className</span>=<span class="string">&quot;text-gray-600&quot;</span>&gt;</span>我的余额<span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span> <span class="attr">className</span>=<span class="string">&quot;text-3xl font-bold&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">          &#123;balance ? formatUnits(balance, 18) : &#x27;0&#x27;&#125; MTK</span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      </span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">div</span> <span class="attr">className</span>=<span class="string">&quot;space-y-4&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">h3</span> <span class="attr">className</span>=<span class="string">&quot;text-lg font-semibold&quot;</span>&gt;</span>转账<span class="tag">&lt;/<span class="name">h3</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">input</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">type</span>=<span class="string">&quot;text&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">placeholder</span>=<span class="string">&quot;接收地址&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">value</span>=<span class="string">&#123;recipient&#125;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">onChange</span>=<span class="string">&#123;(e)</span> =&gt;</span> setRecipient(e.target.value)&#125;</span></span><br><span class="line"><span class="language-xml">          className=&quot;w-full p-2 border rounded&quot;</span></span><br><span class="line"><span class="language-xml">        /&gt;</span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">input</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">type</span>=<span class="string">&quot;number&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">placeholder</span>=<span class="string">&quot;数量&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">value</span>=<span class="string">&#123;amount&#125;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">onChange</span>=<span class="string">&#123;(e)</span> =&gt;</span> setAmount(e.target.value)&#125;</span></span><br><span class="line"><span class="language-xml">          className=&quot;w-full p-2 border rounded&quot;</span></span><br><span class="line"><span class="language-xml">        /&gt;</span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">button</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">onClick</span>=<span class="string">&#123;handleTransfer&#125;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">          <span class="attr">className</span>=<span class="string">&quot;w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">        &gt;</span></span></span><br><span class="line"><span class="language-xml">          转账</span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;/<span class="name">button</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line">  );</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2><span id="️-安全注意事项">⚠️ 安全注意事项</span></h2><h3><span id="常见漏洞">常见漏洞</span></h3><ol>
+<li><p><strong>重入攻击</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">// 错误的写法</span><br><span class="line">function withdraw() public &#123;</span><br><span class="line">    uint256 amount = balances[msg.sender];</span><br><span class="line">    (bool success, ) = msg.sender.call&#123;value: amount&#125;(&quot;&quot;); // 先转账</span><br><span class="line">    require(success);</span><br><span class="line">    balances[msg.sender] = 0; // 后更新状态</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">// 正确的写法（检查-生效-交互模式）</span><br><span class="line">function withdraw() public &#123;</span><br><span class="line">    uint256 amount = balances[msg.sender];</span><br><span class="line">    require(amount &gt; 0);</span><br><span class="line">    balances[msg.sender] = 0; // 先更新状态</span><br><span class="line">    (bool success, ) = msg.sender.call&#123;value: amount&#125;(&quot;&quot;); // 后转账</span><br><span class="line">    require(success);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>整数溢出</strong></p>
+</li>
+</ol>
+<ul>
+<li>使用Solidity 0.8.0+（内置溢出检查）</li>
+<li>或使用SafeMath库</li>
+</ul>
+<ol start="3">
+<li><strong>访问控制</strong></li>
+</ol>
+<ul>
+<li>使用OpenZeppelin的Ownable或AccessControl</li>
+<li>不要自己实现权限控制</li>
+</ul>
+<ol start="4">
+<li><strong>随机数</strong></li>
+</ol>
+<ul>
+<li>不要在链上生成随机数（可预测）</li>
+<li>使用Chainlink VRF等预言机</li>
+</ul>
+<h3><span id="安全工具">安全工具</span></h3><ul>
+<li><strong>Slither</strong> - 静态分析</li>
+<li><strong>Mythril</strong> - 符号执行</li>
+<li><strong>Echidna</strong> - 模糊测试</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 安装Slither</span></span><br><span class="line">pip install slither-analyzer</span><br><span class="line"></span><br><span class="line"><span class="comment"># 运行分析</span></span><br><span class="line">slither .</span><br></pre></td></tr></table></figure>
+
+<h2><span id="下一步学习计划">🚀 下一步学习计划</span></h2><h3><span id="进阶主题">进阶主题</span></h3><ul>
+<li><input disabled type="checkbox"> 去中心化金融（DeFi）协议</li>
+<li><input disabled type="checkbox"> Layer 2解决方案（Polygon、Arbitrum）</li>
+<li><input disabled type="checkbox"> 跨链桥</li>
+<li><input disabled type="checkbox"> DAO治理</li>
+<li><input disabled type="checkbox"> MEV和套利</li>
+</ul>
+<h3><span id="推荐资源">推荐资源</span></h3><p><strong>文档</strong>：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.soliditylang.org/">Solidity官方文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.openzeppelin.com/">OpenZeppelin文档</a></li>
+<li><a target="_blank" rel="noopener" href="https://ethereum.org/en/developers/">Ethereum开发文档</a></li>
+</ul>
+<p><strong>课程</strong>：</p>
+<ul>
+<li>CryptoZombies（游戏化学习Solidity）</li>
+<li>Ethernaut（安全挑战）</li>
+<li>Speed Run Ethereum（快速上手）</li>
+</ul>
+<hr>
+<h2><span id="写在最后">💭 写在最后</span></h2><p>Web3开发是一个充满机遇和挑战的领域。</p>
+<p>作为传统Web2开发者，转型Web3需要学习：</p>
+<ul>
+<li>新的编程范式（智能合约）</li>
+<li>新的安全模型（代码不可篡改）</li>
+<li>新的用户体验（钱包、Gas费）</li>
+</ul>
+<p>但这正是技术的魅力所在——<strong>不断学习，不断进化</strong>。</p>
+<blockquote>
+<p>“Web3还在早期，现在进入正是好时机。”</p>
+</blockquote>
+<p>如果你也对Web3开发感兴趣，欢迎交流！⛓️</p>
+<hr>
+<p><strong>风险提示</strong>：智能合约代码一旦部署就不可修改，请确保在测试网充分测试后再部署到主网。本文代码仅供学习参考。</p>
+<hr>
+<p><em>写于 2025年6月12日 | Web3学习第4个月</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/" title="Web3开发初探：智能合约与DApp搭建">https://jacobcy.github.io/2025/06/12/2025-06-12-web3-development-guide/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Web3/" rel="tag"># Web3</a>
+              <a href="/tags/%E6%99%BA%E8%83%BD%E5%90%88%E7%BA%A6/" rel="tag"># 智能合约</a>
+              <a href="/tags/Solidity/" rel="tag"># Solidity</a>
+              <a href="/tags/DApp/" rel="tag"># DApp</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2025/05/25/2025-05-25-coffee-roasting-notes/" rel="prev" title="咖啡烘焙笔记：理解风味轮与产区特色">
+                  <i class="fa fa-angle-left"></i> 咖啡烘焙笔记：理解风味轮与产区特色
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2025/06/28/2025-06-28-street-photography-guide/" rel="next" title="城市漫步：用镜头记录街角的烟火气">
+                  城市漫步：用镜头记录街角的烟火气 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

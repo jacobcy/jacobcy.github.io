@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。  背景Mac mini 放在家里当服务器，人在外">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）">
+<meta property="og:url" content="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。  背景Mac mini 放在家里当服务器，人在外">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-06T13:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T14:37:54.122Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="Tailscale">
+<meta property="article:tag" content="macOS">
+<meta property="article:tag" content="远程办公">
+<meta property="article:tag" content="运维">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/","path":"2026/12/06/2026-12-06-tailscale-remote-macmini/","title":"用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案） | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">一、基础安装</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.1.</span> <span class="nav-text">服务端（Mac mini，通过 SSH 操作）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.</span> <span class="nav-text">客户端（有界面的笔记本）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">二、和代理软件共存（真正的难点）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.1.</span> <span class="nav-text">服务端：改用用户态网络（Userspace Networking）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.2.</span> <span class="nav-text">客户端：禁 DNS 接管 + 代理分流</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">三、稳定性守护</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">四、验证流程（照着跑一遍就知通没通）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">五、踩过的坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">六、退役说明（2026-12）</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案） | 凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-06 21:30:00 / 修改时间：22:37:54" itemprop="dateCreated datePublished" datetime="2026-12-06T21:30:00+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BF%90%E7%BB%B4/" itemprop="url" rel="index"><span itemprop="name">运维</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。</p>
+</blockquote>
+<h2><span id="背景">背景</span></h2><p>Mac mini 放在家里当服务器，人在外面时面临经典问题：没有公网 IP（或不想暴露端口）、frp 要多维护一台跳板、SSH 直连家庭宽带既麻烦又不安全。</p>
+<p>Tailscale（基于 WireGuard 的组网服务）解决了大半：两台设备登录同一账号，各自拿到一个 <code>100.x.y.z</code> 的内网 IP，中间打洞直连，流量端到端加密。配合 <code>tailscale up --ssh</code>，连 SSH 配置都省了。</p>
+<h2><span id="一-基础安装">一、基础安装</span></h2><h3><span id="服务端mac-mini通过-ssh-操作">服务端（Mac mini，通过 SSH 操作）</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 普通用户身份安装</span></span><br><span class="line">brew update &amp;&amp; brew install tailscale</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建软链，让系统能找到命令</span></span><br><span class="line">sudo <span class="built_in">ln</span> -s /opt/homebrew/bin/tailscale /usr/local/bin/tailscale</span><br><span class="line">sudo <span class="built_in">ln</span> -s /opt/homebrew/sbin/tailscaled /usr/local/bin/tailscaled</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动拉起守护进程并登录（会输出一个 login.tailscale.com 链接，浏览器打开授权）</span></span><br><span class="line">sudo tailscaled &gt; /dev/null 2&gt;&amp;1 &amp;</span><br><span class="line">sudo tailscale up --accept-routes --ssh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 拿到 tailnet IP</span></span><br><span class="line">tailscale ip -4</span><br></pre></td></tr></table></figure>
+
+<h3><span id="客户端有界面的笔记本">客户端（有界面的笔记本）</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install --cask tailscale</span><br></pre></td></tr></table></figure>
+
+<p>菜单栏点图标登录同一账号即可。</p>
+<p><strong>一个省事的技巧</strong>：<code>tailscale up --ssh</code> 开启后，Tailscale 自带 SSH 认证，以后 <code>ssh user@100.x.y.z</code> 直接连，frp 都不用了。</p>
+<h2><span id="二-和代理软件共存真正的难点">二、和代理软件共存（真正的难点）</span></h2><p>家里笔记本上跑着 Karing &#x2F; Sing-box 这类代理，它们的 TUN 网卡会和 Tailscale 打架：DNS 被劫持导致证书报错、<code>100.x</code> 内网流量被代理截走。解法是<strong>两边各让一步</strong>：</p>
+<h3><span id="服务端改用用户态网络userspace-networking">服务端：改用用户态网络（Userspace Networking）</span></h3><p>不抢占 TUN 网卡，改成用户态运行 + SOCKS5 本地代理。修改 <code>/Library/LaunchDaemons/homebrew.mxcl.tailscale.plist</code>，核心参数：</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">key</span>&gt;</span>ProgramArguments<span class="tag">&lt;/<span class="name">key</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">array</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span>&gt;</span>/opt/homebrew/bin/tailscaled<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span>&gt;</span>--tun=userspace-networking<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span>&gt;</span>--socks5-server=localhost:1055<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">string</span>&gt;</span>--state=/opt/homebrew/var/lib/tailscale/tailscaled.state<span class="tag">&lt;/<span class="name">string</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">array</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>然后重载服务并激活：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">sudo launchctl unload -w /Library/LaunchDaemons/homebrew.mxcl.tailscale.plist 2&gt;/dev/null</span><br><span class="line">sudo launchctl load -w /Library/LaunchDaemons/homebrew.mxcl.tailscale.plist</span><br><span class="line"></span><br><span class="line"><span class="comment"># 禁止 DNS 劫持 + 开启 SSH</span></span><br><span class="line">sudo tailscale up --reset --accept-dns=<span class="literal">false</span> --ssh</span><br></pre></td></tr></table></figure>
+
+<p><strong>关键一步</strong>：用户态模式下没有完整网卡，访问 Docker 里服务要显式映射端口（以 LiteLLM 的 4000 端口为例）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tailscale serve --<span class="built_in">bg</span> --tcp 4000 127.0.0.1:4000</span><br><span class="line"><span class="comment"># 取消映射：tailscale serve --tcp=4000 off</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="客户端禁-dns-接管-代理分流">客户端：禁 DNS 接管 + 代理分流</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo tailscale up --reset --accept-dns=<span class="literal">false</span></span><br></pre></td></tr></table></figure>
+
+<p>代理侧（Karing &#x2F; Sing-box 界面或配置）加三条规则：</p>
+<ol>
+<li>路由：目标 IP <code>100.64.0.0/10</code> → <strong>DIRECT 直连</strong></li>
+<li>DNS Fake-IP Filter：加入 <code>100.64.0.0/10</code>，防止内网 IP 被虚假化</li>
+<li>开启「绕过局域网（Bypass LAN）」</li>
+</ol>
+<h2><span id="三-稳定性守护">三、稳定性守护</span></h2><p>长期跑的服务最怕进程悄悄挂掉。我的做法是两层：</p>
+<ol>
+<li><strong>launchd 固化</strong>：<code>KeepAlive + RunAtLoad</code>，开机自启、崩了自动拉起</li>
+<li><strong>看门狗脚本</strong>：一个 tmux 里跑的 <code>tsu</code> 包装脚本，定时 ping 一个稳定的 tailnet 节点，连续失败 3 次就自动 <code>restart</code>，全过程写日志</li>
+</ol>
+<p>核心思路一句话：<strong>不要信任任何长期进程，用 watchdog + 自动重启兜底</strong>。（脚本全文需要的话可以单独整理一篇。）</p>
+<h2><span id="四-验证流程照着跑一遍就知通没通">四、验证流程（照着跑一遍就知通没通）</span></h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 节点状态（预期：active）</span></span><br><span class="line">tailscale status | grep macmini-1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 端口连通（预期：succeeded）</span></span><br><span class="line">nc -vz 100.112.203.89 4000</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 应用层（预期：返回模型列表 JSON）</span></span><br><span class="line">curl http://100.112.203.89:4000/v1/models</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. Tailscale 内置 SSH（免配置直连）</span></span><br><span class="line">tailscale ssh username@100.112.203.89</span><br></pre></td></tr></table></figure>
+
+<p>注意：<strong>用户态模式不支持 ICMP</strong>，<code>ping</code> 不通是正常的，用 <code>nc</code> &#x2F; <code>curl</code> 验证。</p>
+<h2><span id="五-踩过的坑">五、踩过的坑</span></h2><ol>
+<li><strong>SSH 闪断</strong>：<code>tailscale up</code> 改路由时，走公网 IP 的 SSH 会闪断几秒——先在 tmux&#x2F;screen 里再操作</li>
+<li><strong>网络扩展授权</strong>：SSH 下 <code>sudo tailscale up</code> 可能报 <code>failed to connect to local tailscaled</code>，重启一次 Mac mini 即可</li>
+<li><strong>证书报错复发</strong>：浏览器访问 Google 报证书错误，说明本地 Tailscale 又接管了 DNS，重跑 <code>--accept-dns=false</code></li>
+<li><strong>brew upgrade 会覆盖 plist</strong>：升级后检查一遍 LaunchDaemons 配置</li>
+<li><strong>ICMP 不支持</strong>：用户态模式的固有限制</li>
+</ol>
+<h2><span id="六-退役说明2026-12">六、退役说明（2026-12）</span></h2><p>现在我不再 SSH 上家里的机器了——Codex 桌面版可以直接对话操作 Mac mini，出门在外用微信指挥，agent 替我执行一切。Tailscale 这套「人手动连上去干活」的方案完成了使命。</p>
+<p>不过它没有完全退役：<code>tailscale serve</code> 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。<strong>工具没死，只是用法从「人用」变成了「agent 用」。</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/" title="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）">https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Tailscale/" rel="tag"># Tailscale</a>
+              <a href="/tags/macOS/" rel="tag"># macOS</a>
+              <a href="/tags/%E8%BF%9C%E7%A8%8B%E5%8A%9E%E5%85%AC/" rel="tag"># 远程办公</a>
+              <a href="/tags/%E8%BF%90%E7%BB%B4/" rel="tag"># 运维</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/06/22/2026-06-22-side-project-four-months/" rel="prev" title="重构 iwangpo.com：一个全栈 Side Project 的四个月">
+                  <i class="fa fa-angle-left"></i> 重构 iwangpo.com：一个全栈 Side Project 的四个月
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

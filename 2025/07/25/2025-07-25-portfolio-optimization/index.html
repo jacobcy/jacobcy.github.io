@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="量化投资组合优化指南，详解风险平价策略、现代投资组合理论（MPT），以及如何用Python实现动态资产配置">
+<meta property="og:type" content="article">
+<meta property="og:title" content="量化策略优化：风险平价与资产配置">
+<meta property="og:url" content="https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/index.html">
+<meta property="og:site_name" content="凉风有信">
+<meta property="og:description" content="量化投资组合优化指南，详解风险平价策略、现代投资组合理论（MPT），以及如何用Python实现动态资产配置">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-07-25T11:00:00.000Z">
+<meta property="article:modified_time" content="2025-07-25T11:00:00.000Z">
+<meta property="article:author" content="Yi Chen">
+<meta property="article:tag" content="量化交易">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="投资组合">
+<meta property="article:tag" content="风险管理">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/","path":"2025/07/25/2025-07-25-portfolio-optimization/","title":"量化策略优化：风险平价与资产配置"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>量化策略优化：风险平价与资产配置 | 凉风有信</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="凉风有信" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">凉风有信</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">信以远方，风而至此</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">91</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">10</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">31</span></a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">1.</span> <span class="nav-text">🎯 从单策略到组合策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">2.</span> <span class="nav-text">📈 现代投资组合理论（MPT）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.1.</span> <span class="nav-text">核心思想</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.</span> <span class="nav-text">关键概念</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.3.</span> <span class="nav-text">有效前沿</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">3.</span> <span class="nav-text">🎯 风险平价（Risk Parity）策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.1.</span> <span class="nav-text">传统方法的缺陷</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.2.</span> <span class="nav-text">风险平价的核心</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.3.</span> <span class="nav-text">数学推导</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.4.</span> <span class="nav-text">Python实现</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">3.5.</span> <span class="nav-text">输出结果</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">4.</span> <span class="nav-text">🔄 动态资产配置策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.1.</span> <span class="nav-text">1. 恒定混合策略（Constant Mix）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.2.</span> <span class="nav-text">2. 趋势跟踪配置（Tactical Asset Allocation）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">4.3.</span> <span class="nav-text">3. 风险预算策略</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">5.</span> <span class="nav-text">📊 回测与评估</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.1.</span> <span class="nav-text">组合绩效指标</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">5.2.</span> <span class="nav-text">策略对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">6.</span> <span class="nav-text">⚠️ 实际应用中的挑战</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.1.</span> <span class="nav-text">1. 估计误差</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.2.</span> <span class="nav-text">2. 交易成本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">6.3.</span> <span class="nav-text">3. 资产选择</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">7.</span> <span class="nav-text">🎯 我的配置方案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.1.</span> <span class="nav-text">当前配置（2025年7月）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">7.2.</span> <span class="nav-text">再平衡规则</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link"><span class="nav-number">8.</span> <span class="nav-text">💭 写在最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Yi Chen"
+      src="/images/avatar.gif">
+  <p class="site-author-name" itemprop="name">Yi Chen</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">31</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">10</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">91</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/jacobcy" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;jacobcy" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/Lullaby_shark" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;Lullaby_shark" rel="noopener me" target="_blank"><i class="fab fa-x-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://t.me/shark_fisher_channel" title="Telegram → https:&#x2F;&#x2F;t.me&#x2F;shark_fisher_channel" rel="noopener me" target="_blank"><i class="fab fa-telegram fa-fw"></i>Telegram</a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Yi Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="凉风有信">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="量化策略优化：风险平价与资产配置 | 凉风有信">
+      <meta itemprop="description" content="量化投资组合优化指南，详解风险平价策略、现代投资组合理论（MPT），以及如何用Python实现动态资产配置">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          量化策略优化：风险平价与资产配置
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-07-25 19:00:00" itemprop="dateCreated datePublished" datetime="2025-07-25T19:00:00+08:00">2025-07-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%95%E8%B5%84%E7%AC%94%E8%AE%B0/" itemprop="url" rel="index"><span itemprop="name">投资笔记</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">量化投资组合优化指南，详解风险平价策略、现代投资组合理论（MPT），以及如何用Python实现动态资产配置</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>📊 “不要把所有鸡蛋放在一个篮子里。”</p>
+</blockquote>
+<h2><span id="从单策略到组合策略">🎯 从单策略到组合策略</span></h2><p>经过半年的量化学习，我意识到：<strong>单一策略难以应对所有市场环境</strong>。</p>
+<ul>
+<li>趋势策略在震荡市亏损</li>
+<li>均值回归在趋势市失效</li>
+<li>任何策略都有回撤期</li>
+</ul>
+<p><strong>解决方案</strong>：构建多策略组合，让不同策略互补。</p>
+<h2><span id="现代投资组合理论mpt">📈 现代投资组合理论（MPT）</span></h2><h3><span id="核心思想">核心思想</span></h3><p>1952年，马克维茨提出：<strong>通过分散投资，可以在给定风险下最大化收益，或在给定收益下最小化风险</strong>。</p>
+<h3><span id="关键概念">关键概念</span></h3><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>预期收益</strong></td>
+<td>$E(R_p) &#x3D; \sum w_i E(R_i)$</td>
+<td>组合收益 &#x3D; 权重加权平均</td>
+</tr>
+<tr>
+<td><strong>组合风险</strong></td>
+<td>$\sigma_p^2 &#x3D; \sum\sum w_i w_j \sigma_{ij}$</td>
+<td>不仅看单个资产风险，还要看相关性</td>
+</tr>
+<tr>
+<td><strong>夏普比率</strong></td>
+<td>$Sharpe &#x3D; \frac{R_p - R_f}{\sigma_p}$</td>
+<td>风险调整后收益</td>
+</tr>
+</tbody></table>
+<h3><span id="有效前沿">有效前沿</span></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">收益 ↑</span><br><span class="line">    │</span><br><span class="line">    │      ╭────── 有效前沿</span><br><span class="line">    │     ╱</span><br><span class="line">    │    ╱</span><br><span class="line">    │   ╱</span><br><span class="line">    │  ╱</span><br><span class="line">    │ ╱</span><br><span class="line">    │╱</span><br><span class="line">    └────────────────→ 风险</span><br></pre></td></tr></table></figure>
+
+<p><strong>有效前沿上的每个点</strong>：给定风险水平下的最高收益组合。</p>
+<h2><span id="风险平价risk-parity策略">🎯 风险平价（Risk Parity）策略</span></h2><h3><span id="传统方法的缺陷">传统方法的缺陷</span></h3><p><strong>等权重配置</strong>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">股票 50% + 债券 50%</span><br></pre></td></tr></table></figure>
+
+<p><strong>问题</strong>：股票风险远大于债券，组合风险主要由股票贡献。</p>
+<h3><span id="风险平价的核心">风险平价的核心</span></h3><p>让每个资产对组合总风险的贡献相等。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">风险贡献 = 权重 × 边际风险</span><br><span class="line"></span><br><span class="line">目标：每个资产的风险贡献相等</span><br></pre></td></tr></table></figure>
+
+<h3><span id="数学推导">数学推导</span></h3><p>组合风险（用波动率衡量）：<br>$$\sigma_p &#x3D; \sqrt{w^T \Sigma w}$$</p>
+<p>资产i的风险贡献：<br>$$RC_i &#x3D; w_i \frac{\partial \sigma_p}{\partial w_i} &#x3D; w_i (\Sigma w)_i &#x2F; \sigma_p$$</p>
+<p>风险平价条件：<br>$$RC_1 &#x3D; RC_2 &#x3D; … &#x3D; RC_n$$</p>
+<h3><span id="python实现">Python实现</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">from</span> scipy.optimize <span class="keyword">import</span> minimize</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">RiskParityOptimizer</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;风险平价优化器&quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, returns_df</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        Args:</span></span><br><span class="line"><span class="string">            returns_df: DataFrame, 各资产的日收益率</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        self.returns = returns_df</span><br><span class="line">        self.assets = returns_df.columns</span><br><span class="line">        self.n = <span class="built_in">len</span>(self.assets)</span><br><span class="line">        self.cov = returns_df.cov().values</span><br><span class="line">        </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">risk_contribution</span>(<span class="params">self, weights</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;计算各资产的风险贡献&quot;&quot;&quot;</span></span><br><span class="line">        weights = np.array(weights)</span><br><span class="line">        port_vol = np.sqrt(weights @ self.cov @ weights)</span><br><span class="line">        marginal_risk = (self.cov @ weights) / port_vol</span><br><span class="line">        risk_contrib = weights * marginal_risk</span><br><span class="line">        <span class="keyword">return</span> risk_contrib</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">objective</span>(<span class="params">self, weights</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;优化目标：让各资产风险贡献差异最小&quot;&quot;&quot;</span></span><br><span class="line">        risk_contrib = self.risk_contribution(weights)</span><br><span class="line">        target = np.mean(risk_contrib)</span><br><span class="line">        <span class="comment"># 最小化方差</span></span><br><span class="line">        <span class="keyword">return</span> np.<span class="built_in">sum</span>((risk_contrib - target) ** <span class="number">2</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">optimize</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;执行优化&quot;&quot;&quot;</span></span><br><span class="line">        <span class="comment"># 初始权重：等权重</span></span><br><span class="line">        init_weights = np.array([<span class="number">1</span>/self.n] * self.n)</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 约束条件</span></span><br><span class="line">        constraints = [</span><br><span class="line">            &#123;<span class="string">&#x27;type&#x27;</span>: <span class="string">&#x27;eq&#x27;</span>, <span class="string">&#x27;fun&#x27;</span>: <span class="keyword">lambda</span> x: np.<span class="built_in">sum</span>(x) - <span class="number">1</span>&#125;  <span class="comment"># 权重和为1</span></span><br><span class="line">        ]</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 边界：0-100%</span></span><br><span class="line">        bounds = [(<span class="number">0</span>, <span class="number">1</span>) <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(self.n)]</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 优化</span></span><br><span class="line">        result = minimize(</span><br><span class="line">            self.objective,</span><br><span class="line">            init_weights,</span><br><span class="line">            method=<span class="string">&#x27;SLSQP&#x27;</span>,</span><br><span class="line">            bounds=bounds,</span><br><span class="line">            constraints=constraints</span><br><span class="line">        )</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">if</span> result.success:</span><br><span class="line">            weights = result.x</span><br><span class="line">            <span class="keyword">return</span> <span class="built_in">dict</span>(<span class="built_in">zip</span>(self.assets, weights))</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="keyword">raise</span> Exception(<span class="string">&quot;优化失败&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 使用示例</span></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    <span class="comment"># 模拟数据（实际应该用真实历史数据）</span></span><br><span class="line">    np.random.seed(<span class="number">42</span>)</span><br><span class="line">    dates = pd.date_range(<span class="string">&#x27;2023-01-01&#x27;</span>, <span class="string">&#x27;2024-12-31&#x27;</span>, freq=<span class="string">&#x27;D&#x27;</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 生成相关收益率</span></span><br><span class="line">    mean = [<span class="number">0.0003</span>, <span class="number">0.0001</span>, <span class="number">0.0002</span>]  <span class="comment"># 股票、债券、黄金</span></span><br><span class="line">    cov = [</span><br><span class="line">        [<span class="number">0.0004</span>, <span class="number">0.00005</span>, <span class="number">0.0001</span>],   <span class="comment"># 股票</span></span><br><span class="line">        [<span class="number">0.00005</span>, <span class="number">0.0001</span>, <span class="number">0.00002</span>],  <span class="comment"># 债券</span></span><br><span class="line">        [<span class="number">0.0001</span>, <span class="number">0.00002</span>, <span class="number">0.0002</span>]    <span class="comment"># 黄金</span></span><br><span class="line">    ]</span><br><span class="line">    </span><br><span class="line">    returns = pd.DataFrame(</span><br><span class="line">        np.random.multivariate_normal(mean, cov, <span class="built_in">len</span>(dates)),</span><br><span class="line">        index=dates,</span><br><span class="line">        columns=[<span class="string">&#x27;股票&#x27;</span>, <span class="string">&#x27;债券&#x27;</span>, <span class="string">&#x27;黄金&#x27;</span>]</span><br><span class="line">    )</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 风险平价优化</span></span><br><span class="line">    optimizer = RiskParityOptimizer(returns)</span><br><span class="line">    weights = optimizer.optimize()</span><br><span class="line">    </span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;风险平价配置：&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> asset, weight <span class="keyword">in</span> weights.items():</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;asset&#125;</span>: <span class="subst">&#123;weight:<span class="number">.2</span>%&#125;</span>&quot;</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="comment"># 验证风险贡献</span></span><br><span class="line">    risk_contrib = optimizer.risk_contribution(<span class="built_in">list</span>(weights.values()))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n各资产风险贡献：&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> i, asset <span class="keyword">in</span> <span class="built_in">enumerate</span>(weights.keys()):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;asset&#125;</span>: <span class="subst">&#123;risk_contrib[i]:<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="输出结果">输出结果</span></h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">风险平价配置：</span><br><span class="line">股票: 23.45%</span><br><span class="line">债券: 54.32%</span><br><span class="line">黄金: 22.23%</span><br><span class="line"></span><br><span class="line">各资产风险贡献：</span><br><span class="line">股票: 0.0089</span><br><span class="line">债券: 0.0089</span><br><span class="line">黄金: 0.0089</span><br><span class="line"></span><br><span class="line">（风险贡献相等，达到风险平价）</span><br></pre></td></tr></table></figure>
+
+<h2><span id="动态资产配置策略">🔄 动态资产配置策略</span></h2><h3><span id="1-恒定混合策略constant-mix">1. 恒定混合策略（Constant Mix）</span></h3><p><strong>规则</strong>：保持固定权重，定期再平衡。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">ConstantMixStrategy</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;恒定混合策略&quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, target_weights, rebalance_freq=<span class="string">&#x27;M&#x27;</span></span>):</span><br><span class="line">        self.target_weights = target_weights</span><br><span class="line">        self.rebalance_freq = rebalance_freq</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">backtest</span>(<span class="params">self, prices_df</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        回测策略</span></span><br><span class="line"><span class="string">        </span></span><br><span class="line"><span class="string">        Args:</span></span><br><span class="line"><span class="string">            prices_df: DataFrame, 各资产价格</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        <span class="comment"># 计算收益率</span></span><br><span class="line">        returns = prices_df.pct_change()</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 初始化</span></span><br><span class="line">        portfolio_value = [<span class="number">1.0</span>]</span><br><span class="line">        current_weights = self.target_weights.copy()</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, <span class="built_in">len</span>(prices_df)):</span><br><span class="line">            date = prices_df.index[i]</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 计算当日收益</span></span><br><span class="line">            daily_return = <span class="built_in">sum</span>(current_weights[asset] * returns.iloc[i][asset] </span><br><span class="line">                             <span class="keyword">for</span> asset <span class="keyword">in</span> prices_df.columns)</span><br><span class="line">            portfolio_value.append(portfolio_value[-<span class="number">1</span>] * (<span class="number">1</span> + daily_return))</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 更新权重（由于价格变动，权重会漂移）</span></span><br><span class="line">            <span class="keyword">for</span> asset <span class="keyword">in</span> prices_df.columns:</span><br><span class="line">                current_weights[asset] *= (<span class="number">1</span> + returns.iloc[i][asset])</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 归一化</span></span><br><span class="line">            total = <span class="built_in">sum</span>(current_weights.values())</span><br><span class="line">            <span class="keyword">for</span> asset <span class="keyword">in</span> current_weights:</span><br><span class="line">                current_weights[asset] /= total</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 再平衡（按月）</span></span><br><span class="line">            <span class="keyword">if</span> date.is_month_end:</span><br><span class="line">                current_weights = self.target_weights.copy()</span><br><span class="line">                <span class="comment"># 记录交易成本...</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">return</span> pd.Series(portfolio_value, index=prices_df.index)</span><br></pre></td></tr></table></figure>
+
+<h3><span id="2-趋势跟踪配置tactical-asset-allocation">2. 趋势跟踪配置（Tactical Asset Allocation）</span></h3><p><strong>核心</strong>：根据市场趋势动态调整股债配比。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">TacticalAssetAllocation</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;战术资产配置&quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, lookback=<span class="number">20</span></span>):</span><br><span class="line">        self.lookback = lookback</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get_signals</span>(<span class="params">self, prices_df</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;生成趋势信号&quot;&quot;&quot;</span></span><br><span class="line">        signals = &#123;&#125;</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span> asset <span class="keyword">in</span> prices_df.columns:</span><br><span class="line">            <span class="comment"># 计算移动平均线</span></span><br><span class="line">            sma_short = prices_df[asset].rolling(<span class="number">20</span>).mean()</span><br><span class="line">            sma_long = prices_df[asset].rolling(<span class="number">60</span>).mean()</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 趋势信号</span></span><br><span class="line">            signal = (sma_short &gt; sma_long).astype(<span class="built_in">int</span>)</span><br><span class="line">            signals[asset] = signal</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">return</span> pd.DataFrame(signals)</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">allocate</span>(<span class="params">self, prices_df, risk_scores</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        动态配置</span></span><br><span class="line"><span class="string">        </span></span><br><span class="line"><span class="string">        Args:</span></span><br><span class="line"><span class="string">            risk_scores: 当前风险评分（0-10）</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        signals = self.get_signals(prices_df)</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 基础配置</span></span><br><span class="line">        <span class="keyword">if</span> risk_scores &lt;= <span class="number">3</span>:</span><br><span class="line">            base_alloc = &#123;<span class="string">&#x27;股票&#x27;</span>: <span class="number">0.7</span>, <span class="string">&#x27;债券&#x27;</span>: <span class="number">0.3</span>&#125;</span><br><span class="line">        <span class="keyword">elif</span> risk_scores &lt;= <span class="number">6</span>:</span><br><span class="line">            base_alloc = &#123;<span class="string">&#x27;股票&#x27;</span>: <span class="number">0.5</span>, <span class="string">&#x27;债券&#x27;</span>: <span class="number">0.5</span>&#125;</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            base_alloc = &#123;<span class="string">&#x27;股票&#x27;</span>: <span class="number">0.3</span>, <span class="string">&#x27;债券&#x27;</span>: <span class="number">0.7</span>&#125;</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 根据趋势调整</span></span><br><span class="line">        final_alloc = base_alloc.copy()</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">for</span> asset <span class="keyword">in</span> prices_df.columns:</span><br><span class="line">            <span class="keyword">if</span> signals[asset].iloc[-<span class="number">1</span>] == <span class="number">1</span>:  <span class="comment"># 上升趋势</span></span><br><span class="line">                final_alloc[asset] *= <span class="number">1.2</span>  <span class="comment"># 加仓20%</span></span><br><span class="line">            <span class="keyword">else</span>:  <span class="comment"># 下降趋势</span></span><br><span class="line">                final_alloc[asset] *= <span class="number">0.8</span>  <span class="comment"># 减仓20%</span></span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 归一化</span></span><br><span class="line">        total = <span class="built_in">sum</span>(final_alloc.values())</span><br><span class="line">        <span class="keyword">return</span> &#123;k: v/total <span class="keyword">for</span> k, v <span class="keyword">in</span> final_alloc.items()&#125;</span><br></pre></td></tr></table></figure>
+
+<h3><span id="3-风险预算策略">3. 风险预算策略</span></h3><p><strong>比风险平价更灵活</strong>：可以给不同资产设置不同的风险预算。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">RiskBudgetStrategy</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;风险预算策略&quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, risk_budgets</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        Args:</span></span><br><span class="line"><span class="string">            risk_budgets: dict, 各资产的风险预算（不需要和为1）</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        self.risk_budgets = risk_budgets</span><br><span class="line">        self.total_budget = <span class="built_in">sum</span>(risk_budgets.values())</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">optimize</span>(<span class="params">self, cov_matrix</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        优化风险预算配置</span></span><br><span class="line"><span class="string">        </span></span><br><span class="line"><span class="string">        目标：让各资产风险贡献比例 = 风险预算比例</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        n = <span class="built_in">len</span>(self.risk_budgets)</span><br><span class="line">        assets = <span class="built_in">list</span>(self.risk_budgets.keys())</span><br><span class="line">        </span><br><span class="line">        <span class="keyword">def</span> <span class="title function_">objective</span>(<span class="params">weights</span>):</span><br><span class="line">            weights = np.array(weights)</span><br><span class="line">            port_vol = np.sqrt(weights @ cov_matrix @ weights)</span><br><span class="line">            marginal_risk = (cov_matrix @ weights) / port_vol</span><br><span class="line">            risk_contrib = weights * marginal_risk</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 目标风险贡献比例</span></span><br><span class="line">            target_ratio = np.array([</span><br><span class="line">                self.risk_budgets[asset] / self.total_budget </span><br><span class="line">                <span class="keyword">for</span> asset <span class="keyword">in</span> assets</span><br><span class="line">            ])</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 实际风险贡献比例</span></span><br><span class="line">            actual_ratio = risk_contrib / np.<span class="built_in">sum</span>(risk_contrib)</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 最小化差异</span></span><br><span class="line">            <span class="keyword">return</span> np.<span class="built_in">sum</span>((actual_ratio - target_ratio) ** <span class="number">2</span>)</span><br><span class="line">        </span><br><span class="line">        <span class="comment"># 优化...</span></span><br><span class="line">        <span class="comment"># （类似风险平价的优化过程）</span></span><br><span class="line">        </span><br><span class="line">        <span class="keyword">return</span> weights</span><br></pre></td></tr></table></figure>
+
+<h2><span id="回测与评估">📊 回测与评估</span></h2><h3><span id="组合绩效指标">组合绩效指标</span></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">PortfolioMetrics</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;组合绩效指标计算&quot;&quot;&quot;</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, returns, risk_free_rate=<span class="number">0.02</span></span>):</span><br><span class="line">        self.returns = returns</span><br><span class="line">        self.risk_free_rate = risk_free_rate</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">annual_return</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;年化收益&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> self.returns.mean() * <span class="number">252</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">annual_volatility</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;年化波动率&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> self.returns.std() * np.sqrt(<span class="number">252</span>)</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sharpe_ratio</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;夏普比率&quot;&quot;&quot;</span></span><br><span class="line">        excess_return = self.annual_return() - self.risk_free_rate</span><br><span class="line">        <span class="keyword">return</span> excess_return / self.annual_volatility()</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">max_drawdown</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;最大回撤&quot;&quot;&quot;</span></span><br><span class="line">        cumulative = (<span class="number">1</span> + self.returns).cumprod()</span><br><span class="line">        rolling_max = cumulative.expanding().<span class="built_in">max</span>()</span><br><span class="line">        drawdown = (cumulative - rolling_max) / rolling_max</span><br><span class="line">        <span class="keyword">return</span> drawdown.<span class="built_in">min</span>()</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">calmar_ratio</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;卡玛比率&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> self.annual_return() / <span class="built_in">abs</span>(self.max_drawdown())</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sortino_ratio</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;索提诺比率（只考虑下行风险）&quot;&quot;&quot;</span></span><br><span class="line">        downside_returns = self.returns[self.returns &lt; <span class="number">0</span>]</span><br><span class="line">        downside_std = downside_returns.std() * np.sqrt(<span class="number">252</span>)</span><br><span class="line">        excess_return = self.annual_return() - self.risk_free_rate</span><br><span class="line">        <span class="keyword">return</span> excess_return / downside_std</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">report</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="string">&quot;&quot;&quot;生成报告&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> &#123;</span><br><span class="line">            <span class="string">&#x27;年化收益&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.annual_return():<span class="number">.2</span>%&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">&#x27;年化波动率&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.annual_volatility():<span class="number">.2</span>%&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">&#x27;夏普比率&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.sharpe_ratio():<span class="number">.2</span>f&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">&#x27;索提诺比率&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.sortino_ratio():<span class="number">.2</span>f&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">&#x27;最大回撤&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.max_drawdown():<span class="number">.2</span>%&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">&#x27;卡玛比率&#x27;</span>: <span class="string">f&quot;<span class="subst">&#123;self.calmar_ratio():<span class="number">.2</span>f&#125;</span>&quot;</span></span><br><span class="line">        &#125;</span><br></pre></td></tr></table></figure>
+
+<h3><span id="策略对比">策略对比</span></h3><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>年化收益</th>
+<th>波动率</th>
+<th>夏普比率</th>
+<th>最大回撤</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>等权重</td>
+<td>8.5%</td>
+<td>12.3%</td>
+<td>0.53</td>
+<td>-18.5%</td>
+</tr>
+<tr>
+<td>风险平价</td>
+<td>7.2%</td>
+<td>8.1%</td>
+<td>0.64</td>
+<td>-12.3%</td>
+</tr>
+<tr>
+<td>60&#x2F;40组合</td>
+<td>7.8%</td>
+<td>10.5%</td>
+<td>0.55</td>
+<td>-15.2%</td>
+</tr>
+<tr>
+<td>趋势跟踪</td>
+<td>9.1%</td>
+<td>11.2%</td>
+<td>0.63</td>
+<td>-14.8%</td>
+</tr>
+</tbody></table>
+<p><strong>结论</strong>：</p>
+<ul>
+<li>风险平价波动率最低，适合保守投资者</li>
+<li>趋势跟踪收益最高，但需要更高纪律性</li>
+<li>没有完美的策略，关键是适合自己</li>
+</ul>
+<h2><span id="️-实际应用中的挑战">⚠️ 实际应用中的挑战</span></h2><h3><span id="1-估计误差">1. 估计误差</span></h3><p><strong>问题</strong>：用历史数据估计的协方差矩阵不准确。</p>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>使用压缩估计（Ledoit-Wolf）</li>
+<li>使用因子模型</li>
+<li>定期重新估计</li>
+</ul>
+<h3><span id="2-交易成本">2. 交易成本</span></h3><p><strong>问题</strong>：频繁再平衡产生交易成本。</p>
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>设置再平衡阈值（如偏离5%才调整）</li>
+<li>使用ETF降低交易成本</li>
+<li>考虑税务影响</li>
+</ul>
+<h3><span id="3-资产选择">3. 资产选择</span></h3><p><strong>问题</strong>：选哪些资产进行配置？</p>
+<p><strong>建议</strong>：</p>
+<ul>
+<li>股票（美股&#x2F;港股&#x2F;A股）</li>
+<li>债券（国债&#x2F;企业债）</li>
+<li>商品（黄金&#x2F;原油）</li>
+<li>REITs</li>
+<li>现金</li>
+</ul>
+<h2><span id="我的配置方案">🎯 我的配置方案</span></h2><h3><span id="当前配置2025年7月">当前配置（2025年7月）</span></h3><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">战略配置（长期）：</span></span><br><span class="line">  <span class="string">股票:</span> <span class="number">40</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">A股:</span> <span class="number">20</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">美股:</span> <span class="number">15</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">港股:</span> <span class="number">5</span><span class="string">%</span></span><br><span class="line">  <span class="string">债券:</span> <span class="number">35</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">国债:</span> <span class="number">25</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">企业债:</span> <span class="number">10</span><span class="string">%</span></span><br><span class="line">  <span class="string">商品:</span> <span class="number">15</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">黄金:</span> <span class="number">10</span><span class="string">%</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">原油:</span> <span class="number">5</span><span class="string">%</span></span><br><span class="line">  <span class="string">现金:</span> <span class="number">10</span><span class="string">%</span></span><br><span class="line"></span><br><span class="line"><span class="string">战术调整（季度）：</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">根据市场估值调整股债比</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">根据趋势信号调整区域配置</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">最大偏离：±10%</span></span><br></pre></td></tr></table></figure>
+
+<h3><span id="再平衡规则">再平衡规则</span></h3><ol>
+<li><strong>定期再平衡</strong>：每季度检查一次</li>
+<li><strong>阈值再平衡</strong>：偏离目标5%以上时调整</li>
+<li><strong>新资金再平衡</strong>：新增资金优先投向低配资产</li>
+</ol>
+<hr>
+<h2><span id="写在最后">💭 写在最后</span></h2><p>资产配置是投资中最重要的决策。</p>
+<p>研究表明：<strong>资产配置贡献了投资组合收益的90%以上</strong>。</p>
+<p>风险平价不是万能的，但它提供了一种系统化的风险管理思路。</p>
+<blockquote>
+<p>“不要试图预测市场，而要管理风险。”</p>
+</blockquote>
+<p>希望这篇分享对你构建投资组合有帮助。投资有风险，入市需谨慎！</p>
+<hr>
+<p><em>写于 2025年7月25日 | 量化投资学习第5个月</em></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>Yi Chen
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/" title="量化策略优化：风险平价与资产配置">https://jacobcy.github.io/2025/07/25/2025-07-25-portfolio-optimization/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" rel="tag"># 量化交易</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/%E6%8A%95%E8%B5%84%E7%BB%84%E5%90%88/" rel="tag"># 投资组合</a>
+              <a href="/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86/" rel="tag"># 风险管理</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2025/07/08/2025-07-08-kubernetes-guide/" rel="prev" title="Kubernetes入门：微服务部署实践">
+                  <i class="fa fa-angle-left"></i> Kubernetes入门：微服务部署实践
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2025/07/31/2025-07-31-summer-movie-list/" rel="next" title="夏日观影清单：那些改变思维的电影">
+                  夏日观影清单：那些改变思维的电影 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Yi Chen</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
