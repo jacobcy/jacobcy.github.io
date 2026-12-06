@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://jacobcy.github.io/sitemap.xml
+Sitemap: https://blog.makucut.com/sitemap.xml
 
 # 禁止爬虫访问的路径
 

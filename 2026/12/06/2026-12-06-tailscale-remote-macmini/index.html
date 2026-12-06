@@ -20,17 +20,17 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"jacobcy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.makucut.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。  背景Mac mini 放在家里当服务器，人在外">
+    <meta name="description" content="写在前面：这是一份当时反复踩坑才跑通的方案，核心矛盾一句话——远程主机必须保留 TUN 网卡（sing-box &#x2F; Karing 的代理模式要给 gh、brew 等一大堆命令供网络），而 Tailscale 默认也要占 TUN，两个天生打架。解法是让 Tailscale 退到用户态，把 TUN 完整留给代理，SSH 照常。方案已于 2026-12 退役（原因见文末），但如果你还在用「本">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）">
-<meta property="og:url" content="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/index.html">
+<meta property="og:url" content="https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/index.html">
 <meta property="og:site_name" content="凉风有信">
-<meta property="og:description" content="写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。  背景Mac mini 放在家里当服务器，人在外">
+<meta property="og:description" content="写在前面：这是一份当时反复踩坑才跑通的方案，核心矛盾一句话——远程主机必须保留 TUN 网卡（sing-box &#x2F; Karing 的代理模式要给 gh、brew 等一大堆命令供网络），而 Tailscale 默认也要占 TUN，两个天生打架。解法是让 Tailscale 退到用户态，把 TUN 完整留给代理，SSH 照常。方案已于 2026-12 退役（原因见文末），但如果你还在用「本">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-06T13:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-06T14:37:54.122Z">
+<meta property="article:modified_time" content="2026-12-06T15:27:18.663Z">
 <meta property="article:author" content="Yi Chen">
 <meta property="article:tag" content="Tailscale">
 <meta property="article:tag" content="macOS">
@@ -39,10 +39,10 @@
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/">
+<link rel="canonical" href="https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/","path":"2026/12/06/2026-12-06-tailscale-remote-macmini/","title":"用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/","path":"2026/12/06/2026-12-06-tailscale-remote-macmini/","title":"用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案） | 凉风有信</title>
@@ -231,7 +231,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/">
+    <link itemprop="mainEntityOfPage" href="https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -261,7 +261,7 @@
       <span class="post-meta-item-text">发表于</span>
       
 
-      <time title="创建时间：2026-12-06 21:30:00 / 修改时间：22:37:54" itemprop="dateCreated datePublished" datetime="2026-12-06T21:30:00+08:00">2026-12-06</time>
+      <time title="创建时间：2026-12-06 21:30:00 / 修改时间：23:27:18" itemprop="dateCreated datePublished" datetime="2026-12-06T21:30:00+08:00">2026-12-06</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -283,10 +283,12 @@
     
     
     <div class="post-body" itemprop="articleBody"><blockquote>
-<p>写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。</p>
+<p>写在前面：这是一份当时反复踩坑才跑通的方案，核心矛盾一句话——<strong>远程主机必须保留 TUN 网卡（sing-box &#x2F; Karing 的代理模式要给 gh、brew 等一大堆命令供网络），而 Tailscale 默认也要占 TUN，两个天生打架</strong>。解法是让 Tailscale 退到用户态，把 TUN 完整留给代理，SSH 照常。方案已于 2026-12 退役（原因见文末），但如果你还在用「本地 agent 通过 Tailscale SSH 控制远程主机」且不能放弃代理 TUN 模式，这套东西依然很硬。</p>
 </blockquote>
-<h2><span id="背景">背景</span></h2><p>Mac mini 放在家里当服务器，人在外面时面临经典问题：没有公网 IP（或不想暴露端口）、frp 要多维护一台跳板、SSH 直连家庭宽带既麻烦又不安全。</p>
-<p>Tailscale（基于 WireGuard 的组网服务）解决了大半：两台设备登录同一账号，各自拿到一个 <code>100.x.y.z</code> 的内网 IP，中间打洞直连，流量端到端加密。配合 <code>tailscale up --ssh</code>，连 SSH 配置都省了。</p>
+<h2><span id="背景">背景</span></h2><p>早前的架构是：笔记本上跑本地 agent，让它通过 Tailscale SSH 连到家里的 Mac mini 执行任务。这里有个绕不开的矛盾——</p>
+<p>远程 Mac mini 是开发机，<code>gh</code>、<code>brew</code>、一大堆命令行工具都需要走代理才能正常工作，而它们依赖的是 <strong>TUN 网卡</strong>（sing-box &#x2F; Karing 的全局接管模式）。偏偏 Tailscale 默认也要创建自己的 TUN 网卡。<strong>两个都要 TUN，就打架</strong>：要么代理断，要么组网断。</p>
+<p>再加上 Mac mini 在家没有公网 IP（或不想暴露端口），frp 跳板又多一个维护点。Tailscale（基于 WireGuard 的组网）解决了连通性：同账号两台设备互通 <code>100.x.y.z</code> 内网 IP，打洞直连，端到端加密。</p>
+<p>所以整套方案的目标一句话：<strong>保留 TUN 网卡给代理，又能用 Tailscale SSH 直连远程主机。</strong></p>
 <h2><span id="一-基础安装">一、基础安装</span></h2><h3><span id="服务端mac-mini通过-ssh-操作">服务端（Mac mini，通过 SSH 操作）</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 普通用户身份安装</span></span><br><span class="line">brew update &amp;&amp; brew install tailscale</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建软链，让系统能找到命令</span></span><br><span class="line">sudo <span class="built_in">ln</span> -s /opt/homebrew/bin/tailscale /usr/local/bin/tailscale</span><br><span class="line">sudo <span class="built_in">ln</span> -s /opt/homebrew/sbin/tailscaled /usr/local/bin/tailscaled</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动拉起守护进程并登录（会输出一个 login.tailscale.com 链接，浏览器打开授权）</span></span><br><span class="line">sudo tailscaled &gt; /dev/null 2&gt;&amp;1 &amp;</span><br><span class="line">sudo tailscale up --accept-routes --ssh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 拿到 tailnet IP</span></span><br><span class="line">tailscale ip -4</span><br></pre></td></tr></table></figure>
 
 <h3><span id="客户端有界面的笔记本">客户端（有界面的笔记本）</span></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install --cask tailscale</span><br></pre></td></tr></table></figure>
@@ -327,8 +329,13 @@
 <li><strong>brew upgrade 会覆盖 plist</strong>：升级后检查一遍 LaunchDaemons 配置</li>
 <li><strong>ICMP 不支持</strong>：用户态模式的固有限制</li>
 </ol>
-<h2><span id="六-退役说明2026-12">六、退役说明（2026-12）</span></h2><p>现在我不再 SSH 上家里的机器了——Codex 桌面版可以直接对话操作 Mac mini，出门在外用微信指挥，agent 替我执行一切。Tailscale 这套「人手动连上去干活」的方案完成了使命。</p>
-<p>不过它没有完全退役：<code>tailscale serve</code> 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。<strong>工具没死，只是用法从「人用」变成了「agent 用」。</strong></p>
+<h2><span id="六-退役说明2026-12">六、退役说明（2026-12）</span></h2><p>这套方案今天正式退役。退役的原因：操作方式升级了。</p>
+<ul>
+<li>不走代理的场景：微信 → WorkBuddy 直接指挥家里的机器，不需要任何跳板</li>
+<li>走代理的场景：Codex 可以直接添加远程主机，和远程机器上的 agent 对话操作，本地 agent 不再需要经 Tailscale SSH 绕路</li>
+</ul>
+<p>我是在让 agent 整理 Obsidian 时翻到这批笔记的，顺手合并成了这篇留档。如果你还在用「本地 agent + Tailscale SSH」控制远程主机、又不能放弃 sing-box &#x2F; Karing 的 TUN 模式，这篇对你依然很硬——尤其是第二节，两个 TUN 网卡打架的完整解法都在里面。</p>
+<p>另外 <code>tailscale serve</code> 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。</p>
 
     </div>
 
@@ -346,7 +353,7 @@
   </li>
   <li class="post-copyright-link">
       <strong>本文链接：</strong>
-      <a href="https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/" title="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）">https://jacobcy.github.io/2026/12/06/2026-12-06-tailscale-remote-macmini/</a>
+      <a href="https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/" title="用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）">https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/</a>
   </li>
   <li class="post-copyright-license">
       <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！

@@ -634,6 +634,151 @@ vnpy - 国产量化框架
       </tags>
   </entry>
   <entry>
+    <title>Docker容器化实战：从开发到部署</title>
+    <url>/2025/04/08/2025-04-08-docker-practice-guide/</url>
+    <content><![CDATA[
+🐳 “Build once, run anywhere.”
+
+🤔 为什么需要Docker还记得2014年那个著名的梗吗？
+
+“在我的机器上能跑！”
+
+环境不一致导致的问题：
+
+开发环境OK，测试环境报错
+Python版本不同导致依赖冲突
+系统库缺失导致编译失败
+新同事环境配置花了一整天
+
+Docker解决了这一切。
+🎯 Docker核心概念镜像 vs 容器
+
+
+概念
+类比
+说明
+
+
+
+镜像（Image）
+类（Class）
+只读模板，包含应用和依赖
+
+
+容器（Container）
+对象（Object）
+镜像的运行实例
+
+
+仓库（Registry）
+GitHub
+存储和分发镜像的地方
+
+
+Dockerfile
+源代码
+定义镜像的构建步骤
+
+
+关键优势┌─────────────────────────────────────────┐│  传统部署                                  ││  App A → 需要 Python 3.9                  ││  App B → 需要 Python 3.11 ← 冲突！         ││  App C → 需要 Node 18                     │└─────────────────────────────────────────┘┌─────────────────────────────────────────┐│  Docker部署                               ││  ┌─────────┐ ┌─────────┐ ┌─────────┐     ││  │Container│ │Container│ │Container│     ││  │  App A  │ │  App B  │ │  App C  │     ││  │Python3.9│ │Python3.11│ │ Node 18 │     ││  └─────────┘ └─────────┘ └─────────┘     ││         互不干扰，独立运行                   │└─────────────────────────────────────────┘
+
+🚀 快速入门安装Docker# Ubuntu/Debiancurl -fsSL https://get.docker.com | shsudo usermod -aG docker $USER# macOSbrew install --cask docker# 验证安装docker --version
+
+第一个容器# 运行Hello Worlddocker run hello-world# 运行Nginxdocker run -d -p 8080:80 nginx# 访问 http://localhost:8080
+
+常用命令速查# 镜像管理docker pull ubuntu:22.04          # 拉取镜像docker images                      # 查看本地镜像docker rmi image_id               # 删除镜像# 容器管理docker ps                         # 运行中的容器docker ps -a                      # 所有容器docker run -d --name myapp nginx  # 后台运行docker stop myapp                 # 停止容器docker rm myapp                   # 删除容器docker exec -it myapp bash        # 进入容器# 其他docker logs myapp                 # 查看日志docker stats                      # 资源使用docker system prune               # 清理无用资源
+
+💡 实战：容器化Python Web应用场景一个Flask应用，需要：
+
+Python 3.11
+Redis缓存
+PostgreSQL数据库
+
+项目结构myapp/├── app/│   ├── __init__.py│   ├── routes.py│   └── models.py├── requirements.txt├── Dockerfile└── docker-compose.yml
+
+第一步：编写Dockerfile# 使用官方Python基础镜像FROM python:3.11-slim# 设置工作目录WORKDIR /app# 安装系统依赖RUN apt-get update &amp;&amp; apt-get install -y \    gcc \    postgresql-client \    &amp;&amp; rm -rf /var/lib/apt/lists/*# 复制依赖文件COPY requirements.txt .# 安装Python依赖RUN pip install --no-cache-dir -r requirements.txt# 复制应用代码COPY . .# 暴露端口EXPOSE 5000# 健康检查HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \    CMD curl -f http://localhost:5000/health || exit 1# 启动命令CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
+
+第二步：多阶段构建优化生产环境使用多阶段构建，减小镜像体积：
+# 构建阶段FROM python:3.11-slim as builderWORKDIR /app# 安装构建依赖RUN apt-get update &amp;&amp; apt-get install -y gcc# 安装Python依赖到虚拟环境RUN python -m venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;COPY requirements.txt .RUN pip install --no-cache-dir -r requirements.txt# 生产阶段FROM python:3.11-slimWORKDIR /app# 从构建阶段复制虚拟环境COPY --from=builder /opt/venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;# 只复制必要的代码COPY app/ ./app/# 使用非root用户运行RUN useradd -m -u 1000 appuser &amp;&amp; chown -R appuser:appuser /appUSER appuserEXPOSE 5000CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
+
+优化效果：
+
+原始镜像：1.2GB
+多阶段构建后：180MB
+构建时间：减少40%
+
+第三步：Docker Compose编排version: &#x27;3.8&#x27;services:  web:    build: .    ports:      - &quot;5000:5000&quot;    environment:      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp      - REDIS_URL=redis://redis:6379/0      - FLASK_ENV=production    depends_on:      - db      - redis    volumes:      - ./logs:/app/logs    restart: unless-stopped    networks:      - app-network  db:    image: postgres:15-alpine    environment:      - POSTGRES_USER=postgres      - POSTGRES_PASSWORD=password      - POSTGRES_DB=myapp    volumes:      - postgres_data:/var/lib/postgresql/data      - ./init.sql:/docker-entrypoint-initdb.d/init.sql    ports:      - &quot;5432:5432&quot;    restart: unless-stopped    networks:      - app-network  redis:    image: redis:7-alpine    volumes:      - redis_data:/data    restart: unless-stopped    networks:      - app-network  nginx:    image: nginx:alpine    ports:      - &quot;80:80&quot;      - &quot;443:443&quot;    volumes:      - ./nginx.conf:/etc/nginx/nginx.conf      - ./ssl:/etc/nginx/ssl    depends_on:      - web    restart: unless-stopped    networks:      - app-networkvolumes:  postgres_data:  redis_data:networks:  app-network:    driver: bridge
+
+第四步：运行# 构建并启动所有服务docker-compose up -d --build# 查看状态docker-compose ps# 查看日志docker-compose logs -f web# 扩展web服务到3个实例docker-compose up -d --scale web=3# 停止并清理docker-compose down -v
+
+🛠️ 生产环境最佳实践1. 镜像安全# 使用官方镜像，指定版本FROM python:3.11.6-slim-bookworm# 不要以root运行RUN useradd -m -u 1000 appuserUSER appuser# 扫描镜像漏洞docker scan myapp:latest
+
+2. 资源限制services:  web:    deploy:      resources:        limits:          cpus: &#x27;1&#x27;          memory: 512M        reservations:          cpus: &#x27;0.5&#x27;          memory: 256M
+
+3. 日志管理services:  web:    logging:      driver: &quot;json-file&quot;      options:        max-size: &quot;10m&quot;        max-file: &quot;3&quot;
+
+4. 健康检查HEALTHCHECK --interval=30s --timeout=3s \    CMD curl -f http://localhost:5000/health || exit 1
+
+🚀 CI&#x2F;CD集成GitHub Actions工作流name: Build and Deployon:  push:    branches: [ main ]jobs:  build:    runs-on: ubuntu-latest    steps:      - uses: actions/checkout@v3            - name: Set up Docker Buildx        uses: docker/setup-buildx-action@v2            - name: Login to Registry        uses: docker/login-action@v2        with:          registry: ghcr.io          username: $&#123;&#123; github.actor &#125;&#125;          password: $&#123;&#123; secrets.GITHUB_TOKEN &#125;&#125;            - name: Build and push        uses: docker/build-push-action@v4        with:          context: .          push: true          tags: |            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:latest            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:$&#123;&#123; github.sha &#125;&#125;          cache-from: type=gha          cache-to: type=gha,mode=max  deploy:    needs: build    runs-on: ubuntu-latest    steps:      - name: Deploy to server        uses: appleboy/ssh-action@master        with:          host: $&#123;&#123; secrets.HOST &#125;&#125;          username: $&#123;&#123; secrets.USERNAME &#125;&#125;          key: $&#123;&#123; secrets.SSH_KEY &#125;&#125;          script: |            cd /opt/myapp            docker-compose pull            docker-compose up -d            docker system prune -f
+
+📊 性能优化技巧1. 镜像分层优化# 好的做法：把不常变的层放在前面FROM python:3.11-slimWORKDIR /app# 依赖变化频率低，放前面COPY requirements.txt .RUN pip install -r requirements.txt# 代码变化频率高，放后面COPY . .
+
+2. 使用.dockerignore.git.gitignoreREADME.mdDockerfile.dockerignorenode_modules__pycache__*.pyc.env.vscode.idea
+
+3. 多架构构建docker buildx create --usedocker buildx build \  --platform linux/amd64,linux/arm64 \  -t myapp:latest \  --push .
+
+⚠️ 常见陷阱陷阱1：镜像体积过大问题：安装不必要的依赖
+解决：使用多阶段构建，只保留运行必需的依赖
+陷阱2：数据丢失问题：容器重启后数据消失
+解决：使用Volumes持久化数据
+陷阱3：时区问题问题：容器内时区不对
+解决：
+ENV TZ=Asia/ShanghaiRUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime &amp;&amp; echo $TZ &gt; /etc/timezone
+
+陷阱4：权限问题问题：容器内文件权限不对
+解决：确保宿主机和容器用户UID一致
+🎯 下一步学习进阶主题
+ Kubernetes编排
+ Docker Swarm集群
+ 服务网格（Istio）
+ 容器安全扫描
+ 监控和可观测性（Prometheus + Grafana）
+
+推荐资源
+Docker官方文档
+Dockerfile最佳实践
+Kubernetes官方教程
+
+
+💭 写在最后Docker彻底改变了我的开发和部署方式。
+以前部署一个新应用，需要：
+
+准备服务器环境
+安装各种依赖
+配置系统参数
+祈祷不出错
+
+现在只需要：
+docker-compose up -d
+
+容器化不是银弹，但它解决了很多实际问题。
+如果你还没开始使用Docker，我强烈建议现在就开始。它会让你的工作流顺畅很多。
+有任何问题，欢迎在评论区交流！🐳
+
+写于 2025年4月8日 | 容器化实践总结
+]]></content>
+      <categories>
+        <category>技术笔记</category>
+        <category>DevOps</category>
+      </categories>
+      <tags>
+        <tag>Docker</tag>
+        <tag>DevOps</tag>
+        <tag>容器化</tag>
+        <tag>CI/CD</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>2025年Q1书单：技术、哲学与科幻</title>
     <url>/2025/03/25/2025-03-25-q1-reading-list/</url>
     <content><![CDATA[
@@ -890,346 +1035,6 @@ Readwise：每日回顾高亮内容
         <tag>书单</tag>
         <tag>书评</tag>
         <tag>年度总结</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Docker容器化实战：从开发到部署</title>
-    <url>/2025/04/08/2025-04-08-docker-practice-guide/</url>
-    <content><![CDATA[
-🐳 “Build once, run anywhere.”
-
-🤔 为什么需要Docker还记得2014年那个著名的梗吗？
-
-“在我的机器上能跑！”
-
-环境不一致导致的问题：
-
-开发环境OK，测试环境报错
-Python版本不同导致依赖冲突
-系统库缺失导致编译失败
-新同事环境配置花了一整天
-
-Docker解决了这一切。
-🎯 Docker核心概念镜像 vs 容器
-
-
-概念
-类比
-说明
-
-
-
-镜像（Image）
-类（Class）
-只读模板，包含应用和依赖
-
-
-容器（Container）
-对象（Object）
-镜像的运行实例
-
-
-仓库（Registry）
-GitHub
-存储和分发镜像的地方
-
-
-Dockerfile
-源代码
-定义镜像的构建步骤
-
-
-关键优势┌─────────────────────────────────────────┐│  传统部署                                  ││  App A → 需要 Python 3.9                  ││  App B → 需要 Python 3.11 ← 冲突！         ││  App C → 需要 Node 18                     │└─────────────────────────────────────────┘┌─────────────────────────────────────────┐│  Docker部署                               ││  ┌─────────┐ ┌─────────┐ ┌─────────┐     ││  │Container│ │Container│ │Container│     ││  │  App A  │ │  App B  │ │  App C  │     ││  │Python3.9│ │Python3.11│ │ Node 18 │     ││  └─────────┘ └─────────┘ └─────────┘     ││         互不干扰，独立运行                   │└─────────────────────────────────────────┘
-
-🚀 快速入门安装Docker# Ubuntu/Debiancurl -fsSL https://get.docker.com | shsudo usermod -aG docker $USER# macOSbrew install --cask docker# 验证安装docker --version
-
-第一个容器# 运行Hello Worlddocker run hello-world# 运行Nginxdocker run -d -p 8080:80 nginx# 访问 http://localhost:8080
-
-常用命令速查# 镜像管理docker pull ubuntu:22.04          # 拉取镜像docker images                      # 查看本地镜像docker rmi image_id               # 删除镜像# 容器管理docker ps                         # 运行中的容器docker ps -a                      # 所有容器docker run -d --name myapp nginx  # 后台运行docker stop myapp                 # 停止容器docker rm myapp                   # 删除容器docker exec -it myapp bash        # 进入容器# 其他docker logs myapp                 # 查看日志docker stats                      # 资源使用docker system prune               # 清理无用资源
-
-💡 实战：容器化Python Web应用场景一个Flask应用，需要：
-
-Python 3.11
-Redis缓存
-PostgreSQL数据库
-
-项目结构myapp/├── app/│   ├── __init__.py│   ├── routes.py│   └── models.py├── requirements.txt├── Dockerfile└── docker-compose.yml
-
-第一步：编写Dockerfile# 使用官方Python基础镜像FROM python:3.11-slim# 设置工作目录WORKDIR /app# 安装系统依赖RUN apt-get update &amp;&amp; apt-get install -y \    gcc \    postgresql-client \    &amp;&amp; rm -rf /var/lib/apt/lists/*# 复制依赖文件COPY requirements.txt .# 安装Python依赖RUN pip install --no-cache-dir -r requirements.txt# 复制应用代码COPY . .# 暴露端口EXPOSE 5000# 健康检查HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \    CMD curl -f http://localhost:5000/health || exit 1# 启动命令CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
-
-第二步：多阶段构建优化生产环境使用多阶段构建，减小镜像体积：
-# 构建阶段FROM python:3.11-slim as builderWORKDIR /app# 安装构建依赖RUN apt-get update &amp;&amp; apt-get install -y gcc# 安装Python依赖到虚拟环境RUN python -m venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;COPY requirements.txt .RUN pip install --no-cache-dir -r requirements.txt# 生产阶段FROM python:3.11-slimWORKDIR /app# 从构建阶段复制虚拟环境COPY --from=builder /opt/venv /opt/venvENV PATH=&quot;/opt/venv/bin:$PATH&quot;# 只复制必要的代码COPY app/ ./app/# 使用非root用户运行RUN useradd -m -u 1000 appuser &amp;&amp; chown -R appuser:appuser /appUSER appuserEXPOSE 5000CMD [&quot;gunicorn&quot;, &quot;-w&quot;, &quot;4&quot;, &quot;-b&quot;, &quot;0.0.0.0:5000&quot;, &quot;app:app&quot;]
-
-优化效果：
-
-原始镜像：1.2GB
-多阶段构建后：180MB
-构建时间：减少40%
-
-第三步：Docker Compose编排version: &#x27;3.8&#x27;services:  web:    build: .    ports:      - &quot;5000:5000&quot;    environment:      - DATABASE_URL=postgresql://postgres:password@db:5432/myapp      - REDIS_URL=redis://redis:6379/0      - FLASK_ENV=production    depends_on:      - db      - redis    volumes:      - ./logs:/app/logs    restart: unless-stopped    networks:      - app-network  db:    image: postgres:15-alpine    environment:      - POSTGRES_USER=postgres      - POSTGRES_PASSWORD=password      - POSTGRES_DB=myapp    volumes:      - postgres_data:/var/lib/postgresql/data      - ./init.sql:/docker-entrypoint-initdb.d/init.sql    ports:      - &quot;5432:5432&quot;    restart: unless-stopped    networks:      - app-network  redis:    image: redis:7-alpine    volumes:      - redis_data:/data    restart: unless-stopped    networks:      - app-network  nginx:    image: nginx:alpine    ports:      - &quot;80:80&quot;      - &quot;443:443&quot;    volumes:      - ./nginx.conf:/etc/nginx/nginx.conf      - ./ssl:/etc/nginx/ssl    depends_on:      - web    restart: unless-stopped    networks:      - app-networkvolumes:  postgres_data:  redis_data:networks:  app-network:    driver: bridge
-
-第四步：运行# 构建并启动所有服务docker-compose up -d --build# 查看状态docker-compose ps# 查看日志docker-compose logs -f web# 扩展web服务到3个实例docker-compose up -d --scale web=3# 停止并清理docker-compose down -v
-
-🛠️ 生产环境最佳实践1. 镜像安全# 使用官方镜像，指定版本FROM python:3.11.6-slim-bookworm# 不要以root运行RUN useradd -m -u 1000 appuserUSER appuser# 扫描镜像漏洞docker scan myapp:latest
-
-2. 资源限制services:  web:    deploy:      resources:        limits:          cpus: &#x27;1&#x27;          memory: 512M        reservations:          cpus: &#x27;0.5&#x27;          memory: 256M
-
-3. 日志管理services:  web:    logging:      driver: &quot;json-file&quot;      options:        max-size: &quot;10m&quot;        max-file: &quot;3&quot;
-
-4. 健康检查HEALTHCHECK --interval=30s --timeout=3s \    CMD curl -f http://localhost:5000/health || exit 1
-
-🚀 CI&#x2F;CD集成GitHub Actions工作流name: Build and Deployon:  push:    branches: [ main ]jobs:  build:    runs-on: ubuntu-latest    steps:      - uses: actions/checkout@v3            - name: Set up Docker Buildx        uses: docker/setup-buildx-action@v2            - name: Login to Registry        uses: docker/login-action@v2        with:          registry: ghcr.io          username: $&#123;&#123; github.actor &#125;&#125;          password: $&#123;&#123; secrets.GITHUB_TOKEN &#125;&#125;            - name: Build and push        uses: docker/build-push-action@v4        with:          context: .          push: true          tags: |            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:latest            ghcr.io/$&#123;&#123; github.repository &#125;&#125;:$&#123;&#123; github.sha &#125;&#125;          cache-from: type=gha          cache-to: type=gha,mode=max  deploy:    needs: build    runs-on: ubuntu-latest    steps:      - name: Deploy to server        uses: appleboy/ssh-action@master        with:          host: $&#123;&#123; secrets.HOST &#125;&#125;          username: $&#123;&#123; secrets.USERNAME &#125;&#125;          key: $&#123;&#123; secrets.SSH_KEY &#125;&#125;          script: |            cd /opt/myapp            docker-compose pull            docker-compose up -d            docker system prune -f
-
-📊 性能优化技巧1. 镜像分层优化# 好的做法：把不常变的层放在前面FROM python:3.11-slimWORKDIR /app# 依赖变化频率低，放前面COPY requirements.txt .RUN pip install -r requirements.txt# 代码变化频率高，放后面COPY . .
-
-2. 使用.dockerignore.git.gitignoreREADME.mdDockerfile.dockerignorenode_modules__pycache__*.pyc.env.vscode.idea
-
-3. 多架构构建docker buildx create --usedocker buildx build \  --platform linux/amd64,linux/arm64 \  -t myapp:latest \  --push .
-
-⚠️ 常见陷阱陷阱1：镜像体积过大问题：安装不必要的依赖
-解决：使用多阶段构建，只保留运行必需的依赖
-陷阱2：数据丢失问题：容器重启后数据消失
-解决：使用Volumes持久化数据
-陷阱3：时区问题问题：容器内时区不对
-解决：
-ENV TZ=Asia/ShanghaiRUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime &amp;&amp; echo $TZ &gt; /etc/timezone
-
-陷阱4：权限问题问题：容器内文件权限不对
-解决：确保宿主机和容器用户UID一致
-🎯 下一步学习进阶主题
- Kubernetes编排
- Docker Swarm集群
- 服务网格（Istio）
- 容器安全扫描
- 监控和可观测性（Prometheus + Grafana）
-
-推荐资源
-Docker官方文档
-Dockerfile最佳实践
-Kubernetes官方教程
-
-
-💭 写在最后Docker彻底改变了我的开发和部署方式。
-以前部署一个新应用，需要：
-
-准备服务器环境
-安装各种依赖
-配置系统参数
-祈祷不出错
-
-现在只需要：
-docker-compose up -d
-
-容器化不是银弹，但它解决了很多实际问题。
-如果你还没开始使用Docker，我强烈建议现在就开始。它会让你的工作流顺畅很多。
-有任何问题，欢迎在评论区交流！🐳
-
-写于 2025年4月8日 | 容器化实践总结
-]]></content>
-      <categories>
-        <category>技术笔记</category>
-        <category>DevOps</category>
-      </categories>
-      <tags>
-        <tag>Docker</tag>
-        <tag>DevOps</tag>
-        <tag>容器化</tag>
-        <tag>CI/CD</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>比特币减半前夜：一个技术人的思考</title>
-    <url>/2025/04/22/2025-04-22-bitcoin-halving-thoughts/</url>
-    <content><![CDATA[
-₿ “在怀疑中上涨，在狂热中下跌。”
-
-🎯 写在2024年4月减半前2024年4月，比特币将迎来第4次减半。
-作为一个2020年入场的”老韭菜”，我想记录一下此时此刻的思考。
-免责声明：本文不构成投资建议，只是个人观察和思考。加密货币波动极大，投资需谨慎。
-📉 减半是什么简单解释比特币网络每产生210,000个区块（约4年），区块奖励就会减半。
-2009年：每个区块奖励 50 BTC2012年减半：25 BTC2016年减半：12.5 BTC2020年减半：6.25 BTC2024年减半：3.125 BTC ← 即将到来
-
-为什么设计减半模拟黄金稀缺性：
-
-黄金越挖越少，开采成本越来越高
-比特币通过减半，人为制造稀缺
-
-控制通胀：
-
-比特币总量上限2100万枚
-减半让新增供给逐渐减少
-最终实现通缩模型
-
-📊 历史减半回顾前三次减半表现
-
-
-减半时间
-减半前价格
-减半后最高价
-达到时间
-涨幅
-
-
-
-2012.11
-$12
-$1,163
-2013.11
-96x
-
-
-2016.7
-$650
-$19,783
-2017.12
-30x
-
-
-2020.5
-$8,700
-$69,000
-2021.11
-8x
-
-
-历史规律减半后的周期：
-
-减半前3-6个月：开始炒作，价格上涨
-减半后：短期震荡，市场消化
-减半后12-18个月：牛市到来，创历史新高
-新高后：大幅回调，进入熊市
-
-为什么？
-供需关系：减半&#x3D;供给减少50%，如果需求不变，价格理应上涨。
-🧠 技术人的视角1. 技术分析当前技术形态（2024年4月）：
-
-长期趋势：200周均线持续向上，大方向没变
-减半周期：按照历史规律，2024年底-2025年可能迎来牛市
-阻力位：前高$69,000是重要心理关口
-支撑位：$40,000-$45,000区域有较强支撑
-
-链上数据：
-
-长期持有者（&gt;1年）持仓比例处于高位，说明抛压不大
-交易所余额持续下降，说明资金在流向冷钱包
-算力创历史新高，网络安全度增强
-
-2. 基本面分析供给端：
-
-减半后日新增BTC从900枚降至450枚
-按$60,000计算，日新增抛压从$5400万降至$2700万
-
-需求端：
-
-现货比特币ETF通过（2024年1月），机构资金入场
-MicroStrategy等上市公司持续买入
-全球通胀背景下，”数字黄金”叙事强化
-
-宏观环境：
-
-美联储降息预期（2024年下半年）
-全球地缘风险增加，避险需求上升
-美元债务规模持续扩大，法币信用受质疑
-
-3. 风险因素⚠️ 必须警惕的风险：
-
-监管风险：各国政策不确定性
-技术风险：量子计算威胁（长期）
-竞争风险：其他加密货币（ETH、SOL等）的竞争
-黑天鹅：交易所暴雷、重大漏洞等
-市场情绪：贪婪指数过高时的回调
-
-💰 我的投资策略核心原则
-只用闲钱投资：不借贷、不杠杆
-长期持有：至少4年一个周期
-定投为主：不择时，平滑成本
-资产配置：BTC占加密资产的60-70%
-
-具体策略定投计划：
-每周定投金额：工资的5%买入时机：不看价格，固定时间买入卖出时机：牛市顶峰时分批卖出（见好就收）
-
-仓位管理：
-
-熊市底部：逐步加仓至目标仓位
-牛市顶部：分批减仓，保留底仓
-震荡市：持有不动
-
-减半前后操作：
-
-减半前：维持定投，不追涨
-减半后：继续定投，等待牛市
-牛市中：分批止盈，不贪心
-
-心态管理避免的陷阱：
-
-❌ FOMO（害怕错过）追高
-❌ 恐慌割肉
-❌ 杠杆合约
-❌ All in单一资产
-
-保持的心态：
-
-✅ 买在无人问津时，卖在人声鼎沸处
-✅ 波动是正常的，关注长期趋势
-✅ 永远不要投入输不起的钱
-
-🔮 未来展望乐观情景（概率30%）
-机构持续入场，ETF资金流入加速
-美联储降息，流动性宽松
-BTC突破前高，2025年达到$150,000-$200,000
-
-中性情景（概率50%）
-按部就班完成减半周期
-2024年底-2025年出现牛市，但幅度不如前几次
-BTC达到$100,000-$150,000
-
-悲观情景（概率20%）
-出现重大监管利空或黑天鹅事件
-牛市推迟或幅度有限
-BTC在$30,000-$60,000区间震荡
-
-📚 学习资源推荐书籍
-《比特币标准》 - Saifedean Ammous
-《精通比特币》 - Andreas Antonopoulos
-
-网站&#x2F;工具
-CoinMarketCap - 行情数据
-Glassnode - 链上数据分析
-Fear &amp; Greed Index - 情绪指标
-
-播客
-What Bitcoin Did
-The Pomp Podcast
-
-💭 写在最后作为一个技术人，我喜欢比特币的原因很简单：
-它是一个基于数学和密码学的去中心化系统，不依赖任何中心化权威。
-减半机制、共识算法、工作量证明——这些都是精妙的系统设计。
-当然，价格只是表象，背后是供需、情绪、宏观等多重因素的博弈。
-
-“投资是认知的变现。”
-
-在减半这个特殊时间点，我选择继续定投、长期持有。
-不是因为我确定会涨，而是因为：
-
-我相信比特币的长期价值
-我做好了长期持有的准备
-我投入的是输得起的钱
-
-4年后回看这篇文字，不知道会是什么感受。
-拭目以待。₿
-
-风险提示：加密货币波动极大，本文不构成投资建议。请根据自己的风险承受能力谨慎决策。
-
-写于 2025年4月22日 | 比特币第4次减半前夕
-]]></content>
-      <categories>
-        <category>投资笔记</category>
-      </categories>
-      <tags>
-        <tag>比特币</tag>
-        <tag>加密货币</tag>
-        <tag>投资思考</tag>
-        <tag>区块链</tag>
       </tags>
   </entry>
   <entry>
@@ -2851,6 +2656,201 @@ REITs
       </tags>
   </entry>
   <entry>
+    <title>比特币减半前夜：一个技术人的思考</title>
+    <url>/2025/04/22/2025-04-22-bitcoin-halving-thoughts/</url>
+    <content><![CDATA[
+₿ “在怀疑中上涨，在狂热中下跌。”
+
+🎯 写在2024年4月减半前2024年4月，比特币将迎来第4次减半。
+作为一个2020年入场的”老韭菜”，我想记录一下此时此刻的思考。
+免责声明：本文不构成投资建议，只是个人观察和思考。加密货币波动极大，投资需谨慎。
+📉 减半是什么简单解释比特币网络每产生210,000个区块（约4年），区块奖励就会减半。
+2009年：每个区块奖励 50 BTC2012年减半：25 BTC2016年减半：12.5 BTC2020年减半：6.25 BTC2024年减半：3.125 BTC ← 即将到来
+
+为什么设计减半模拟黄金稀缺性：
+
+黄金越挖越少，开采成本越来越高
+比特币通过减半，人为制造稀缺
+
+控制通胀：
+
+比特币总量上限2100万枚
+减半让新增供给逐渐减少
+最终实现通缩模型
+
+📊 历史减半回顾前三次减半表现
+
+
+减半时间
+减半前价格
+减半后最高价
+达到时间
+涨幅
+
+
+
+2012.11
+$12
+$1,163
+2013.11
+96x
+
+
+2016.7
+$650
+$19,783
+2017.12
+30x
+
+
+2020.5
+$8,700
+$69,000
+2021.11
+8x
+
+
+历史规律减半后的周期：
+
+减半前3-6个月：开始炒作，价格上涨
+减半后：短期震荡，市场消化
+减半后12-18个月：牛市到来，创历史新高
+新高后：大幅回调，进入熊市
+
+为什么？
+供需关系：减半&#x3D;供给减少50%，如果需求不变，价格理应上涨。
+🧠 技术人的视角1. 技术分析当前技术形态（2024年4月）：
+
+长期趋势：200周均线持续向上，大方向没变
+减半周期：按照历史规律，2024年底-2025年可能迎来牛市
+阻力位：前高$69,000是重要心理关口
+支撑位：$40,000-$45,000区域有较强支撑
+
+链上数据：
+
+长期持有者（&gt;1年）持仓比例处于高位，说明抛压不大
+交易所余额持续下降，说明资金在流向冷钱包
+算力创历史新高，网络安全度增强
+
+2. 基本面分析供给端：
+
+减半后日新增BTC从900枚降至450枚
+按$60,000计算，日新增抛压从$5400万降至$2700万
+
+需求端：
+
+现货比特币ETF通过（2024年1月），机构资金入场
+MicroStrategy等上市公司持续买入
+全球通胀背景下，”数字黄金”叙事强化
+
+宏观环境：
+
+美联储降息预期（2024年下半年）
+全球地缘风险增加，避险需求上升
+美元债务规模持续扩大，法币信用受质疑
+
+3. 风险因素⚠️ 必须警惕的风险：
+
+监管风险：各国政策不确定性
+技术风险：量子计算威胁（长期）
+竞争风险：其他加密货币（ETH、SOL等）的竞争
+黑天鹅：交易所暴雷、重大漏洞等
+市场情绪：贪婪指数过高时的回调
+
+💰 我的投资策略核心原则
+只用闲钱投资：不借贷、不杠杆
+长期持有：至少4年一个周期
+定投为主：不择时，平滑成本
+资产配置：BTC占加密资产的60-70%
+
+具体策略定投计划：
+每周定投金额：工资的5%买入时机：不看价格，固定时间买入卖出时机：牛市顶峰时分批卖出（见好就收）
+
+仓位管理：
+
+熊市底部：逐步加仓至目标仓位
+牛市顶部：分批减仓，保留底仓
+震荡市：持有不动
+
+减半前后操作：
+
+减半前：维持定投，不追涨
+减半后：继续定投，等待牛市
+牛市中：分批止盈，不贪心
+
+心态管理避免的陷阱：
+
+❌ FOMO（害怕错过）追高
+❌ 恐慌割肉
+❌ 杠杆合约
+❌ All in单一资产
+
+保持的心态：
+
+✅ 买在无人问津时，卖在人声鼎沸处
+✅ 波动是正常的，关注长期趋势
+✅ 永远不要投入输不起的钱
+
+🔮 未来展望乐观情景（概率30%）
+机构持续入场，ETF资金流入加速
+美联储降息，流动性宽松
+BTC突破前高，2025年达到$150,000-$200,000
+
+中性情景（概率50%）
+按部就班完成减半周期
+2024年底-2025年出现牛市，但幅度不如前几次
+BTC达到$100,000-$150,000
+
+悲观情景（概率20%）
+出现重大监管利空或黑天鹅事件
+牛市推迟或幅度有限
+BTC在$30,000-$60,000区间震荡
+
+📚 学习资源推荐书籍
+《比特币标准》 - Saifedean Ammous
+《精通比特币》 - Andreas Antonopoulos
+
+网站&#x2F;工具
+CoinMarketCap - 行情数据
+Glassnode - 链上数据分析
+Fear &amp; Greed Index - 情绪指标
+
+播客
+What Bitcoin Did
+The Pomp Podcast
+
+💭 写在最后作为一个技术人，我喜欢比特币的原因很简单：
+它是一个基于数学和密码学的去中心化系统，不依赖任何中心化权威。
+减半机制、共识算法、工作量证明——这些都是精妙的系统设计。
+当然，价格只是表象，背后是供需、情绪、宏观等多重因素的博弈。
+
+“投资是认知的变现。”
+
+在减半这个特殊时间点，我选择继续定投、长期持有。
+不是因为我确定会涨，而是因为：
+
+我相信比特币的长期价值
+我做好了长期持有的准备
+我投入的是输得起的钱
+
+4年后回看这篇文字，不知道会是什么感受。
+拭目以待。₿
+
+风险提示：加密货币波动极大，本文不构成投资建议。请根据自己的风险承受能力谨慎决策。
+
+写于 2025年4月22日 | 比特币第4次减半前夕
+]]></content>
+      <categories>
+        <category>投资笔记</category>
+      </categories>
+      <tags>
+        <tag>比特币</tag>
+        <tag>加密货币</tag>
+        <tag>投资思考</tag>
+        <tag>区块链</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>夏日观影清单：那些改变思维的电影</title>
     <url>/2025/07/31/2025-07-31-summer-movie-list/</url>
     <content><![CDATA[
@@ -3327,377 +3327,6 @@ AI让写代码变快了，但决定写什么、怎么组织，仍然是人类的
       </tags>
   </entry>
   <entry>
-    <title>冷萃咖啡实验：时间带来的风味变化</title>
-    <url>/2025/08/22/2025-08-22-cold-brew-experiment/</url>
-    <content><![CDATA[
-☕ “时间是冷萃咖啡最重要的配方。”
-
-🌞 为什么夏天要做冷萃北京的夏天，热得让人不想喝热咖啡。
-但作为一个咖啡成瘾者，我不能没有咖啡因。
-冷萃咖啡完美解决了这个问题：
-
-✅ 冰凉爽口
-✅ 低酸度（对胃友好）
-✅ 制作简单（不需要专业设备）
-✅ 可以保存一周
-
-🧪 冷萃的科学冷萃 vs 热萃
-
-
-维度
-冷萃
-热萃（手冲）
-
-
-
-水温
-0-5°C
-90-96°C
-
-
-时间
-12-24小时
-2-4分钟
-
-
-酸度
-低
-高
-
-
-苦味
-低
-中等
-
-
-咖啡因
-高
-中等
-
-
-风味
-甜感突出，醇厚
-层次丰富，明亮
-
-
-为什么冷萃更甜、更少酸？化学原理：
-
-高温会萃取出更多酸性物质和苦味物质
-低温只萃取出易溶的甜味物质
-长时间弥补了温度不足
-
-📋 实验设计变量控制为了找出最佳冷萃配方，我设计了对比实验：
-固定变量：
-
-豆子：埃塞俄比亚 耶加雪菲 G1（日晒）
-水：农夫山泉（室温）
-容器：密封玻璃罐
-
-变化变量：
-
-萃取时间：12h &#x2F; 18h &#x2F; 24h
-粉水比：1:8 &#x2F; 1:12 &#x2F; 1:15
-研磨度：粗研磨 &#x2F; 中研磨
-
-实验组设置
-
-
-编号
-研磨度
-粉水比
-时间
-预期
-
-
-
-A1
-粗
-1:12
-12h
-清淡
-
-
-A2
-粗
-1:12
-18h
-标准
-
-
-A3
-粗
-1:12
-24h
-浓郁
-
-
-B1
-粗
-1:8
-18h
-超浓
-
-
-B2
-粗
-1:15
-18h
-清淡
-
-
-C1
-中
-1:12
-18h
-对比研磨度
-
-
-🔬 实验过程记录Day 1：准备下午6点，开始制作6组样品。
-研磨度对比：
-粗研磨：海盐颗粒大小（适合法压壶）中研磨：砂糖颗粒大小（适合手冲）观察：冷萃一般推荐粗研磨，避免过萃
-
-制作过程：
-
-称量咖啡粉
-倒入常温水
-搅拌确保粉水接触
-密封放入冰箱
-记录开始时间
-
-Day 2：品鉴中午12点（18小时后），取出A2、B1、B2、C1四组。
-过滤：
-
-先用筛网过滤大颗粒
-再用滤纸（V60）细过滤
-得到澄清的冷萃液
-
-品鉴方式：
-
-纯饮（不加水不加冰）
-记录风味笔记
-对比打分
-
-实验结果A组：时间对比
-
-
-样品
-时间
-风味表现
-评分
-
-
-
-A1
-12h
-清甜，但有点水，层次感不足
-7&#x2F;10
-
-
-A2
-18h
-酸甜平衡，醇厚适中
-8.5&#x2F;10
-
-
-A3
-24h
-浓郁，略带苦味，回甘强
-7.5&#x2F;10
-
-
-结论：18小时是最佳萃取时间。
-B组：粉水比对比
-
-
-样品
-比例
-风味表现
-评分
-
-
-
-B1
-1:8
-超浓，需要稀释，适合加奶
-7&#x2F;10
-
-
-A2
-1:12
-适中，可以直接饮用
-8.5&#x2F;10
-
-
-B2
-1:15
-偏淡，需要减少加冰量
-7&#x2F;10
-
-
-结论：1:12的粉水比最适合直接饮用。
-C组：研磨度对比
-
-
-样品
-研磨度
-风味表现
-评分
-
-
-
-A2
-粗研磨
-干净，甜感突出
-8.5&#x2F;10
-
-
-C1
-中研磨
-略浑浊，有些过萃的苦味
-6.5&#x2F;10
-
-
-结论：冷萃一定要用粗研磨。
-🏆 最佳配方推荐配方（居家版）豆子: 埃塞俄比亚 耶加雪菲（浅烘/中浅烘）研磨度: 粗研磨（海盐颗粒）粉水比: 1:12水温: 常温水或冰水时间: 18小时储存: 冰箱冷藏保质期: 7天
-
-制作步骤Step 1: 准备- 玻璃密封罐（1L容量）- 厨房秤- 粗研磨咖啡粉 80g- 常温水 960mlStep 2: 混合- 倒入咖啡粉- 倒入水- 轻轻搅拌，确保粉水接触- 盖紧盖子Step 3: 萃取- 放入冰箱- 等待18小时- 期间可以轻轻摇晃1-2次Step 4: 过滤- 先用金属滤网过滤- 再用滤纸过滤（可选）- 得到澄清的冷萃液Step 5: 储存- 装入干净瓶子- 冰箱冷藏保存- 7天内喝完
-
-饮用方式方式1：直饮
-冷萃液 + 冰块特点：最纯粹的风味
-
-方式2：加奶
-冷萃液 : 牛奶 = 1:1特点：像咖啡冰淇淋的味道
-
-方式3：气泡冷萃
-冷萃液 + 气泡水 + 冰块 + 柠檬片特点：夏日清爽感max
-
-🎯 进阶实验实验1：不同产区的冷萃假设：不同产区的豆子，冷萃表现不同。
-实验组：
-
-非洲豆（耶加雪菲）- 预期：花香、果香
-南美豆（哥伦比亚）- 预期：坚果、巧克力
-亚洲豆（曼特宁）- 预期：草本、醇厚
-
-结果：
-
-耶加雪菲：花香明显，酸甜平衡 ✅
-哥伦比亚：坚果味浓，适合做奶萃
-曼特宁：太苦，不适合冷萃 ❌
-
-结论：冷萃适合浅烘、中烘的豆子，深烘豆会太苦。
-实验2：二次萃取问题：用过的咖啡粉还能再萃一次吗？
-方法：第一次过滤后，加一半的水量，再萃12小时。
-结果：
-
-风味：比第一次淡很多
-建议：可以用来做咖啡冻或烘焙，不建议直饮
-
-实验3：室温 vs 冰箱问题：室温萃取和冰箱萃取有区别吗？
-方法：同样配方，一组室温（25°C），一组冰箱（4°C）。
-结果：
-
-室温（8小时）≈ 冰箱（18小时）
-室温风味更复杂，但容易发酵变质
-建议：还是冰箱安全
-
-💡 冷萃的妙用1. 咖啡冰块方法：冷萃液倒入冰格，冷冻。
-用途：加到牛奶或普通咖啡中，不会稀释。
-2. 咖啡糖浆方法：冷萃液 + 糖（1:1），小火煮至糖融化。
-用途：调酒、甜品、咖啡调味。
-3. 咖啡奶冻方法：
-冷萃液 200ml牛奶 200ml吉利丁粉 10g糖 20g混合加热，倒入容器，冷藏凝固
-
-口感：像咖啡味的布丁，夏日甜品。
-4. 咖啡冰淇淋方法：
-冷萃液 100ml淡奶油 200ml炼乳 50g混合打发，冷冻，每2小时搅拌一次
-
-口感：绵密，咖啡香浓郁。
-⚠️ 常见失败原因失败1：太苦原因：
-
-研磨太细
-萃取时间太长
-用了深烘豆
-
-解决：用粗研磨、缩短时间、换浅烘豆。
-失败2：太淡原因：
-
-粉水比太低
-时间太短
-研磨太粗
-
-解决：增加粉量、延长时间、调细研磨。
-失败3：发酵味原因：
-
-萃取时间超过48小时
-室温萃取太久
-容器不干净
-
-解决：冰箱萃取、24小时内过滤、容器消毒。
-失败4：浑浊原因：
-
-过滤不充分
-研磨太细
-细粉太多
-
-解决：用滤纸二次过滤、换粗研磨、筛细粉。
-📊 成本计算自制 vs 购买
-
-
-项目
-自制（1L）
-星巴克（1L）
-精品店（1L）
-
-
-
-成本
-15-20元
-80-100元
-120-150元
-
-
-豆子
-80g × 0.2元&#x2F;g
--
--
-
-
-时间
-20分钟
-5分钟
-5分钟
-
-
-结论：自制性价比极高，适合经常喝的人。
-🎯 下阶段实验计划
- 氮气冷萃（加氮气瓶）
- 不同水质对比（矿泉水、纯净水、过滤水）
- 厌氧发酵豆的冷萃表现
- 冷萃浓缩液的长期保存
-
-
-💭 写在最后冷萃咖啡让我体会到了时间的力量。
-不需要复杂的设备，不需要高超的技术，只需要等待。
-18小时，水慢慢渗透咖啡粉，萃取出最纯粹的甜味。
-
-“好的咖啡需要等待，好的事情也是。”
-
-这个夏天，尝试做一次冷萃吧。
-你会发现，时间是最好的咖啡师。☕
-
-写于 2025年8月22日 | 冷萃实验第5次
-]]></content>
-      <categories>
-        <category>生活随笔</category>
-      </categories>
-      <tags>
-        <tag>咖啡</tag>
-        <tag>冷萃咖啡</tag>
-        <tag>夏日饮品</tag>
-        <tag>咖啡实验</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>用Python做数据分析：Pandas实战指南</title>
     <url>/2025/09/05/2025-09-05-pandas-data-analysis/</url>
     <content><![CDATA[
@@ -4085,6 +3714,377 @@ Kindle + 纸质书交替
         <tag>生活方式</tag>
         <tag>晨间仪式</tag>
         <tag>效率</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>冷萃咖啡实验：时间带来的风味变化</title>
+    <url>/2025/08/22/2025-08-22-cold-brew-experiment/</url>
+    <content><![CDATA[
+☕ “时间是冷萃咖啡最重要的配方。”
+
+🌞 为什么夏天要做冷萃北京的夏天，热得让人不想喝热咖啡。
+但作为一个咖啡成瘾者，我不能没有咖啡因。
+冷萃咖啡完美解决了这个问题：
+
+✅ 冰凉爽口
+✅ 低酸度（对胃友好）
+✅ 制作简单（不需要专业设备）
+✅ 可以保存一周
+
+🧪 冷萃的科学冷萃 vs 热萃
+
+
+维度
+冷萃
+热萃（手冲）
+
+
+
+水温
+0-5°C
+90-96°C
+
+
+时间
+12-24小时
+2-4分钟
+
+
+酸度
+低
+高
+
+
+苦味
+低
+中等
+
+
+咖啡因
+高
+中等
+
+
+风味
+甜感突出，醇厚
+层次丰富，明亮
+
+
+为什么冷萃更甜、更少酸？化学原理：
+
+高温会萃取出更多酸性物质和苦味物质
+低温只萃取出易溶的甜味物质
+长时间弥补了温度不足
+
+📋 实验设计变量控制为了找出最佳冷萃配方，我设计了对比实验：
+固定变量：
+
+豆子：埃塞俄比亚 耶加雪菲 G1（日晒）
+水：农夫山泉（室温）
+容器：密封玻璃罐
+
+变化变量：
+
+萃取时间：12h &#x2F; 18h &#x2F; 24h
+粉水比：1:8 &#x2F; 1:12 &#x2F; 1:15
+研磨度：粗研磨 &#x2F; 中研磨
+
+实验组设置
+
+
+编号
+研磨度
+粉水比
+时间
+预期
+
+
+
+A1
+粗
+1:12
+12h
+清淡
+
+
+A2
+粗
+1:12
+18h
+标准
+
+
+A3
+粗
+1:12
+24h
+浓郁
+
+
+B1
+粗
+1:8
+18h
+超浓
+
+
+B2
+粗
+1:15
+18h
+清淡
+
+
+C1
+中
+1:12
+18h
+对比研磨度
+
+
+🔬 实验过程记录Day 1：准备下午6点，开始制作6组样品。
+研磨度对比：
+粗研磨：海盐颗粒大小（适合法压壶）中研磨：砂糖颗粒大小（适合手冲）观察：冷萃一般推荐粗研磨，避免过萃
+
+制作过程：
+
+称量咖啡粉
+倒入常温水
+搅拌确保粉水接触
+密封放入冰箱
+记录开始时间
+
+Day 2：品鉴中午12点（18小时后），取出A2、B1、B2、C1四组。
+过滤：
+
+先用筛网过滤大颗粒
+再用滤纸（V60）细过滤
+得到澄清的冷萃液
+
+品鉴方式：
+
+纯饮（不加水不加冰）
+记录风味笔记
+对比打分
+
+实验结果A组：时间对比
+
+
+样品
+时间
+风味表现
+评分
+
+
+
+A1
+12h
+清甜，但有点水，层次感不足
+7&#x2F;10
+
+
+A2
+18h
+酸甜平衡，醇厚适中
+8.5&#x2F;10
+
+
+A3
+24h
+浓郁，略带苦味，回甘强
+7.5&#x2F;10
+
+
+结论：18小时是最佳萃取时间。
+B组：粉水比对比
+
+
+样品
+比例
+风味表现
+评分
+
+
+
+B1
+1:8
+超浓，需要稀释，适合加奶
+7&#x2F;10
+
+
+A2
+1:12
+适中，可以直接饮用
+8.5&#x2F;10
+
+
+B2
+1:15
+偏淡，需要减少加冰量
+7&#x2F;10
+
+
+结论：1:12的粉水比最适合直接饮用。
+C组：研磨度对比
+
+
+样品
+研磨度
+风味表现
+评分
+
+
+
+A2
+粗研磨
+干净，甜感突出
+8.5&#x2F;10
+
+
+C1
+中研磨
+略浑浊，有些过萃的苦味
+6.5&#x2F;10
+
+
+结论：冷萃一定要用粗研磨。
+🏆 最佳配方推荐配方（居家版）豆子: 埃塞俄比亚 耶加雪菲（浅烘/中浅烘）研磨度: 粗研磨（海盐颗粒）粉水比: 1:12水温: 常温水或冰水时间: 18小时储存: 冰箱冷藏保质期: 7天
+
+制作步骤Step 1: 准备- 玻璃密封罐（1L容量）- 厨房秤- 粗研磨咖啡粉 80g- 常温水 960mlStep 2: 混合- 倒入咖啡粉- 倒入水- 轻轻搅拌，确保粉水接触- 盖紧盖子Step 3: 萃取- 放入冰箱- 等待18小时- 期间可以轻轻摇晃1-2次Step 4: 过滤- 先用金属滤网过滤- 再用滤纸过滤（可选）- 得到澄清的冷萃液Step 5: 储存- 装入干净瓶子- 冰箱冷藏保存- 7天内喝完
+
+饮用方式方式1：直饮
+冷萃液 + 冰块特点：最纯粹的风味
+
+方式2：加奶
+冷萃液 : 牛奶 = 1:1特点：像咖啡冰淇淋的味道
+
+方式3：气泡冷萃
+冷萃液 + 气泡水 + 冰块 + 柠檬片特点：夏日清爽感max
+
+🎯 进阶实验实验1：不同产区的冷萃假设：不同产区的豆子，冷萃表现不同。
+实验组：
+
+非洲豆（耶加雪菲）- 预期：花香、果香
+南美豆（哥伦比亚）- 预期：坚果、巧克力
+亚洲豆（曼特宁）- 预期：草本、醇厚
+
+结果：
+
+耶加雪菲：花香明显，酸甜平衡 ✅
+哥伦比亚：坚果味浓，适合做奶萃
+曼特宁：太苦，不适合冷萃 ❌
+
+结论：冷萃适合浅烘、中烘的豆子，深烘豆会太苦。
+实验2：二次萃取问题：用过的咖啡粉还能再萃一次吗？
+方法：第一次过滤后，加一半的水量，再萃12小时。
+结果：
+
+风味：比第一次淡很多
+建议：可以用来做咖啡冻或烘焙，不建议直饮
+
+实验3：室温 vs 冰箱问题：室温萃取和冰箱萃取有区别吗？
+方法：同样配方，一组室温（25°C），一组冰箱（4°C）。
+结果：
+
+室温（8小时）≈ 冰箱（18小时）
+室温风味更复杂，但容易发酵变质
+建议：还是冰箱安全
+
+💡 冷萃的妙用1. 咖啡冰块方法：冷萃液倒入冰格，冷冻。
+用途：加到牛奶或普通咖啡中，不会稀释。
+2. 咖啡糖浆方法：冷萃液 + 糖（1:1），小火煮至糖融化。
+用途：调酒、甜品、咖啡调味。
+3. 咖啡奶冻方法：
+冷萃液 200ml牛奶 200ml吉利丁粉 10g糖 20g混合加热，倒入容器，冷藏凝固
+
+口感：像咖啡味的布丁，夏日甜品。
+4. 咖啡冰淇淋方法：
+冷萃液 100ml淡奶油 200ml炼乳 50g混合打发，冷冻，每2小时搅拌一次
+
+口感：绵密，咖啡香浓郁。
+⚠️ 常见失败原因失败1：太苦原因：
+
+研磨太细
+萃取时间太长
+用了深烘豆
+
+解决：用粗研磨、缩短时间、换浅烘豆。
+失败2：太淡原因：
+
+粉水比太低
+时间太短
+研磨太粗
+
+解决：增加粉量、延长时间、调细研磨。
+失败3：发酵味原因：
+
+萃取时间超过48小时
+室温萃取太久
+容器不干净
+
+解决：冰箱萃取、24小时内过滤、容器消毒。
+失败4：浑浊原因：
+
+过滤不充分
+研磨太细
+细粉太多
+
+解决：用滤纸二次过滤、换粗研磨、筛细粉。
+📊 成本计算自制 vs 购买
+
+
+项目
+自制（1L）
+星巴克（1L）
+精品店（1L）
+
+
+
+成本
+15-20元
+80-100元
+120-150元
+
+
+豆子
+80g × 0.2元&#x2F;g
+-
+-
+
+
+时间
+20分钟
+5分钟
+5分钟
+
+
+结论：自制性价比极高，适合经常喝的人。
+🎯 下阶段实验计划
+ 氮气冷萃（加氮气瓶）
+ 不同水质对比（矿泉水、纯净水、过滤水）
+ 厌氧发酵豆的冷萃表现
+ 冷萃浓缩液的长期保存
+
+
+💭 写在最后冷萃咖啡让我体会到了时间的力量。
+不需要复杂的设备，不需要高超的技术，只需要等待。
+18小时，水慢慢渗透咖啡粉，萃取出最纯粹的甜味。
+
+“好的咖啡需要等待，好的事情也是。”
+
+这个夏天，尝试做一次冷萃吧。
+你会发现，时间是最好的咖啡师。☕
+
+写于 2025年8月22日 | 冷萃实验第5次
+]]></content>
+      <categories>
+        <category>生活随笔</category>
+      </categories>
+      <tags>
+        <tag>咖啡</tag>
+        <tag>冷萃咖啡</tag>
+        <tag>夏日饮品</tag>
+        <tag>咖啡实验</tag>
       </tags>
   </entry>
   <entry>
@@ -5373,10 +5373,12 @@ Gzip 压缩率
     <title>用 Tailscale 把家里的 Mac mini 变成随身服务器（附代理共存方案）</title>
     <url>/2026/12/06/2026-12-06-tailscale-remote-macmini/</url>
     <content><![CDATA[
-写在前面：这是我早前远程使用家里 Mac mini 的完整方案，跑通用了很久。2026 年底我已经换成了 agent 直连方案（Codex 桌面直接操作 Mac mini、微信指挥家里干活），不再手动 SSH 上机器，这套方案正式退役。留档给有自建网关需求的朋友——尤其是想在外面安全访问家里 LiteLLM 这类 API 网关的场景，它依然好用。
+写在前面：这是一份当时反复踩坑才跑通的方案，核心矛盾一句话——远程主机必须保留 TUN 网卡（sing-box &#x2F; Karing 的代理模式要给 gh、brew 等一大堆命令供网络），而 Tailscale 默认也要占 TUN，两个天生打架。解法是让 Tailscale 退到用户态，把 TUN 完整留给代理，SSH 照常。方案已于 2026-12 退役（原因见文末），但如果你还在用「本地 agent 通过 Tailscale SSH 控制远程主机」且不能放弃代理 TUN 模式，这套东西依然很硬。
 
-背景Mac mini 放在家里当服务器，人在外面时面临经典问题：没有公网 IP（或不想暴露端口）、frp 要多维护一台跳板、SSH 直连家庭宽带既麻烦又不安全。
-Tailscale（基于 WireGuard 的组网服务）解决了大半：两台设备登录同一账号，各自拿到一个 100.x.y.z 的内网 IP，中间打洞直连，流量端到端加密。配合 tailscale up --ssh，连 SSH 配置都省了。
+背景早前的架构是：笔记本上跑本地 agent，让它通过 Tailscale SSH 连到家里的 Mac mini 执行任务。这里有个绕不开的矛盾——
+远程 Mac mini 是开发机，gh、brew、一大堆命令行工具都需要走代理才能正常工作，而它们依赖的是 TUN 网卡（sing-box &#x2F; Karing 的全局接管模式）。偏偏 Tailscale 默认也要创建自己的 TUN 网卡。两个都要 TUN，就打架：要么代理断，要么组网断。
+再加上 Mac mini 在家没有公网 IP（或不想暴露端口），frp 跳板又多一个维护点。Tailscale（基于 WireGuard 的组网）解决了连通性：同账号两台设备互通 100.x.y.z 内网 IP，打洞直连，端到端加密。
+所以整套方案的目标一句话：保留 TUN 网卡给代理，又能用 Tailscale SSH 直连远程主机。
 一、基础安装服务端（Mac mini，通过 SSH 操作）# 普通用户身份安装brew update &amp;&amp; brew install tailscale# 建软链，让系统能找到命令sudo ln -s /opt/homebrew/bin/tailscale /usr/local/bin/tailscalesudo ln -s /opt/homebrew/sbin/tailscaled /usr/local/bin/tailscaled# 手动拉起守护进程并登录（会输出一个 login.tailscale.com 链接，浏览器打开授权）sudo tailscaled &gt; /dev/null 2&gt;&amp;1 &amp;sudo tailscale up --accept-routes --ssh# 拿到 tailnet IPtailscale ip -4
 
 客户端（有界面的笔记本）brew install --cask tailscale
@@ -5417,8 +5419,13 @@ SSH 闪断：tailscale up 改路由时，走公网 IP 的 SSH 会闪断几秒—
 brew upgrade 会覆盖 plist：升级后检查一遍 LaunchDaemons 配置
 ICMP 不支持：用户态模式的固有限制
 
-六、退役说明（2026-12）现在我不再 SSH 上家里的机器了——Codex 桌面版可以直接对话操作 Mac mini，出门在外用微信指挥，agent 替我执行一切。Tailscale 这套「人手动连上去干活」的方案完成了使命。
-不过它没有完全退役：tailscale serve 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。工具没死，只是用法从「人用」变成了「agent 用」。
+六、退役说明（2026-12）这套方案今天正式退役。退役的原因：操作方式升级了。
+
+不走代理的场景：微信 → WorkBuddy 直接指挥家里的机器，不需要任何跳板
+走代理的场景：Codex 可以直接添加远程主机，和远程机器上的 agent 对话操作，本地 agent 不再需要经 Tailscale SSH 绕路
+
+我是在让 agent 整理 Obsidian 时翻到这批笔记的，顺手合并成了这篇留档。如果你还在用「本地 agent + Tailscale SSH」控制远程主机、又不能放弃 sing-box &#x2F; Karing 的 TUN 模式，这篇对你依然很硬——尤其是第二节，两个 TUN 网卡打架的完整解法都在里面。
+另外 tailscale serve 暴露 API 网关（LiteLLM）的用法还在服役，出门在外调用家里的模型服务依然走这条 100.x 隧道。
 ]]></content>
       <categories>
         <category>运维</category>
