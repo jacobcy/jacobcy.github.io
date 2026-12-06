@@ -6,11 +6,11 @@
   <link href="https://blog.makucut.com/atom.xml" rel="self"/>
   
   <link href="https://blog.makucut.com/"/>
-  <updated>2026-12-06T15:27:18.663Z</updated>
+  <updated>2026-12-06T16:24:58.585Z</updated>
   <id>https://blog.makucut.com/</id>
   
   <author>
-    <name>Yi Chen</name>
+    <name>Lullaby</name>
     
   </author>
   
@@ -21,7 +21,7 @@
     <link href="https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/"/>
     <id>https://blog.makucut.com/2026/12/06/2026-12-06-tailscale-remote-macmini/</id>
     <published>2026-12-06T13:30:00.000Z</published>
-    <updated>2026-12-06T15:27:18.663Z</updated>
+    <updated>2026-12-06T16:24:58.585Z</updated>
     
     
       
@@ -145,27 +145,6 @@
     <category term="开发效率" scheme="https://blog.makucut.com/tags/%E5%BC%80%E5%8F%91%E6%95%88%E7%8E%87/"/>
     
     <category term="AI Agent" scheme="https://blog.makucut.com/tags/AI-Agent/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Hello World</title>
-    <link href="https://blog.makucut.com/2026/02/08/hello-world/"/>
-    <id>https://blog.makucut.com/2026/02/08/hello-world/</id>
-    <published>2026-02-07T22:44:58.106Z</published>
-    <updated>2026-12-06T14:57:31.286Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;p&gt;Welcome to my first</summary>
-        
-      
-    
-    
-    
     
   </entry>
   
@@ -516,6 +495,35 @@
     <category term="投资组合" scheme="https://blog.makucut.com/tags/%E6%8A%95%E8%B5%84%E7%BB%84%E5%90%88/"/>
     
     <category term="风险管理" scheme="https://blog.makucut.com/tags/%E9%A3%8E%E9%99%A9%E7%AE%A1%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Kubernetes入门：微服务部署实践</title>
+    <link href="https://blog.makucut.com/2025/07/08/2025-07-08-kubernetes-guide/"/>
+    <id>https://blog.makucut.com/2025/07/08/2025-07-08-kubernetes-guide/</id>
+    <published>2025-07-08T06:00:00.000Z</published>
+    <updated>2025-07-08T06:00:00.000Z</updated>
+    
+    
+    <summary type="html">Kubernetes入门完全指南，从基础概念到生产部署，包含Pod、Service、Deployment实战，以及Helm包管理和CI/CD集成</summary>
+    
+    
+    
+    <category term="技术笔记" scheme="https://blog.makucut.com/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/"/>
+    
+    <category term="DevOps" scheme="https://blog.makucut.com/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/DevOps/"/>
+    
+    
+    <category term="DevOps" scheme="https://blog.makucut.com/tags/DevOps/"/>
+    
+    <category term="Kubernetes" scheme="https://blog.makucut.com/tags/Kubernetes/"/>
+    
+    <category term="K8s" scheme="https://blog.makucut.com/tags/K8s/"/>
+    
+    <category term="微服务" scheme="https://blog.makucut.com/tags/%E5%BE%AE%E6%9C%8D%E5%8A%A1/"/>
+    
+    <category term="云原生" scheme="https://blog.makucut.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F/"/>
     
   </entry>
   
